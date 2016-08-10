@@ -1,4 +1,4 @@
-##**NOTE**: this is a documention mockup
+## **NOTE**: this is a documention mockup
 
 Every operator inherits from abstract_operator.
 
