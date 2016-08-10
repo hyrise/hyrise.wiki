@@ -1,1 +1,1 @@
-![Image-1](/uploads/7e0ef3bc5e4dfaff3b433d4a55057cfd/Image-1.jpg)
+![opossum_db](/uploads/b7ed413a64e1a2fa8c2893b37c04994b/opossum_db.jpg)
