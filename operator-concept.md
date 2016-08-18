@@ -2,7 +2,7 @@
 
 Every operator inherits from abstract_operator.
 
-Abstract operator has a clear defined in- and output. Think of it as an implementation of the relational algebra: every operator takes a set of input tables and returns a table.
+Abstract operator has a clear defined in- and output. Think of it as an implementation of the relational algebra: every operator takes a set of tables as its input and returns a table as its output.
 
 The output table stores columns of different types. On top of the regular raw column and dictionary-encoded column there is a column type called "reference column" that stores a list of positions (+ a reference to the original column and table for later materialization). 
 
