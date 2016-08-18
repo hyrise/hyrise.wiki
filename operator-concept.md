@@ -1,5 +1,7 @@
 ## **NOTE**: this is a documention mockup
+
 [Table_and_Operator_Model.pdf](/uploads/8b95fe560c18cfde7737a2bf4c94068b/Table_and_Operator_Model.pdf)
+
 Every operator inherits from abstract_operator.
 
 Abstract operator has a clear defined in- and output. Think of it as an implementation of the relational algebra: every operator takes a set of tables as its input and returns a table as its output.
