@@ -3,4 +3,4 @@
 Pages:
 * [Operator Concept](operator-concept)
 * [Chunk Concept](chunk-concept)
-* [macOS Library Linking Issues](macos-library-link-issue)
+* [macOS Library Linking Issues](mac-os-library-link-issue)
