@@ -6,7 +6,7 @@ Every operator inherits from abstract_operator.
 
 Abstract operator has a clear defined in- and output. Think of it as an implementation of the relational algebra: every operator takes a set of tables as its input and returns a table as its output.
 
-The output table stores chunks (of course), but these might contains columns of different types. On top of the regular raw column and dictionary-encoded column there is a column type called "reference column" that stores a list of positions (+ a reference to the original column and table for later materialization). 
+The output table stores chunks (of course), but these might contains columns of different types. On top of value or dictionary-encoded column, there is a column type called "reference column" that stores tuple positions (+ a reference to the original column and table for later materialization). 
 
 **Example of a scan with an filter that filters many rows out:**
  * let us assume the scan returns a materialized column that includes the n qualifying tuples
