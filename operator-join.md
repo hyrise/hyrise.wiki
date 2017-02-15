@@ -1,7 +1,7 @@
 As of now (February 2017) Opossum implements three Join operators: a nested-loop join, a hash-based join, and a sort-based join.
 
 ### Interface
-```c++
+```Cpp
 Join(
    const std::shared_ptr<AbstractOperator> left,
    const std::shared_ptr<AbstractOperator> right,
