@@ -1,7 +1,7 @@
 # Operators
 
 * **Reading Operators**
-  * (Join)[operatorjoin]
+  * [Join](operator-join)
   * Scan
   * Projection
  * **Operators**
