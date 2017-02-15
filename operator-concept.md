@@ -8,8 +8,8 @@ Abstract operator has a clear defined in- and output. Think of it as an implemen
 
 The output table stores chunks (of course), but these might contains columns of different types. On top of value or dictionary-encoded column, there is a column type called "reference column" that stores tuple positions (+ a reference to the original column and table for later materialization). 
 
-**Example of a scan with an filter that filters many rows out:**
- * let us assume the scan returns a materialized column that includes the n qualifying tuples
+## Example of a scan with an filter that filters many rows out:**
+ * let us assume the scan returns a materialized column that includes the `n` qualifying tuples
  * since we shall output a table, we need to include all other columns as they might be needed by the following operators (assuming they have not been excluded via a previous projection)
  * for all these columns, we store a "reference column" referring to their origin column and pointer lists (the positions that the scan operation found)
  * for performance reasons the reference columns store shared pointers so that the position list will only be stored once
