@@ -4,6 +4,7 @@
 
 ## Documentation
 * [Operators](operators)
+* [Indexes](indexes)
 
 ## Remarks
 * [macOS Library Linking Issues](mac-os-library-link-issue)
