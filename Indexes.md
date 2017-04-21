@@ -5,9 +5,9 @@ Thus, full column scans are no longer needed and the scan performance is greatly
 
 For Opossum, there are currently three index implementations available:
 
-* [GroupKeyIndex](group-key-index)
-* [CompositeGroupKeyIndex](composite-group-key-index)
-* [AdaptiveRadixTreeIndex](adaptive-radix-tree-index)
+* [GroupKeyIndex](GroupKey-Index)
+* [CompositeGroupKeyIndex](Composite-GroupKey-Index)
+* [AdaptiveRadixTreeIndex](AdaptiveRadixTree-(ART)-Index)
 
 They all implement the [BaseIndex-interface](base-index).
 
