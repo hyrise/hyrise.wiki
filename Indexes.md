@@ -9,7 +9,7 @@ For Opossum, there are currently three index implementations available:
 * [CompositeGroupKeyIndex](Composite-GroupKey-Index)
 * [AdaptiveRadixTreeIndex](AdaptiveRadixTree-(ART)-Index)
 
-They all implement the [BaseIndex-interface](base-index).
+They all implement the [BaseIndex-interface](BaseIndex).
 
 A more detailed description of each index and the BaseIndex can be found on the respective wiki-page linked above.
 
