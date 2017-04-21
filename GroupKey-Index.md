@@ -6,16 +6,16 @@ The GroupKeyIndex works on a single dictionary compressed column. It uses two st
  
 An example structure along with the corresponding dictionary column might look like this:
 
-| (i) | Attribute Vector | Dictionary | Index Offset | Index Postings |
-| :----------: | :------ | :------------ | :--------- | :------- | :----------- |
-| 0       | 4   | apple | 0      | 4   | 
-| 1       | 2   | charlie       | 1      | 5   | 
-| 2       | 3   | delta | 3      | 6   | 
-| 3       | 2   | frank        | 5      | 1   | 
-| 4       | 0   | hotel | 6      |3   | 
-| 5       | 1   | inbox | 7      | 2   | 
-| 6       | 1   | |      | 0   | 
-| 7       | 5   | |      | 7   | 
+| (i)        | Attribute Vector | Dictionary   | Index Offset | Index Postings |
+| ---------- | ---------------- | ------------ | ------------ | -------------- |
+| 0          | 4                | apple        | 0            | 4              | 
+| 1          | 2                | charlie      | 1            | 5              | 
+| 2          | 3                | delta        | 3            | 6              | 
+| 3          | 2                | frank        | 5            | 1              | 
+| 4          | 0                | hotel        | 6            | 3              | 
+| 5          | 1                | inbox        | 7            | 2              | 
+| 6          | 1                |              |              | 0              | 
+| 7          | 5                |              |              | 7              | 
 
 How to read this:
 
