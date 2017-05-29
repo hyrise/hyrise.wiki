@@ -32,7 +32,7 @@ In the case of value columns, the challenges are similar as for estimating the n
 This statistic can be used to estimate selectivity for equality scans. Typically, the optimizer assumes a uniform distribution over the existing values. Therefore, with `D` being the set of distinct tuples, the estimated selectivity for any value would be `1/|D|`.
 
 #### Optimizers Also Liked
-* Histograms for column values
+* [Histograms for column values](#histograms-for-column-values)
 
 ### Histograms for Column Values
 #### Description
