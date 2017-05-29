@@ -25,7 +25,31 @@ Estimating or inferring the number of distinct values in a column.
 As of now, we do not have a concept of uniqueness of a column in Opossum. If that is the case at some point, those columns would not need that statistic as the optimizer could infer that the number is equal to the cardinality of the table, minus the number of null values of that column.
 
 #### Complexity
-The number of distinct values in dictionary columns is the equal to the size of the dictionary, which can be determined in constant time (`std::vector::size()`).  
+The number of distinct values in dictionary columns is equal to the size of the dictionary, which can be determined in constant time (`std::vector::size()`).  
 In the case of value columns, the challenges are similar as for estimating the number of NULL values. Accurate statistics could only be determined by modifying a set for all values of a column on every modifying query. Additionally, in that case a delete operation would imply an additional table scan to check if the value is still present in another tuple. Alternatively, the statistics could be in form of a complete histogram, which would not require a table scan on delete statements. It would, however, be more expensive both in terms of memory consumption and CPU costs.
 
 #### Applications
+This statistic can be used to estimate selectivity for equality scans. Typically, the optimizer assumes a uniform distribution over the existing values. Therefore, with `D` being the set of distinct tuples, the estimated selectivity for any value would be `1/|D|`.
+
+#### Optimizers Also Liked
+* Histograms for column values
+
+### Histograms for Column Values
+#### Description
+##### Complete Histograms
+A very helpful statistic would be to keep track of every distinct value of a column and how often it is present. 
+
+##### Partial Histograms
+A less memory-consuming version of the histogram is to choose a fixed number of buckets of (nearly) equal size. For each of these buckets only the bounds are stored.
+
+#### Complexity
+Unfortunately, both statistics are very expensive to keep track of, as they require updating/inserting a value on every modifying statement to always be up-to-date. Sampling can be used as described above to estimate the frequencies instead.
+
+#### Applications
+While complete histograms can be used for both equality and range queries, partial histograms are most useful for range queries. The selectivity is determined by calculating the number of buckets and the share of partial buckets that a range covers. Let's assume we have `k = 5` buckets and `n = 200` tuples in the relation, and the upper bounds are `[0, 100, 180, 310, 450, 800]`. Each bucket has a size of `n/k = 40`. That means that there are 40 values between 0 and 100,  40 values that are between 101 and 180, and so on. Imagine a predicate selecting on values greater than or equal to 250 and smaller than 500. The estimated selectivity, assuming uniform distribution within each bucket, would be as follows:
+
+```
+   ([# completely included buckets] + [% partial bucket low] + [% partial bucket high]) * (n/k)
+=  (1 + (310-250)/(310-181) + (500-451)/(800-451)) * 40
+~= 64
+```
