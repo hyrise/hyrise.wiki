@@ -19,6 +19,16 @@ Alternatively, the count could be estimated. One way would be to sample when to 
 #### Applications
 The count of NULL values is most prominently subtracted from the cardinality of the table, to only estimate cardinality based on actual values in the column.
 
+### Min and Max Values in a Column
+#### Complexity
+In sorted dictionaries, as is the case for our dictionary columns, the information can easily be retrieved from the dictionary in constant time.  
+In value columns these values can change with every modifying operation. While inserting a value only needs to compare it to the current min and max, both deleting and updating might require a table scan to check for a new minimum, if the current min or max is deleted or updated.  
+Again, sampling can be used for estimations of the two values.
+
+#### Applications
+If the values are reliable (always up-to-date), the optimizer and/or operators can use them to prune parts of the tree.  
+If, however, they are merely estimates, they can only be used for selectivity estimates in range queries.
+
 ### Number of Distinct Values in a Column
 #### Description
 Estimating or inferring the number of distinct values in a column.  
