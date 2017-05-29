@@ -63,3 +63,16 @@ While complete histograms can be used for both equality and range queries, parti
 =  (1 + (310-250)/(310-181) + (500-451)/(800-451)) * 40
 ~= 64
 ```
+
+### Most Frequent Values in a Column
+#### Description
+If the distribution of values in a column is highly skewed, the optimizer could benefit from statistics about the most frequently used values to improve cost estimates for these values. It keeps track of the share of tuples in the relation with that value.
+
+#### Complexity
+Again, ensuring accurate statistics at all time would basically lead to a complete histogram, as even the less frequently used values would have to be tracked. However, sampling should work quite well here.
+
+#### Application
+The statistic can be used for equality filters. If the queried value is in fact in the list of most frequently used values the selectivity can simply be read from the mapping. Otherwise, the optimizer can use the fact that it is not by summing up the share of the most frequent values, and assume a uniform distribution over the remaining values.
+
+### Further Links
+* [Examples in Postgres](https://www.postgresql.org/docs/9.6/static/row-estimation-examples.html)
