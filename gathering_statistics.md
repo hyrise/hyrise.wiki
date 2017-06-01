@@ -1,0 +1,11 @@
+## Gathering Statistics
+One essential challenge is to decide when and how to update the statistics we curate. We expect it not to be feasible to always keep every statistic up-to-date.
+
+### Periodically
+Statistics could be updated periodically. Periods could either be based on time or events, e.g. every 1,000th modifying query (insert, update, delete).
+
+### Result-based
+Our operator concept would also allow us to update statistics based on intermediate results.  
+Let's assume we have a simple query that just filters on one column. The optimizer estimates the expected cardinality of the result based on one or more statistics. If the estimate deviates significantly from the result, the optimizer could either update the statistic directly (if possible) or trigger an update for the statistic.  
+With this technique we could also build up dependencies between two columns over time.  
+Obviously, the feasibility of this approach heavily depends on the type of statistic.
