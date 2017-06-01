@@ -81,7 +81,7 @@ SQL Server offers a way to restrict certain [statistics on filters](https://docs
 #### Complexity
 It is very complex to automatically identify dependencies between two columns. However, we could offer a way to manually create statistics. Keeping track of these would have the same implications as the ones above.
 
-### Application
+#### Application
 Cross-column statistics can be really helpful for queries which select on multiple columns. Depending on the type of filter different kinds of statistics are useful.
 
 ### Further Links
