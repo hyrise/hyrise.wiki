@@ -74,5 +74,16 @@ Again, ensuring accurate statistics at all time would basically lead to a comple
 #### Application
 The statistic can be used for equality filters. If the queried value is in fact in the list of most frequently used values the selectivity can simply be read from the mapping. Otherwise, the optimizer can use the fact that it is not by summing up the share of the most frequent values, and assume a uniform distribution over the remaining values.
 
+### Filtered Statistics
+#### Description
+SQL Server offers a way to restrict certain [statistics on filters](https://docs.microsoft.com/en-us/sql/relational-databases/statistics/statistics#query-selects-from-a-subset-of-data), effectively modeling functional dependencies between two or more columns.
+
+#### Complexity
+It is very complex to automatically identify dependencies between two columns. However, we could offer a way to manually create statistics. Keeping track of these would have the same implications as the ones above.
+
+### Application
+Cross-column statistics can be really helpful for queries which select on multiple columns. Depending on the type of filter different kinds of statistics are useful.
+
 ### Further Links
 * [Examples in Postgres](https://www.postgresql.org/docs/9.6/static/row-estimation-examples.html)
+* [Statistics in SQL Server](https://docs.microsoft.com/en-us/sql/relational-databases/statistics/statistics)
