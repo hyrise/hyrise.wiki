@@ -1,1 +1,34 @@
-Optimization Strategies
+## Optimization Strategies
+
+The core of a query optimizer is its set of transformation rules. On the one hand there are logical transformations which can be applied without looking at the actual data (e.g. predicate pushdown). On the other hand we might want to apply transformations based on statistics about the affected tables, e.g. to choose the best join order. 
+
+All these transformations are applied to a tree data structure, which represents the incoming SQL query. For now we focus on optimizing SELECT statements because performance improvements seem to be more likely here.
+
+To have a starting point, we will sum up some strategies from [MySQL](https://dev.mysql.com/doc/refman/5.5/en/select-optimization.html) and [Apache Spark](https://github.com/apache/spark/blob/master/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/optimizer/Optimizer.scala) below.
+
+### WHERE
+
+The following rules may seem trivial, but still needs to be implemented as they provide nearly-free optimizations.
+- Simplify expressions
+    - Removal of unnecessary parentheses: ```(a + 2) + 4``` => ```a + 2 + 4``` => ```a + 6```
+    - Constant folding: ```a < (5 + 2)``` => ```a < 7```
+    - Constant condition removal: ```5 < 10``` => ```true```
+- COUNT(*) without WHERE can use statistics instead of querying the table
+
+### DISTINCT 
+
+Rewrite the query by using GROUP BY instead of DISTINCT:
+```
+SELECT DISTINCT c1, c2, c3 FROM t;
+=>
+SELECT c1, c2, c3 FROm t GROUP BY c1, c2, c3;
+```
+
+### Projection and predicate pushdown
+
+In case of an UNION ALL it is safe to pushdown predicates and projections to both sides.
+
+### Merge adjacent Projections
+
+During transformation it might happen that we chain two Projections. Merge them into one instead.
+
