@@ -27,10 +27,10 @@ How to read this:
 
 This is also how the index looks up values internally: Given a search value, the corresponding valueID is retrieved from the underlying DictionaryColumn. Then the value in the index offset at the position = valueID is looked up. This value tells us where in the index postings we start reading the resulting ChunkOffsets. To know where to stop reading, we search for the value in the index offset at the position = valueID + 1, i.e. the upper-bound of the search value. 
 
-In Opossum, this means we first request the lower-bound on the index for a certain search value, we thus retrieve the iterator pointing to the corresponding position in the index postings, and iterate forward until we reach the upper-bound on the index for this search value.
+In Hyrise, this means we first request the lower-bound on the index for a certain search value, we thus retrieve the iterator pointing to the corresponding position in the index postings, and iterate forward until we reach the upper-bound on the index for this search value.
 
 ## Sources
 
 The GroupKeyIndex is based on the paper [Fast Lookups for In-Memory Column Stores: Group-Key Indices, Lookup and Maintenance](https://www.researchgate.net/publication/267425399_Fast_Lookups_for_In-Memory_Column_Stores_Group-Key_Indices_Lookup_and_Maintenance).
 
-The implementing .hpp-file for OpossumDB can be found [here](https://gitlab.hpi.de/OpossumDB/OpossumDB/blob/develop/src/lib/storage/index/group_key/group_key_index.hpp).
+The implementation in Hyrise can be found [here](https://gitlab.hpi.de/OpossumDB/OpossumDB/blob/develop/src/lib/storage/index/group_key/group_key_index.hpp).
