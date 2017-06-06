@@ -11,13 +11,12 @@ Please note, that the joins only support predicates on a single column. Multi-co
 Join(
    const std::shared_ptr<AbstractOperator> left,
    const std::shared_ptr<AbstractOperator> right,
-   optional<
-  std::pair<std::string, std::string> > column_names,
+   optional<std::pair<std::string, std::string> > column_names,
    const std::string &op,
    const JoinMode mode);
 ```
 
 ### More details
- * [Nested-Loop Join](operator-join-nestedloop)
+ * [Nested Loop Join](operator-join-nestedloop)
  * [Hash-based Join](operator-join-hash)
  * [Sort-based Join](operator-join-sort)
