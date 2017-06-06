@@ -10,4 +10,4 @@ The current indices all work on vectors internally so that we can simply return 
 
 ## Sources
 
-The BaseIndex.hpp-file for OpossumDB can be found [here](https://gitlab.hpi.de/OpossumDB/OpossumDB/blob/develop/src/lib/storage/index/base_index.hpp).
+The BaseIndex.hpp-file for Hyrise can be found [here](https://github.com/hyrise/hyrise/blob/master/src/lib/storage/index/base_index.hpp).
