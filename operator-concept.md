@@ -1,6 +1,6 @@
 ## **NOTE**: this is a documention mockup
 
-[Table_and_Operator_Model.pdf](/uploads/8b95fe560c18cfde7737a2bf4c94068b/Table_and_Operator_Model.pdf)
+[Table_and_Operator_Model.pdf](https://github.com/hyrise/zweirise/blob/master/docs/Table%20and%20Operator%20Model.pdf)
 
 Every operator inherits from abstract_operator.
 
