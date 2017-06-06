@@ -23,7 +23,7 @@ Before starting with the Radix Hash Join implementation itself, let’s have a b
 Based on the general Hash Join there are different types of improvements and optimizations. In Opossum we focused on the Radix Hash Join, which is currently one of the fastest hash-based joins. 
 Radix is one way to implement partitioning, thus a Radix Hash Join is a Hash Join, which has an additional partitioning phase before building the hash table and probing (also called radix partitioning).
 
-[[/assets/radix.png|Radix Partitioning Example]]
+[[/assets/images/radix.png|Radix Partitioning Example]]
 
 In Opossum we also need to materialize the join columns beforehand. 
 
