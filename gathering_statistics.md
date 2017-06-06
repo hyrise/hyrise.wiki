@@ -20,4 +20,13 @@ Obviously, the feasibility of this approach heavily depends on the type of stati
 > The most common misconception is that dynamic sampling can be used as a substitute for Optimizer statistics.
 > The goal of dynamic sampling is to augment the existing statistics;
 > it is used when regular statistics are not sufficient to get good quality cardinality estimates.  
+> [...]  
+> During the compilation of a SQL statement, the Optimizer decides whether to use dynamic sampling or not
+> by considering whether the available statistics are sufficient to generate a good execution plan.
+> If the available statistics are not enough, dynamic sampling will be used.
+> It is typically used to compensate for missing or insufficient statistics that would otherwise lead to a very bad plan.
+> For the case where one or more of the tables in the query does not have statistics,
+> dynamic sampling is used by the Optimizer to gather basic statistics on these tables before optimizing the statement.
+> The statistics gathered in this case are not as high a quality or as complete as
+> the statistics gathered using the DBMS_STATS package.  
 > [Oracle - Understanding Optimizer Statistics](http://www.oracle.com/technetwork/database/bi-datawarehousing/twp-optimizer-stats-concepts-110711-1354477.pdf)
