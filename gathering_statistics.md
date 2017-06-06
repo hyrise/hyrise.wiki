@@ -29,4 +29,7 @@ Obviously, the feasibility of this approach heavily depends on the type of stati
 > dynamic sampling is used by the Optimizer to gather basic statistics on these tables before optimizing the statement.
 > The statistics gathered in this case are not as high a quality or as complete as
 > the statistics gathered using the DBMS_STATS package.  
+> [...]  
+> The second scenario where dynamic sampling is used is when the statement contains a complex predicate expression,
+> and extended statistics are not available, or cannot be used.  
 > [Oracle - Understanding Optimizer Statistics](http://www.oracle.com/technetwork/database/bi-datawarehousing/twp-optimizer-stats-concepts-110711-1354477.pdf)
