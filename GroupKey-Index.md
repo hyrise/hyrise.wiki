@@ -33,4 +33,4 @@ In Hyrise, this means we first request the lower-bound on the index for a certai
 
 The GroupKeyIndex is based on the paper [Fast Lookups for In-Memory Column Stores: Group-Key Indices, Lookup and Maintenance](https://www.researchgate.net/publication/267425399_Fast_Lookups_for_In-Memory_Column_Stores_Group-Key_Indices_Lookup_and_Maintenance).
 
-The implementation in Hyrise can be found [here](https://gitlab.hpi.de/OpossumDB/OpossumDB/blob/develop/src/lib/storage/index/group_key/group_key_index.hpp).
+The implementation in Hyrise can be found [here](https://github.com/hyrise/hyrise/blob/master/src/lib/storage/index/group_key/group_key_index.hpp).
