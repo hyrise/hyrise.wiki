@@ -65,4 +65,4 @@ E.g.: at ChunkOffset fe, the value is 0x00000001, not 0x00000000  for the last l
 
 The CompositeGroupKeyIndex is based on the paper [The Adaptive Radix Tree: ARTful Indexing for Main-Memory Databases](https://pdfs.semanticscholar.org/6abf/5107efc723c655956f027b4a67565b048799.pdf).
 
-The implementing .hpp-file for OpossumDB can be found [here](https://gitlab.hpi.de/OpossumDB/OpossumDB/blob/develop/src/lib/storage/index/adaptive_radix_tree/adaptive_radix_tree_index.hpp). We extended the paper's implementation by adding the possibility to save non-unique keys as well.
+The implementation in Hyrise can be found [here](https://github.com/hyrise/hyrise/blob/master/src/lib/storage/index/adaptive_radix_tree/adaptive_radix_tree_index.hpp). We extended the paper's implementation by adding the possibility to save non-unique keys as well.
