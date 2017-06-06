@@ -1,3 +1,5 @@
+**As of now, the figures and graphs are unfortunately still missing.**
+
 ## Joins / Hash Joins
 One of the most used operations in a database system is to aggregate data from two different tables. This is called a Join. Since they are both used quite often and expensive to compute, there are sophisticated algorithms which are worth to have a look at.
 
