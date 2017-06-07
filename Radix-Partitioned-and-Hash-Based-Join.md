@@ -23,9 +23,9 @@ Before starting with the Radix Hash Join implementation itself, let’s have a b
 Based on the general Hash Join there are different types of improvements and optimizations. In Opossum we focused on the Radix Hash Join, which is currently one of the fastest hash-based joins. 
 Radix is one way to implement partitioning, thus a Radix Hash Join is a Hash Join, which has an additional partitioning phase before building the hash table and probing (also called radix partitioning).
 
-[[/assets/images/radix.png|Radix Partitioning Example]]
+In Opossum we also need to materialize the join columns beforehand.
 
-In Opossum we also need to materialize the join columns beforehand. 
+[[/assets/images/radix.png|Radix Partitioning Example]]
 
 The materialization extracts the actual values from the respective column to be able to actually compare for equality. A special characteristic of a hash join is that it only supports the equal operator. Thus this join sacrifices a large set of operators for a fast processing algorithm.
 Within the partitioning phase the existing table is split into partitions. For each of those partitions a hash table is generated during the build phase. The right table is also divided into partitions using the same partitioning rule. In the probe phase each partition of the right table gets only compared to a single hash table, namely the one of the respective left partition. Critical for this assumption is that both, left and right are partitioned using the same hashing algorithm. By that we guarantee that values that were partitioned into one “left partition” will be in a single “right partition” as well. 
@@ -34,6 +34,9 @@ Within the partitioning phase the existing table is split into partitions. For e
 
 ### Materialization Phase
 This phase resolves the actual values from the input tables. The OpossumDB architecture separates tables into chunks. Each chunk contains columns that can be stored internally in three different ways: either as a value column which stores the values in a simple array, or as a dictionary column which uses a dictionary containing the values for faster lookups and less memory consumption.  It keeps an array of dictionary indices (the attribute vector) to dereference values. The third option is a reference column which simply points to another value or dictionary column.
+
+[[/assets/images/radix2.png|Radix Partitioning Example]]
+
 There are some restrictions to the combination of different column types within a table. It can either have dictionary and/or value columns or reference columns only. Moreover reference columns can not reference other reference columns.
 The different column types require different methods for extracting the values. Therefore we used the visitor pattern which allows to treat each column type differently by calling the visit method on a `BaseColumn` object. The function call is handled by the actual column type and calls the appropriate function of the `ColumnVisitable` object which resolves the values from the columns. The materialization is parallelised chunk-wise.
 
@@ -50,9 +53,7 @@ The build phase is responsible for creating the hash tables for each partition. 
 As mentioned previously a hash table allows a faster lookup for existing join partners. The most challenging part is to handle hash collisions appropriately. We addressed this problem by using a Cuckoo Hash Table. It reduces possible hash collisions by using multiple internal hash tables with different hash function each.  If collisions occur on inserting a value, it will be stored in on the other available internal hash tables. However, if a collision appears in all used internal hash tables, the stored values are reinserted with a different salt for each existing hash table assuming that all the entries can be stored without a collision anymore.
 The more hash tables are used internally, the lower the risk of collisions. Even if collisions appear already inserted values can be rearranged easily. This lean approach provides a fast hash table where we do not have to take care of collisions by ourselves. Lookups are in worst-case O(1), due to the fact that we don’t have to chain values which belong into the same hash bucket, which usually leads to slightly worse complexity for general hash tables.
 
-
 If the input contains the same value multiple times, we don’t chain them in the hash table, but instead just aggregate all the RowIDs for these values. This helps us finding join matches more efficiently in the probe phase.
-
 
 However, we need to check the accessed values of the hash table with the requested one to make sure that we got a match.
 
@@ -68,14 +69,21 @@ For the evaluation of the proposed hash join implementation a similar setup as d
 
 The benchmarks were executed on a MacbookPro with a 2.30 GHz Intel i7-4850HQ and 8 GB RAM.
 
+[[/assets/images/runtimes_10k_chunks_scatter.png|Run times for variable input size.]]
+
 The above graph shows an exponential rise of the runtime necessary to perform the join with our approach. But apart from the overall runtime it is essential to know how much time is necessary for each of the phases. Therefore we measured the impact of the number of rows to the phases.
 
+[[/assets/images/phases_10M_stacked.png|Run times for the different phases of the hash join and variable chunk sizes.]]
 
 For this benchmark a join was performed with 10 million rows within the bigger table. The graph shows the impact of the chunk size. The smaller the chunk size the faster the performance. Smaller chunks allow us to parallelize the algorithm better than having a bigger chunksize. We furthermore see, that especially the materialization phase increases with a larger chunk size whereas all the other phases stay the same. The reason for this behaviour is the chunk-wise parallelization during materialization. Within the other phases the parallelization happens partition-wise.
 
 To have a better understanding of the performance in comparison to state of the art join implementations we compared it to a well known columnar oriented database and to a row oriented one.
 
-This comparison shows the better performance of the columnar oriented layout. Furthermore it actually states a better performance for the implemented approach to a commercially used database. But as we do not have to deal with a lot of other problems like consistency or logging right now, it is an unfair comparison. Nevertheless it shows that the state of the art algorithm does perform quite well.
+[[/assets/images/comparison.png|Run times for variable input sizes and different database engines.]]
+
+[[/assets/images/hyrise_comparison.png|Run times for variable input sizes and different database engines (here, HYRISE v1 vs v2).]]
+
+This comparison shows the better performance of the columnar oriented layout (please note, that this is a 'SAP HANA'-like implementation). Furthermore it actually states a better performance for the implemented approach to a commercially used database. But as we do not have to deal with a lot of other problems like consistency or logging right now, it is an unfair comparison. Nevertheless it shows that the state of the art algorithm does perform quite well.
 
 **References**
 
