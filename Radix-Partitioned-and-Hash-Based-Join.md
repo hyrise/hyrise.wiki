@@ -1,6 +1,6 @@
 **As of now, the figures and graphs are unfortunately still missing.**
 
-## Joins / Hash Joins
+# Joins / Hash Joins
 One of the most used operations in a database system is to aggregate data from two different tables. This is called a Join. Since they are both used quite often and expensive to compute, there are sophisticated algorithms which are worth to have a look at.
 
 In general there are sort-based joins and hash-based joins. This document shall focus on the latter. 
@@ -19,7 +19,7 @@ Before starting with the Radix Hash Join implementation itself, let’s have a b
        const std::string &op,
        const JoinMode mode);	
 
-## Radix Hash Join
+# Radix Hash Join
 Based on the general Hash Join there are different types of improvements and optimizations. In Opossum we focused on the Radix Hash Join, which is currently one of the fastest hash-based joins. 
 Radix is one way to implement partitioning, thus a Radix Hash Join is a Hash Join, which has an additional partitioning phase before building the hash table and probing (also called radix partitioning).
 
