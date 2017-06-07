@@ -1,5 +1,3 @@
-**As of now, the figures and graphs are unfortunately still missing.**
-
 # Joins / Hash Joins
 One of the most used operations in a database system is to aggregate data from two different tables. This is called a Join. Since they are both used quite often and expensive to compute, there are sophisticated algorithms which are worth to have a look at.
 
@@ -25,7 +23,7 @@ Radix is one way to implement partitioning, thus a Radix Hash Join is a Hash Joi
 
 In Opossum we also need to materialize the join columns beforehand.
 
-[[/assets/images/radix.png|Radix Partitioning Example]]
+<a href="/hyrise/zweirise/wiki/assets/images/radix.png"><img src="/hyrise/zweirise/wiki/assets/images/radix.png" alt="Radix Partitioning Example" width="60%"></a>
 
 The materialization extracts the actual values from the respective column to be able to actually compare for equality. A special characteristic of a hash join is that it only supports the equal operator. Thus this join sacrifices a large set of operators for a fast processing algorithm.
 Within the partitioning phase the existing table is split into partitions. For each of those partitions a hash table is generated during the build phase. The right table is also divided into partitions using the same partitioning rule. In the probe phase each partition of the right table gets only compared to a single hash table, namely the one of the respective left partition. Critical for this assumption is that both, left and right are partitioned using the same hashing algorithm. By that we guarantee that values that were partitioned into one “left partition” will be in a single “right partition” as well. 
@@ -35,7 +33,7 @@ Within the partitioning phase the existing table is split into partitions. For e
 ### Materialization Phase
 This phase resolves the actual values from the input tables. The OpossumDB architecture separates tables into chunks. Each chunk contains columns that can be stored internally in three different ways: either as a value column which stores the values in a simple array, or as a dictionary column which uses a dictionary containing the values for faster lookups and less memory consumption.  It keeps an array of dictionary indices (the attribute vector) to dereference values. The third option is a reference column which simply points to another value or dictionary column.
 
-[[/assets/images/radix2.png|Radix Partitioning Example]]
+<a href="/hyrise/zweirise/wiki/assets/images/radix2.png"><img src="/hyrise/zweirise/wiki/assets/images/radix2.png" alt="Radix Partitioning Example" width="60%"></a>
 
 There are some restrictions to the combination of different column types within a table. It can either have dictionary and/or value columns or reference columns only. Moreover reference columns can not reference other reference columns.
 The different column types require different methods for extracting the values. Therefore we used the visitor pattern which allows to treat each column type differently by calling the visit method on a `BaseColumn` object. The function call is handled by the actual column type and calls the appropriate function of the `ColumnVisitable` object which resolves the values from the columns. The materialization is parallelised chunk-wise.
@@ -57,7 +55,6 @@ If the input contains the same value multiple times, we don’t chain them in th
 
 However, we need to check the accessed values of the hash table with the requested one to make sure that we got a match.
 
-
 ### Probe Phase
 In the probe phase we make use of the previous preparing steps and find the actual join matches. Therefore we iterate over each partition of the right input and match them with the appropriate left partition. Having these two partitions, we can simply lookup for each right value, whether the left hash table contains a matching value. Since we wrote lists of RowIDs for all same values, we get all matching RowIDs with one lookup. These matching rows are written into a new PosList[b][c][d].
 After iterating all right rows in this chunk, we add a new chunk to the output table, which contains ReferenceColumns with the new PosList. Thus we will have one output chunk per right partition.
@@ -69,19 +66,19 @@ For the evaluation of the proposed hash join implementation a similar setup as d
 
 The benchmarks were executed on a MacbookPro with a 2.30 GHz Intel i7-4850HQ and 8 GB RAM.
 
-[[/assets/images/runtimes_10k_chunks_scatter.png|Run times for variable input size.]]
+<a href="/hyrise/zweirise/wiki/assets/images/runtimes_10k_chunks_scatter.png"><img src="/hyrise/zweirise/wiki/assets/images/runtimes_10k_chunks_scatter.png" alt="Run times for variable input size." width="60%"></a>
 
 The above graph shows an exponential rise of the runtime necessary to perform the join with our approach. But apart from the overall runtime it is essential to know how much time is necessary for each of the phases. Therefore we measured the impact of the number of rows to the phases.
 
-[[/assets/images/phases_10M_stacked.png|Run times for the different phases of the hash join and variable chunk sizes.]]
+<a href="/hyrise/zweirise/wiki/assets/images/phases_10M_stacked.png"><img src="/hyrise/zweirise/wiki/assets/images/phases_10M_stacked.png" alt="Run times for the different phases of the hash join and variable chunk sizes." width="60%"></a>
 
 For this benchmark a join was performed with 10 million rows within the bigger table. The graph shows the impact of the chunk size. The smaller the chunk size the faster the performance. Smaller chunks allow us to parallelize the algorithm better than having a bigger chunksize. We furthermore see, that especially the materialization phase increases with a larger chunk size whereas all the other phases stay the same. The reason for this behaviour is the chunk-wise parallelization during materialization. Within the other phases the parallelization happens partition-wise.
 
 To have a better understanding of the performance in comparison to state of the art join implementations we compared it to a well known columnar oriented database and to a row oriented one.
 
-[[/assets/images/comparison.png|Run times for variable input sizes and different database engines.]]
+<a href="/hyrise/zweirise/wiki/assets/images/comparison.png"><img src="/hyrise/zweirise/wiki/assets/images/comparison.png" alt="Run times for variable input sizes and different database engines." width="60%"></a>
 
-[[/assets/images/hyrise_comparison.png|Run times for variable input sizes and different database engines (here, HYRISE v1 vs v2).]]
+<a href="/hyrise/zweirise/wiki/assets/images/hyrise_comparison.png"><img src="/hyrise/zweirise/wiki/assets/images/hyrise_comparison.png" alt="Run times for variable input sizes and different database engines (here, HYRISE v1 vs v2)." width="60%"></a>
 
 This comparison shows the better performance of the columnar oriented layout (please note, that this is a 'SAP HANA'-like implementation). Furthermore it actually states a better performance for the implemented approach to a commercially used database. But as we do not have to deal with a lot of other problems like consistency or logging right now, it is an unfair comparison. Nevertheless it shows that the state of the art algorithm does perform quite well.
 
