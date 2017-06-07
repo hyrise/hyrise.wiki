@@ -23,7 +23,7 @@ Radix is one way to implement partitioning, thus a Radix Hash Join is a Hash Joi
 
 In Opossum we also need to materialize the join columns beforehand.
 
-<a href="/hyrise/zweirise/wiki/assets/images/radix.png"><img src="/hyrise/zweirise/wiki/assets/images/radix.png" alt="Radix Partitioning Example" width="60%"></a>
+<a href="/hyrise/zweirise/wiki/assets/images/radix.png"><img src="/hyrise/zweirise/wiki/assets/images/radix.png" alt="Radix Partitioning Example" width="60%"></a><br>Radix Partitioning Example (figure taken from [2]).
 
 The materialization extracts the actual values from the respective column to be able to actually compare for equality. A special characteristic of a hash join is that it only supports the equal operator. Thus this join sacrifices a large set of operators for a fast processing algorithm.
 Within the partitioning phase the existing table is split into partitions. For each of those partitions a hash table is generated during the build phase. The right table is also divided into partitions using the same partitioning rule. In the probe phase each partition of the right table gets only compared to a single hash table, namely the one of the respective left partition. Critical for this assumption is that both, left and right are partitioned using the same hashing algorithm. By that we guarantee that values that were partitioned into one “left partition” will be in a single “right partition” as well. 
@@ -84,7 +84,8 @@ This comparison shows the better performance of the columnar oriented layout (pl
 
 **References**
 
-[1] Balkesen et al., _Multi-core, main-memory joins: sort vs. hash revisited_, PVLDB, Volume 7 Issue 1, September 2013, Pages 85-96
+[1] Balkesen et al.: _Multi-core, main-memory joins: sort vs. hash revisited_. PVLDB, Volume 7 Issue 1, September 2013, Pages 85-96
+[2] Balkesen et al.: _Main-memory hash joins on multi-core CPUs: Tuning to the underlying hardware_. ICDE 2013: 362-373
 
 **Authors**
 
