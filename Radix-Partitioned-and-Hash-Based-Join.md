@@ -82,7 +82,7 @@ To have a better understanding of the performance in comparison to state of the 
 
 This comparison shows the better performance of the columnar oriented layout (please note, that this is a 'SAP HANA'-like implementation). Furthermore it actually states a better performance for the implemented approach to a commercially used database. But as we do not have to deal with a lot of other problems like consistency or logging right now, it is an unfair comparison. Nevertheless it shows that the state of the art algorithm does perform quite well.
 
-## Evaluation
+## Potential Improvements
 
 * For skewed data sets, we should add a second radix phase that basically reacts to the partition sizes. Almost small enough partitions can be directly forwarded to the join phase while large partitions might be further radix clustered.
 * The join does currently not care about NUMA, neither in its allocation strategy nor in its task scheduling strategy.
