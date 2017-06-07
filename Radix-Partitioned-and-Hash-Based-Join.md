@@ -85,6 +85,7 @@ This comparison shows the better performance of the columnar oriented layout (pl
 **References**
 
 [1] Balkesen et al.: _Multi-core, main-memory joins: sort vs. hash revisited_. PVLDB, Volume 7 Issue 1, September 2013, Pages 85-96
+
 [2] Balkesen et al.: _Main-memory hash joins on multi-core CPUs: Tuning to the underlying hardware_. ICDE 2013: 362-373
 
 **Authors**
