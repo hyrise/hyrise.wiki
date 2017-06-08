@@ -36,5 +36,14 @@ During transformation it might happen that we chain two Projections. Merge them 
 Several database systems offer users to specify optimizer hints, which tell the optimizer explicitly to do or refrain from applying certain optimizations. We might be able to use the documentation for those hints to gather possible strategies.  
 [Optimizer Hints - Oracle](http://docs.oracle.com/cd/B28359_01/server.111/b28286/sql_elements006.htm#SQLRF00219)
 
+### Plan Generation
+> The plan generator uses an internal cutoff to reduce the number of plans it tries when finding the one with the lowest
+> cost. The cutoff is based on the cost of the current best plan. If the current best cost is large, then the plan generator
+> tries harder (in other words, explores more alternate plans) to find a better plan with lower cost. If the current best
+> cost is small, then the plan generator ends the search swiftly, because further cost improvement will not be significant.  
+> The cutoff works well if the plan generator starts with an initial join order that produces a plan with cost close to
+> optimal. Finding a good initial join order is a difficult problem.  
+> [The Optimizer - Oracle](http://docs.oracle.com/cd/B28359_01/server.111/b28274/optimops.htm#i37011)
+
 ### Further Links
 [Query Transformations - Oracle](http://docs.oracle.com/cd/B28359_01/server.111/b28274/optimops.htm#i37745)
