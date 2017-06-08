@@ -46,5 +46,5 @@ Several database systems offer users to specify optimizer hints, which tell the 
 > [The Optimizer - Oracle](http://docs.oracle.com/cd/B28359_01/server.111/b28274/optimops.htm#i37011)
 
 ### Further Links
-[Query Transformations - Oracle](http://docs.oracle.com/cd/B28359_01/server.111/b28274/optimops.htm#i37745)
-[Understanding Access Paths - Oracle](http://docs.oracle.com/cd/B28359_01/server.111/b28274/optimops.htm#i44851)
+* [Query Transformations - Oracle](http://docs.oracle.com/cd/B28359_01/server.111/b28274/optimops.htm#i37745)
+* [Understanding Access Paths - Oracle](http://docs.oracle.com/cd/B28359_01/server.111/b28274/optimops.htm#i44851)
