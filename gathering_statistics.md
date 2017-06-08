@@ -9,6 +9,20 @@ Statistics could be updated periodically. Periods could either be based on time 
 > rows in the table or indexed view.  
 > [SQL Server - Statistics](https://docs.microsoft.com/en-us/sql/relational-databases/statistics/statistics)
 
+> The recommended approach to gathering optimizer statistics is to allow Oracle Database to automatically gather the
+> statistics. Oracle Database gathers optimizer statistics on all database objects automatically and maintains those
+> statistics as an automated maintenance task. The automated maintenance tasks infrastructure (known as AutoTask) schedules
+> tasks to run automatically in Oracle Scheduler windows known as maintenance windows. By default, one window is scheduled
+> for each day of the week. You can customize attributes of these maintenance windows, including start and end time,
+> frequency, and days of the week. AutoTask schedules statistics gathering as an automated maintenance task in the
+> maintenance windows to automatically collect optimizer statistics for all schema objects in the database for which there
+> are no statistics or only stale statistics. This process is called automatic optimizer statistics collection.
+>
+> Automatic optimizer statistics collection gathers optimizer statistics by calling the
+> DBMS_STATS.GATHER_DATABASE_STATS_JOB_PROC procedure. The GATHER_DATABASE_STATS_JOB_PROC procedure collects statistics on
+> database objects when the object has no previously gathered statistics or the existing statistics are stale because the
+> underlying object has been modified significantly (more than 10% of the rows).  
+> [Managing Optimizer Statistics - Oracle](http://docs.oracle.com/cd/B28359_01/server.111/b28274/stats.htm#CIHDGIID)
 
 ### Result-based
 Our operator concept would also allow us to update statistics based on intermediate results.  
