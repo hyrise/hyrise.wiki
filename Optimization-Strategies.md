@@ -32,3 +32,7 @@ In case of an UNION ALL it is safe to pushdown predicates and projections to bot
 
 During transformation it might happen that we chain two Projections. Merge them into one instead.
 
+### Optimizer Hints
+Several database systems offer users to specify optimizer hints, which tell the optimizer explicitly to do or refrain from applying certain optimizations. We might be able to use the documentation for those hints to gather possible strategies.
+
+[Optimizer Hints - Oracle](http://docs.oracle.com/cd/B28359_01/server.111/b28286/sql_elements006.htm#SQLRF00219)
