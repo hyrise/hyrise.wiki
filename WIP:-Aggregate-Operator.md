@@ -1,4 +1,4 @@
-The current implementation of the Aggregate (as of PR #24) allows the grouping of a set of columns (like `GROUP BY` in SQL), and optionally the calculation of aggregates (e.g., `MIN`, `MAX, `COUNT`) on another set of columns.
+The current implementation of the Aggregate (as of PR #24) allows the grouping of a set of columns (like `GROUP BY` in SQL), and optionally the calculation of aggregates (e.g., `MIN`, `MAX`, `COUNT`) on another set of columns.
 
 All column types are supported and can be aggregated unless it is non-sensical, e.g. `AVG` on a string column.
 
@@ -79,4 +79,10 @@ return std::make_shared<AggregateContext<ColumnType, decltype(aggregate_type)>>(
 ```
 
 ## Partitioning Phase
-The partitioning phase groups the input table by the given list of `groupby_columns`. This is achieved by invoking the `PartitionBuilder` on each group column of each chunk. The visitors will slowly build a global structure called `keys_per_chunk`, which contains the *group key* for each row in the input table.
+The partitioning phase groups the input table by the given list of `groupby_columns`. This is achieved by invoking the `PartitionBuilder` on each group column of each chunk. The visitors will slowly build a global structure called `keys_per_chunk`, which contains the *group key* for each row in the input table. It is a vector of vectors, i.e., `std::vector<std::shared_ptr<std::vector<AggregateKey>>>`. The first level is the chunk ID and the second level is the chunk offset. So the group by for the third row in the second chunk is stored in `(*keys_per_chunk[1])[2]`. The group key's type is `AggregateKey` and is currently defined as a list of values:
+
+```C++
+using AggregateKey = std::vector<AllTypeVariant>;
+```
+
+So if we group by three columns, each group by will be a vector of three `AllTypeVariant`s. These vectors are gradually filled by the `PartitionBuilder`s, each adding the values of the next group by to the existing group keys.
