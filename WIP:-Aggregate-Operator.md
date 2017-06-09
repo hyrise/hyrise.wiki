@@ -79,10 +79,55 @@ return std::make_shared<AggregateContext<ColumnType, decltype(aggregate_type)>>(
 ```
 
 ## Partitioning Phase
-The partitioning phase groups the input table by the given list of `groupby_columns`. This is achieved by invoking the `PartitionBuilder` on each group column of each chunk. The visitors will slowly build a global structure called `keys_per_chunk`, which contains the *group key* for each row in the input table. It is a vector of vectors, i.e., `std::vector<std::shared_ptr<std::vector<AggregateKey>>>`. The first level is the chunk ID and the second level is the chunk offset. So the group by for the third row in the second chunk is stored in `(*keys_per_chunk[1])[2]`. The group key's type is `AggregateKey` and is currently defined as a list of values:
+The partitioning phase groups the input table by the given list of `groupby_columns`. This is achieved by invoking the `PartitionBuilder` on each group column of each chunk. The visitors will slowly build a global structure called `keys_per_chunk`, which contains the *group key* for each row in the input table. It is a vector of vectors, i.e., `std::vector<std::shared_ptr<std::vector<AggregateKey>>>`. The first level is the chunk ID and the second level is the chunk offset. So the group by for the third row in the second chunk is stored in `(*keys_per_chunk[1])[2]`. Adding the additional level of chunks allows us to execute the partitioning in parallel for every chunk. The group key's type is `AggregateKey` and is currently defined as a list of values:
 
 ```C++
 using AggregateKey = std::vector<AllTypeVariant>;
 ```
 
-So if we group by three columns, each group by will be a vector of three `AllTypeVariant`s. These vectors are gradually filled by the `PartitionBuilder`s, each adding the values of the next group by to the existing group keys.
+So if we group by three columns, each group key will be a vector of three `AllTypeVariant`s. These vectors are gradually filled by the `PartitionBuilder`s, each adding the values of the next group by to the existing group keys.
+
+Assuming the following input table with three columns and two chunks:
+
+| Column `a` | Column `b` | Column `c` |
+|------------|------------|------------|
+| Chunk 1 |
+| 1 | a | 5 |
+| 2 | b | 6 |
+| Chunk 2|
+| 3 | a | 7 |
+
+Grouping this by columns `a` and `b` would result in a `keys_per_chunk` like this:
+
+```C++
+keys_per_chunk = {
+  std::shared_ptr<std::vector<AggregateKey>>{ { 1, "a" }, { 2, "b"} },
+  std::shared_ptr<std::vector<AggregateKey>>{ { 3, "a" } }
+}
+```
+
+## Aggregation Phase
+At this stage, the input is grouped/partitioned by the given group keys. `keys_per_chunk` gives us the group key for every row in the table. We then create an `AggregateVisitor` for each aggregated column in each chunk. They are created via the helper method `make_aggregate_visitor`, which uses the aforementioned traits to create the correct visitor object. Each visitor will generate a lambda according to its ColumnType, AggregateType and AggregateFunction. These lambda will be called for every value of the aggregated column.  As an example, the lambda function for `MIN` looks like this:
+
+```C++
+[](ColumnType new_value, optional<AggregateType> current_aggregate) {
+      return (!current_aggregate || value_smaller(new_value, *current_aggregate)) ? new_value : *current_aggregate;
+    }
+```
+
+`new_value` is the next value in the column, and `current_aggregate` is the current aggregated value. Because it is an `optional`, it needs to be checked (`!current_aggregate`) and dereferenced (`*current_deference`).
+
+The results of the aggregates will be stored in the `results` map of the visitor. For each group key, it stores the result in the form of `AggregateResult<AggregateType>` which is defined as:
+
+```C++
+template <typename T>
+class AggregateResult {
+ public:
+  AggregateResult() {}
+
+  optional<T> current_aggregate;
+  size_t aggregate_count = 0;
+};
+```
+
+`current_aggregate` stored the result of the lambda functions and `aggregate_count` simply counts the number of rows in this group. This is useful for `AVG` and `COUNT`.
