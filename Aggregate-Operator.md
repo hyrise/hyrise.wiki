@@ -117,7 +117,13 @@ At this stage, the input is grouped/partitioned by the given group keys. `keys_p
 
 `new_value` is the next value in the column, and `current_aggregate` is the current aggregated value. Because it is an `optional`, it needs to be checked (`!current_aggregate`) and dereferenced (`*current_deference`).
 
-The results of the aggregates will be stored in the `results` map of the visitor. For each group key, it stores the result in the form of `AggregateResult<AggregateType>` which is defined as:
+The results of the aggregates will be stored in the `results` map of the visitor, which is defined as: 
+
+```C++
+std::shared_ptr<std::map<AggregateKey, AggregateResult<AggregateType>>> results;
+```
+
+For each group key, it stores the result in the form of `AggregateResult<AggregateType>` which is defined as:
 
 ```C++
 template <typename T>
@@ -130,4 +136,11 @@ class AggregateResult {
 };
 ```
 
-`current_aggregate` stored the result of the lambda functions and `aggregate_count` simply counts the number of rows in this group. This is useful for `AVG` and `COUNT`.
+`current_aggregate` stored the result of the lambda functions and `aggregate_count` simply counts the number of rows in this group. This is useful for `AVG` and `COUNT`. Note that we are using a regular `std::map` for the aggregations, which means that we currently cannot parallelize this phase. 
+
+## Operator Output
+The output table consist of only one chunk. The columns are, in order from left to right: groupby columns (if there are any), and then the aggregated columns. All are `ValueColumn`s and in the same order as given from the input variables, i.e. `groupby_columns` and `aggregates`. 
+
+The groupby columns will have the same type as their source columns. The aggregated column types are defined by their `aggregate_traits` (see above). The names of the aggregated columns contain the function and column name like so: `MAX(column_a)`. 
+
+Because of how we are currently writing the results, the output will probably be sorted (in ascending order) by the group keys. However, this is not defined behavior so do not rely on this!
