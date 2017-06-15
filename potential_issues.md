@@ -3,7 +3,7 @@
 ### Predicate Push-Down
 
 #### Problem
-It is not possible to push-down predicates arbitrarily.  
+It is not possible to push down predicates arbitrarily.  
 Consider this query:
 
 ```sql
@@ -20,3 +20,11 @@ If the predicate `A.c1 = 1` was pushed down, `COUNT(*)` would likely yield an in
 
 #### Impact
 Investigate whether this is only a problem when aggregate functions are used.
+
+### ON clause vs. WHERE clause
+
+#### Problem
+While filters in inner joins can be applied in the ON-clause as well as the WHERE-clause without changing the result, the same is not necessarily true for outer joins. A great explanation why can be found [here](https://stackoverflow.com/a/20981676/2362807).
+
+#### Impact
+We have to be careful when filtering tables before outer joins.
