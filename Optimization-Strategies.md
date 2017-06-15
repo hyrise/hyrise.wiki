@@ -32,6 +32,17 @@ In case of an UNION ALL it is safe to pushdown predicates and projections to bot
 
 During transformation it might happen that we chain two Projections. Merge them into one instead.
 
+### Outer Join optimization
+
+In certain situations there are (left/right/full) outer join rewrites possible to reduce the size of intermediate results. 
+
+1. ![](https://latex.codecogs.com/gif.latex?R_1&space;\xrightarrow{p_1&space;\wedge&space;p_2}&space;R_2&space;=&space;R_1&space;\xrightarrow{p_1}(\sigma_{p_2}&space;R_2)), if p<sub>2</sub> fully depends on R<sub>2</sub>
+2. ![](https://latex.codecogs.com/gif.latex?\sigma_{p_1}(R_1&space;\xrightarrow{p_2}&space;R_2)&space;=&space;(\sigma_{p_1}R_1)&space;\xrightarrow{p_2}R_2), if p<sub>1</sub> fully depends on R<sub>1</sub>
+3. ![](https://latex.codecogs.com/gif.latex?\sigma_{p_1}(R_1&space;\xrightarrow{p_2}&space;R_2)&space;=&space;\sigma_{p_1}(R_1&space;\overset{p_2}{\Join}R_2)), if p<sub>1</sub> rejects nulls on R<sub>2</sub>
+4. ![](https://latex.codecogs.com/gif.latex?\sigma_{p_1}(R_1&space;\overset{p_2}{\leftrightarrow}&space;R_2)&space;=&space;\sigma_{p_1}(R_1&space;\overset{p_2}{\leftarrow}R_2)), if p<sub>1</sub> rejects nulls on R<sub>2</sub>
+
+From: [Outerjoin simplification and reordering for query optimization](http://dl.acm.org/citation.cfm?id=244812)
+
 ### Optimizer Hints
 Several database systems offer users to specify optimizer hints, which tell the optimizer explicitly to do or refrain from applying certain optimizations. We might be able to use the documentation for those hints to gather possible strategies.  
 [Optimizer Hints - Oracle](http://docs.oracle.com/cd/B28359_01/server.111/b28286/sql_elements006.htm#SQLRF00219)
