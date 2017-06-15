@@ -43,7 +43,7 @@ In certain situations there are (left/right/full) outer join rewrites possible t
 3. ![](https://latex.codecogs.com/gif.latex?\sigma_{p_1}(R_1&space;\xrightarrow{p_2}&space;R_2)&space;=&space;\sigma_{p_1}(R_1&space;\overset{p_2}{\Join}R_2)), if p<sub>1</sub> rejects nulls on R<sub>2</sub>
 4. ![](https://latex.codecogs.com/gif.latex?\sigma_{p_1}(R_1&space;\overset{p_2}{\leftrightarrow}&space;R_2)&space;=&space;\sigma_{p_1}(R_1&space;\overset{p_2}{\leftarrow}R_2)), if p<sub>1</sub> rejects nulls on R<sub>2</sub>
 
-In these formulas the right/left arrow stands for left/right outer joins, whereas the traditional join symbol represents an inner join.
+In these formulas the right/left arrow stands for left/right outer joins, whereas the traditional join symbol represents an inner join. 'Predicate p fully depends on relation R' means here that the columns in p are a subset from R.
 
 From: [Outerjoin simplification and reordering for query optimization](http://dl.acm.org/citation.cfm?id=244812)
 
