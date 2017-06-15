@@ -27,4 +27,4 @@ Investigate whether this is only a problem when aggregate functions are used.
 While filters in inner joins can be applied in the ON-clause as well as the WHERE-clause without changing the result, the same is not necessarily true for outer joins. A great explanation why can be found [here](https://stackoverflow.com/a/20981676/2362807).
 
 #### Impact
-We have to be careful when filtering tables after executing outer joins. Generally, filters should be applied as early as possible. Luckily, the issue raised here does not contradict this. In fact, it can only lead to a problem if a filter is applied *after* the outer join.
+We have to be careful when filtering tables after executing outer joins. Generally, filters should be applied as early as possible. Luckily, the issue raised here does not contradict this. In fact, it can only lead to a problem if a filter in the ON-clause was applied *after* the outer join.
