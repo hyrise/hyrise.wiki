@@ -28,6 +28,10 @@ SELECT c1, c2, c3 FROm t GROUP BY c1, c2, c3;
 
 In case of an UNION ALL it is safe to pushdown predicates and projections to both sides.
 
+### Predicate reordering
+
+We detect adjacent predicates (Table Scans) in our binary tree and sort them by decreasing selectivity. By that we guarantee that the first predicate produces the smallest intermediate result that is possible within this predicate list. This rule is already implemented in Hyrise.
+
 ### Merge adjacent Projections
 
 During transformation it might happen that we chain two Projections. Merge them into one instead.
