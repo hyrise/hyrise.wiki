@@ -6,6 +6,18 @@ All these transformations are applied to a tree data structure, which represents
 
 To have a starting point, we will sum up some strategies from [MySQL](https://dev.mysql.com/doc/refman/5.5/en/select-optimization.html) and [Apache Spark](https://github.com/apache/spark/blob/master/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/optimizer/Optimizer.scala) below.
 
+| Strategy        | Depends on statistics?           | Implemented?  |
+| ------------- |:-------------:| -----:|
+| Predicate Pushdown      | Yes (in our implementation) | No |
+| Predicate Reordering      | Yes      | Yes |
+| Join Reordering | Yes     | No |
+| Product to Join | No | No |
+| Distinct Replacement | No | No |
+| Outer Join Optimizations | No | No |
+| Constant Folding | No | No |
+
+
+
 ### WHERE
 
 The following rules may seem trivial, but still needs to be implemented as they provide nearly-free optimizations.
