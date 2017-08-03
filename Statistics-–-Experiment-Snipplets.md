@@ -35,3 +35,8 @@ experiment(dc1=10, min1=0, max1=10, dc2=20, min2=-10, max2=20)
 experiment(dc1=10, min1=0, max1=10, dc2=20, min2=-10, max2=20, iterations=1000, rc=100, op=lambda x, y: x<y)
 
 ```
+
+For __joins__ replacing the line `rc_result_sum += sum(…` with the following might work (untested):
+```
+rc_result_sum += sum([op(element2, element1) if switched else op(element1, element2) for element1 in col1 for element2 in col2])
+```
