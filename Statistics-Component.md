@@ -8,6 +8,9 @@ Column statistics currently only work with the minimum, maximum and distinct cou
 On the long run the statistics component should offer for each operator in Hyrise a prediction of the result row count. The idea is that the statistics component offers the same interface to predict the result size of an operator as the corresponding operator. Instead of table input operators statistics uses other table statistics.
 Therefore, the statistics need to be nested in the same way as the operators in order to predict the final operators output result size.
 
+When looking into the code, start off at the table statistics header:
+ [table_statistics.hpp](/hyrise/zweirise/blob/master/src/lib/optimizer/table_statistics.hpp)
+
 **Assumptions within statistics component**
 * Uniform value distribution is assumed within a column.
 * No dependencies between different columns.
