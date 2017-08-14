@@ -5,6 +5,8 @@ In general there are sort-based joins and hash-based joins. This document shall 
 
 ## Interface
 Before starting with the Sort Merge Join implementation itself, let’s have a brief look at the provided interface, which is common for every Join in Opossum. It takes two operators, a left and a right one. The output of an Opossum operator is a new Table object, which in most cases references existing columns. Apart from the input tables the interface also defines the join columns, as well as the comparison operator such as =, !=, >, >=, <, or <=. The last parameter is the join mode (e.g. Inner, Left/Right Outer, ..). The mode is relevant if you want to output either only matches (Inner Join) or all rows from the left input with their respective matches, adding NULL values if there is no match (Left Outer Join).
+
+
     Join(
        const std::shared_ptr<AbstractOperator> left,
        const std::shared_ptr<AbstractOperator> right,
