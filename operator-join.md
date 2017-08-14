@@ -19,4 +19,4 @@ Join(
 ### More details
  * [Nested Loop Join](operator-join-nestedloop)
  * [Hash-based Join](Radix-Partitioned-and-Hash-Based-Join)
- * [Sort-based Join](operator-join-sort)
+ * [Sort-based Join](sort-merge-join)
