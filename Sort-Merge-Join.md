@@ -25,5 +25,9 @@ Introduction
 ## Evaluation
 ## Potential Improvements
 
-### Authors
+** References **
+
+[1] Balkesen et al.: _Multi-core, main-memory joins: sort vs. hash revisited_. PVLDB, Volume 7 Issue 1, September 2013, Pages 85-96
+
+** Authors **
 Fabian Dumke, Sven Ihde, Arne Mayer, Martin Boissier
