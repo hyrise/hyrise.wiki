@@ -15,19 +15,30 @@ Before starting with the Sort Merge Join implementation itself, let’s have a b
        const JoinMode mode);
 
 # Sort Merge Join
-Introduction
+Generally, sort-based joins consist of two core phases: the sort phase and the merge phase. In the sort phase, both of the input tables are sorted by the same sorting metric and order. In the merge phase, the join output is produced by going through both sorted input tables and finding equal values. In order to find matching values, an interleaved linear scan on both tables is performed. The sorting phase is considered to be the most expensive phase from a performance perspective. 
+
+
 ## Phases
+
 ### Materialization Phase
+At first, it is necessary to copy the actual values from the input tables into a temporary data structure for sorting. There are multiple reasons for this. First, the sort-merge-join disturbs the order of the input tables during the sorting. However, the input tables are considered to be constant and not modifiable by the join operator. Second, there are multiple ways to store data in OpossumDB. The data can be stored in either value columns, dictionary columns or reference columns. Reference columns do not contain the actual data, but hold a reference to the actual value in another table. In order to be able to uniformly access all input data, we need to materialize all data beforehand. During materialization we can utilise the fact that most of the data is going to be stored in dictionary columns. Because dictionary columns are stored in a sorted manner, we can materialize the data in an already sorted order without any additional costs. The sortedness of the chunks can later be exploited by recognizing that the partitioned data is going to be partially sorted.
+
 ### Partitioning Phase
+
+
 ### Sort Phase
 ### Merge Phase
 
 ## Evaluation
 ## Potential Improvements
+-Bitonic Sort
+-SIMD
+-NUMA
 
-** References **
+**References**
 
 [1] Balkesen et al.: _Multi-core, main-memory joins: sort vs. hash revisited_. PVLDB, Volume 7 Issue 1, September 2013, Pages 85-96
 
-** Authors **
+**Authors**
+
 Fabian Dumke, Sven Ihde, Arne Mayer, Martin Boissier
