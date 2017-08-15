@@ -21,18 +21,23 @@ Generally, sort-based joins consist of two core phases: the sort phase and the m
 ## Phases
 
 ### Materialization Phase
-At first, it is necessary to copy the actual values from the input tables into a temporary data structure for sorting. There are multiple reasons for this. First, the sort-merge-join disturbs the order of the input tables during the sorting. However, the input tables are considered to be constant and not modifiable by the join operator. Second, there are multiple ways to store data in OpossumDB. The data can be stored in either value columns, dictionary columns or reference columns. Reference columns do not contain the actual data, but hold a reference to the actual value in another table. In order to be able to uniformly access all input data, we need to materialize all data beforehand. During materialization we can utilise the fact that most of the data is going to be stored in dictionary columns. Because dictionary columns are stored in a sorted manner, we can materialize the data in an already sorted order without any additional costs. The sortedness of the chunks can later be exploited by recognizing that the partitioned data is going to be partially sorted.
+At first, it is necessary to copy the actual values from the input tables into a temporary data structure for sorting. There are multiple reasons for this. First, the sort-merge-join disturbs the order of the input tables during the sorting. However, the input tables are considered to be constant and not modifiable by the join operator. Second, there are multiple ways to store data in OpossumDB. The data can be stored in either value columns, dictionary columns or reference columns. Reference columns do not contain the actual data, but hold a reference to the actual value in another table. In order to be able to uniformly access all input data, we need to materialize all data beforehand. During materialization we can utilise the fact that most of the data is going to be stored in dictionary columns. Because dictionary columns are stored in a sorted manner, we can materialize the data in an already sorted order without any additional costs. The sortedness of the chunks can later be exploited by recognizing that the partitioned data is going to be partially sorted. Each chunk can be materialized independently and in parallel.
 
 ### Partitioning Phase
 
-
 ### Sort Phase
+The partitioning phase represents the first part of sorting the input tables. The partitions from the partitioning phase then need to be individually sorted. For now, we std::sort for this. For future work, 
+we could exploit the fact that the data inside the partitions is partially sorted as it consists of sorted runs, because the input chunks were sorted and each's chunks contribution to a partition is written consecutively into the partition. Each partition can be sorted independently and in parallel.
+
 ### Merge Phase
+At the beginning of the merge phase we have two tables partitioned into a specified number of partitions using an identical partitioning metric. Considering the equi-case where a value from the left table matches a value from the right table if the values are identical, we now only have to consider one partition at a time in order to find all matches, since identical values have to be in the same partition. In order to find matches, we scan through the left hand side and the right hand side of every partition in a linear fashion. In order to reduce the number of value comparisons we first identify runs of values which are consecutive ranges of the same value in a partition. Then, only the combinations of run values have to be compared only once instead of multiple times. If a match is found, the cross product the the run entries are emitted to the join output.
 
 ## Evaluation
 ## Potential Improvements
 -Bitonic Sort
+
 -SIMD
+
 -NUMA
 
 **References**
