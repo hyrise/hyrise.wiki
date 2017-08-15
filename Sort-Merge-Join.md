@@ -41,6 +41,7 @@ At the beginning of the merge phase we have two tables partitioned into a specif
 The sort merge join could greatly benefit from SIMD (Single Instruction, Multiple Data). SIMD represents data level parallelism that is implemented in modern cpus in instruction set extensions such as Intel SSE for parallel data operations in up to 128 bit wide registers.
 
 **NUMA**
+
 NUMA is an abbreviation for Non-Uniform Memory Access. In modern multiprocessor systems, every processor has its own local memory that it can access much faster than the other processors memories. A NUMA aware implementation could avoid reading from non-local memory in order to save compuation time.
 
 **References**
