@@ -40,3 +40,22 @@ For __joins__ replacing the line `rc_result_sum += sum(…` with the following m
 ```
 rc_result_sum += sum([op(element2, element1) if switched else op(element1, element2) for element1 in col1 for element2 in col2])
 ```
+
+Equal value distribution table was generated with this snippet:
+```
+import os
+from itertools import product
+
+def uniform_int_dist():
+	res = 'full|lower|middle|upper' + os.linesep
+	res += 'int|int|int|int' + os.linesep
+	full = list(range(0, 6))
+	lower = list(range(0, 3))
+	middle = list(range(1, 3))
+	above = list(range(1, 6))
+	for (f, l, m, a) in product(full, lower, middle, above):
+		res += '|'.join(str(x) for x in [f, l, m, a]) + os.linesep
+	return res
+
+print(uniform_int_dist())
+```
