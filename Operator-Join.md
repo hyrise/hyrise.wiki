@@ -16,6 +16,18 @@ Join(
    const JoinMode mode);
 ```
 
+### Join Types Glossary
+ * Inner Join: only rows with a join partner are appearing in the output
+ * Left Outer Join: rows with a join partner and rows from the left side without a join partner are appearing in the output. For non-matching rows, null values are inserted for the right side.
+ * Right Outer Join: rows with a join partner and rows from the right side without a join partner are appearing in the output. For non-matching rows, null values are inserted for the left side.
+ * (Full) Outer Join: rows with a join partner and rows without a join partner for both sides are appearing in the output. For non-matching rows, null values are inserted for the non-matching side.
+ * Equi Join: equality is used as the join predicate.
+ * Inequality Joins: joins using the operators <, <=, >, >=, !=
+ * Cross Join: the output is the cross product of the input tables
+ * Natural Join: an equi join where the columns that have the same name are used as the join columns.
+ * Self Join: one table used for both input tables.
+ * Semi Join: a projection of the natural join on one of the input tables columns
+
 ### More details
  * [Nested Loop Join](operator-join-nestedloop)
  * [Hash-based Join](Radix-Partitioned-and-Hash-Based-Join)
