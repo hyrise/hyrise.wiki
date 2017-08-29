@@ -27,11 +27,11 @@ At first, it is necessary to copy the actual values from the input tables into a
 
 For the partitioning phase we use two different partitioning methods. The reason for this is that we have different requirements for the output of the partitioning for different join-cases. For the equi-join case it is important, that the same values are placed in the same partitions and that the partitions are individually sorted. However, sortedness between the different partitions is not required. 
 
-## Radix Partitioning ##
+### Radix Partitioning ###
 
 For the equi case we use radix partitioning on the n least significant bits of every value. We use the least significant bits instead of the most significant bits because it less likely to result in a skewed partitioning. For real-world data, lower values are much more likely to appear than higher values. Therefore partitioning on the most significant bits would result in most partitions being empty.
 
-## Range Partitioning ##
+### Range Partitioning ###
 
 For the non-equi case (<, <=, >, >=) we use range partitioning. This guarantees complete sortedness, even between the partitions, which is required for the merge phase for the non-equi case. Range Partitioning partitions the data into a specified amount of partitions. The respective values ranges for each partition are determined by sampling the input chunk values. Finally, each value is moved into it's appropriate partition.
 
