@@ -2,6 +2,7 @@
 
 * **Reading Operators**
   * [Join](operator-join)
+  * [Aggregate](aggregate-operator)
   * Scan
   * Projection
  * **Operators**
