@@ -1,5 +1,10 @@
 ## Potential Future Work
 
+### General Issues
+
+#### Constant Mappings are case-sensitive
+For now all the constant mappings are case-sensitive, meaning that a query like ```SELECT COUNT(*) FROM T``` will be executed as expected, whereas ```SELECT Count(*) FROM T``` would fail because of a missing mapping. 
+
 ### Testing & Benchmarking
 
 #### Complete TPC-C
