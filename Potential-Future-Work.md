@@ -107,3 +107,7 @@ A quite advanced rule could be added to the optimizer to find *JOINs* that are n
 * Migrate `TEST_F(SQLQueryOperatorTest, DISABLED_ComplexQueryTest)` to SQLtoResultTest
 * `Expression::to_string()` should support logical operators
 * Check enabling disabled benchmarks in sql_benchmark
+* In `SQLToASTTranslator::_translate_select()` assert for function ref being aggregate
+* `// TODO(anybody): Translate TOP` ???
+* `SQLToASTTranslator::_translate_order_by` doesn't support ordering by aggregate columns
+* Queries like `SELECT * FROM t WHERE 1 BETWEEN a AND 3` are no supported, see comment in `SQLToASTTranslator::_translate_predicate`
