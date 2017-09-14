@@ -51,7 +51,7 @@ Generall, there are three types of subqueries:
     FROM t2
 )
 ```
-We currently support the first type of subqueries, but we do not yet handle aliases for them.  
+We currently support the first type of subqueries, but we **do not yet handle aliases for them**.  
 The second and third types of queries are unsupported as of now. One way to support these types of subqueries would be for the `SQLToASTTranslator` to rewrite the query to a *JOIN*. There is a great potential for optimization in the third case because the optimizer can use the knowledge that the value in use is the minimum for column *a* of table *t*. It could therefore employ the statistics it has to estimate the cardinality of the *JOIN*.  
 Note that the `IN` operator is not supported by Hyrise per se, but every `IN` clause we could come up with so far can be rewritten as a *JOIN*.
 
@@ -111,3 +111,4 @@ A quite advanced rule could be added to the optimizer to find *JOINs* that are n
 * `// TODO(anybody): Translate TOP` ???
 * `SQLToASTTranslator::_translate_order_by` doesn't support ordering by aggregate columns
 * Queries like `SELECT * FROM t WHERE 1 BETWEEN a AND 3` are no supported, see comment in `SQLToASTTranslator::_translate_predicate`
+* `TODO(anybody): uncomment test once filtering after joins works.`
