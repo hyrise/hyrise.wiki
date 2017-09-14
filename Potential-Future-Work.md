@@ -92,3 +92,16 @@ If a query has a predicate like `x >= a AND x <= b` it could be transformed to `
 
 #### JOIN elimination
 A quite advanced rule could be added to the optimizer to find *JOINs* that are not necessary. This [article](https://blog.jooq.org/2017/09/01/join-elimination-an-essential-optimiser-feature-for-advanced-sql-usage/?utm_source=dbweekly&utm_medium=email) provides a nice introduction into some *JOINs* that can be avoided.
+
+### Operators
+
+#### Projection doesn't support multi-type operations
+
+`SELECT a+b FROM t` doesn't work if `a` and `b` have different types.
+
+
+### Misc
+
+* Migrate `TEST_F(SQLQueryOperatorTest, DISABLED_ComplexQueryTest)` to SQLtoResultTest
+* `Expression::to_string()` should support logical operators
+* Check enabling disabled benchmarks in sql_benchmark
