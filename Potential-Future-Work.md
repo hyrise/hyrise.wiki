@@ -72,6 +72,8 @@ HAVING AVG(c) > 5
 ```
 The difference is that the aggregate used in the *HAVING* clause is not part of the *SELECT* clause. Hyrise currently does not support the second type of query because it first translates the *SELECT* list to an `Aggregate` operator, and then uses that as input for a `TableScan`, which filters rows according to the *HAVING* clause. The translator won't be able to find the column to filter on because the `Aggregate` does not create it. Therefore, the translator should include the aggregate functions of the HAVING clause in the `Aggregate`. These clauses can be arbitrarily complex (think subqueries), but it would be a start to support at least the basic functionality.
 
+**Note** In the current implementation, ALIASing the aggregate in the select list such as `SELECT SUM(a) as b FROM t GROUP BY c HAVING SUM(a) > 5` will not work, since Expressions are compared using their ALIAS as well. See `find_column_id_for_expression`
+
 #### Temporary columns
 Some operators create temporary columns that are only used by the subsequent operator, but should not be part of the result set (see the *HAVING* functionality right above). We might want to have an option in the translator to mark a column as temporary and then use a `Projection` as the final operator to remove all those temporary columns from the result.
 
