@@ -102,6 +102,27 @@ A quite advanced rule could be added to the optimizer to find *JOINs* that are n
 `SELECT a+b FROM t` doesn't work if `a` and `b` have different types.
 
 
+### Statistics component
+
+#### Histograms for more precise predictions
+Currently, only the min and max value as well as the distinct count of a column are used in statistics component. This is sufficient for columns with equal value distributions but inaccurate if outliers are present.
+
+#### Efficiently gathering statistics
+Min and max values and the distinct count of a column are currently calculated via an unscheduled aggregate operator. Especially the calculation of the distinct count can be done more efficiently outside of an operator as it is currently achieved by looking at the row count of the result table of a group by.
+
+#### Updating statistics
+Statistics for a column are generated when needed but never updated. A functionality to update statistics is therefore needed. Updates could be triggered manually or after a certain amount of time or changes to a table.
+
+#### Support other operators besides table scans and joins in statistics component
+Support for other operators like aggregates and projections is essential for the translator. It needs to be able to get an approximate row count from the statistics component for each of his AST nodes. Statistics should also be able to predict a selectivity of the validate operator based on the number of deleted entries within a table.
+
+#### Better estimations for string columns
+Selectivity estimations are less accurate as strings cannot be subtracted from each other like numbers. Therefore, statistics component currently returns for the predicate greater than ‘m’ on a string column, which contains all letters of the alphabet, a default selectivity for open ended ranges of 1/3. The actual selectivity in this example is 1/2 as the character m is the 13th of 26 characters.
+
+#### Incorporate chunk concept
+Generate chunk statistics with column chunk statistics during chunk compression as data within a compressed chunk does not change. Combine all column chunk statistics of a column during creation of column statistics.
+
+
 ### Misc
 
 * Migrate `TEST_F(SQLQueryOperatorTest, DISABLED_ComplexQueryTest)` to SQLtoResultTest
@@ -112,3 +133,6 @@ A quite advanced rule could be added to the optimizer to find *JOINs* that are n
 * `SQLToASTTranslator::_translate_order_by` doesn't support ordering by aggregate columns
 * Queries like `SELECT * FROM t WHERE 1 BETWEEN a AND 3` are no supported, see comment in `SQLToASTTranslator::_translate_predicate`
 * `TODO(anybody): uncomment test once filtering after joins works.`
+* Support predicates with different types of value and column in statistics component.
+* Support type AllParameterVariant instead of AllTypeVariant for value2 in statistics component.
+* Selectivity calculations for greater/smaller than predicates on integer columns are imprecise. See TODO in function `estimate_selectivity_for_two_column_predicate` in `column_statistics.cpp`.
