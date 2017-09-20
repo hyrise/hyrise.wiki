@@ -105,16 +105,18 @@ A quite advanced rule could be added to the optimizer to find *JOINs* that are n
 ### Statistics component
 
 #### Histograms for more precise predictions
-Currently, only the min and max value as well as the distinct count of a column are used in statistics component. This is sufficient for columns with equal value distributions but inaccurate if outliers are present.
+Currently, only the min and max value as well as the distinct count and null value ratio of a column are used in statistics component. This is sufficient for columns with equal value distributions but inaccurate if outliers are present.
 
-#### Efficiently gathering statistics
-Min and max values and the distinct count of a column are currently calculated via an unscheduled aggregate operator. Especially the calculation of the distinct count can be done more efficiently outside of an operator as it is currently achieved by looking at the row count of the result table of a group by.
+#### Efficient gathering of statistics
+Statistics are currently calculated via an unscheduled aggregate operator. Especially the calculation of the distinct count can be done more efficiently outside of an operator as it is currently achieved by looking at the row count of the result table of a group by.
 
 #### Updating statistics
-Statistics for a column are generated when needed but never updated. A functionality to update statistics is therefore needed. Updates could be triggered manually or after a certain amount of time or changes to a table.
+Statistics for a column are generated when needed but never updated. A functionality to update statistics is therefore needed. Updates could be triggered manually or after a certain amount of time or changes to a table, or when the estimations become bad despite precise statistics (such as histograms).
 
 #### Support other operators besides table scans and joins in statistics component
-Support for other operators like aggregates and projections is essential for the translator. It needs to be able to get an approximate row count from the statistics component for each of his AST nodes. Statistics should also be able to predict a selectivity of the validate operator based on the number of deleted entries within a table.
+Support for other operators like aggregates, unions and projections is essential for the translator. It needs to be able to get an approximate row count from the statistics component for each of his AST nodes. Statistics should also be able to predict a selectivity of the validate operator based on the number of deleted entries within a table.
+
+Basically every operator that changes the table should have one statistics pendant.
 
 #### Better estimations for string columns
 Selectivity estimations are less accurate as strings cannot be subtracted from each other like numbers. Therefore, statistics component currently returns for the predicate greater than ‘m’ on a string column, which contains all letters of the alphabet, a default selectivity for open ended ranges of 1/3. The actual selectivity in this example is 1/2 as the character m is the 13th of 26 characters.
