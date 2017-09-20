@@ -11,7 +11,7 @@ To have a starting point, we will sum up some strategies from [MySQL](https://de
 | Predicate Pushdown      | Yes (in our implementation) | No |
 | Predicate Reordering      | Yes      | Yes |
 | Join Reordering | Yes     | No |
-| Product to Join | No | No |
+| Product to Join | No | Yes |
 | Distinct Replacement | No | No |
 | Outer Join Optimizations | No | No |
 | Constant Folding | No | No |
