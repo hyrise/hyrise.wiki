@@ -1,25 +1,5 @@
 ## Potential Future Work
 
-### General Issues
-
-#### Constant Mappings are case-sensitive
-For now all the constant mappings are case-sensitive, meaning that a query like ```SELECT COUNT(*) FROM T``` will be executed as expected, whereas ```SELECT Count(*) FROM T``` would fail because of a missing mapping. 
-
-### Testing & Benchmarking
-
-#### Complete TPC-C
-The TPC-C benchmark currently works with hand-written query plans. Now that the SQL translator should be able to handle all existing TPC-C queries, this can be changed.
-Additionally, not all scenarios have been implemented, both with regards to tests as well as benchmarks.
-More details can be found in the source code.
-
-#### Complete TPC-H
-We started to implement TPC-H tests, but they operate on very small example tables, mainly to test that they can be compiled and executed without exceptions.
-The TPC-H suite could be enhanced by supporting more queries and also by implementing them as benchmarks. The TPC-H table generator already exists in the code base but is not used yet.
-
-#### TPC-H verification with SQLite
-We verify the TPC-C scenarios with SQLite to make sure that Hyrise is doing the right thing. This should be done for TPC-H as well.
-However, the more likely way of going forward is a query test suite that will be compared with SQLite, which is not being tailored to TPC-C/H benchmarks.
-
 ### Translators
 
 #### Sub-SELECTs
