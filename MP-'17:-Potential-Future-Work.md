@@ -2,41 +2,6 @@
 
 ### Translators
 
-#### Sub-SELECTs
-Generall, there are three types of subqueries:
- 1. Subqueries that return a table, e.g.:
- ```sql
- SELECT *
- FROM (
-    SELECT a, b
-    FROM t
- ) as s
- WHERE
-    s.a > 5;
-```
- 2. Subqueries that return a column, e.g.:
- ```sql
- SELECT *
- FROM t
- WHERE a IN (
-    SELECT a
-    FROM t2
-    WHERE b > 100
-)
-```
-3. Subqueries that return a scalar, e.g.:
- ```sql
- SELECT *
- FROM t
- WHERE a = (
-    SELECT MIN(a)
-    FROM t2
-)
-```
-We currently support the first type of subqueries, but we **do not yet handle aliases for them**.  
-The second and third types of queries are unsupported as of now. One way to support these types of subqueries would be for the `SQLToASTTranslator` to rewrite the query to a *JOIN*. There is a great potential for optimization in the third case because the optimizer can use the knowledge that the value in use is the minimum for column *a* of table *t*. It could therefore employ the statistics it has to estimate the cardinality of the *JOIN*.  
-Note that the `IN` operator is not supported by Hyrise per se, but every `IN` clause we could come up with so far can be rewritten as a *JOIN*.
-
 #### Support HAVING functions that are not in SELECT clause
 Typically, *HAVING* queries look something like this:
 ```sql
