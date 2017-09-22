@@ -27,6 +27,8 @@ The following rules may seem trivial, but still needs to be implemented as they 
     - Constant condition removal: ```5 < 10``` => ```true```
 - COUNT(*) without WHERE can use statistics instead of querying the table
 
+![](https://screenshots.firefox.com/xUnjvU4HoXBxKBWU/db.inf.uni-tuebingen.de)
+
 ### DISTINCT 
 
 Rewrite the query by using GROUP BY instead of DISTINCT:
@@ -79,3 +81,4 @@ Several database systems offer users to specify optimizer hints, which tell the 
 ### Further Links
 * [Query Transformations - Oracle](http://docs.oracle.com/cd/B28359_01/server.111/b28274/optimops.htm#i37745)
 * [Understanding Access Paths - Oracle](http://docs.oracle.com/cd/B28359_01/server.111/b28274/optimops.htm#i44851)
+
