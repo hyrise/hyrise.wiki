@@ -28,7 +28,7 @@ The following rules may seem trivial, but still needs to be implemented as they 
 - COUNT(*) without WHERE can use statistics instead of querying the table
 
 
-![https://screenshots.firefox.com/xUnjvU4HoXBxKBWU/db.inf.uni-tuebingen.de]()
+![](https://screenshots.firefox.com/xUnjvU4HoXBxKBWU/db.inf.uni-tuebingen.de)
 
 ### DISTINCT 
 
