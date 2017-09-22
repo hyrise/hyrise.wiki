@@ -11,6 +11,8 @@ Generall, there are three types of subqueries:
     SELECT a, b
     FROM t
  ) as s
+ WHERE
+    s.a > 5;
 ```
  2. Subqueries that return a column, e.g.:
  ```sql
