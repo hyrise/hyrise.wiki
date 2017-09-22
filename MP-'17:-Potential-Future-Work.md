@@ -2,24 +2,8 @@
 
 ### Translators
 
-#### Support HAVING functions that are not in SELECT clause
-Typically, *HAVING* queries look something like this:
-```sql
-SELECT a, SUM(b)
-FROM t
-GROUP BY a
-HAVING SUM(b) > 100
-```
-However, queries like this one are allowed as well:
-```sql
-SELECT a, SUM(b)
-FROM t
-GROUP BY a
-HAVING AVG(c) > 5
-```
-The difference is that the aggregate used in the *HAVING* clause is not part of the *SELECT* clause. Hyrise currently does not support the second type of query because it first translates the *SELECT* list to an `Aggregate` operator, and then uses that as input for a `TableScan`, which filters rows according to the *HAVING* clause. The translator won't be able to find the column to filter on because the `Aggregate` does not create it. Therefore, the translator should include the aggregate functions of the HAVING clause in the `Aggregate`. These clauses can be arbitrarily complex (think subqueries), but it would be a start to support at least the basic functionality.
-
-**Note** In the current implementation, ALIASing the aggregate in the select list such as `SELECT SUM(a) as b FROM t GROUP BY c HAVING SUM(a) > 5` will not work, since Expressions are compared using their ALIAS as well. See `find_column_id_for_expression`
+#### Aliases for Aggregates are not handled correctly
+In the current implementation, ALIASing the aggregate in the select list such as `SELECT SUM(a) as b FROM t GROUP BY c HAVING SUM(a) > 5` will not work, since Expressions are compared using their ALIAS as well. See `find_column_id_for_expression`
 
 #### Temporary columns
 Some operators create temporary columns that are only used by the subsequent operator, but should not be part of the result set (see the *HAVING* functionality right above). We might want to have an option in the translator to mark a column as temporary and then use a `Projection` as the final operator to remove all those temporary columns from the result.
@@ -71,11 +55,12 @@ Selectivity estimations are less accurate as strings cannot be subtracted from e
 #### Incorporate chunk concept
 Generate chunk statistics with column chunk statistics during chunk compression as data within a compressed chunk does not change. Combine all column chunk statistics of a column during creation of column statistics.
 
+#### Imprecise selectivity calculations
+Selectivity calculations for greater/smaller than predicates on integer columns are imprecise. See TODO in function `estimate_selectivity_for_two_column_predicate` in `column_statistics.cpp`.
+
 
 ### Misc
 
 * `SQLToASTTranslator::_translate_order_by` doesn't support ordering by aggregate columns
 * Queries like `SELECT * FROM t WHERE 1 BETWEEN a AND 3` are no supported, see comment in `SQLToASTTranslator::_translate_predicate`
 * Support predicates with different types of value and column in statistics component.
-* Support type AllParameterVariant instead of AllTypeVariant for value2 in statistics component.
-* Selectivity calculations for greater/smaller than predicates on integer columns are imprecise. See TODO in function `estimate_selectivity_for_two_column_predicate` in `column_statistics.cpp`.
