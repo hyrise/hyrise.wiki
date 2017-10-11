@@ -11,6 +11,6 @@ There are 2 places to add dependencies: `install.sh` and `Dockerfile`
 
 We run the `install.sh` script before each build on the jenkins server. This ensures we have all required dependencies installed there and allows developers to add dependencies without having to push a new docker image.
 
-To keep the time for installing these packages low, we add these dependencies also to the `Dockerfile` and update the image periodically. (Packages already in the image will be skipped during install.sh execution which speeds up jenkins builds)
+To keep the time for installing these packages low, we add these dependencies also to the `Dockerfile`. (Packages already in the image will be skipped during install.sh execution which speeds up jenkins builds)
 
-So if you need to modify dependencies, add them to both `install.sh` and `Dockerfile` and either push the new image yourself or wait until the next scheduled rebuild of the image.
+So if you need to modify dependencies, add them to both `install.sh` and `Dockerfile` and push the new image.
