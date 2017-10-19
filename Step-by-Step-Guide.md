@@ -1,4 +1,4 @@
-This short tutorial explains how to get, setup, and run Hyrise. Please follow consider our [readme](https://github.com/hyrise/hyrise/blob/master/README.md) for specific build/compiler options.
+This short tutorial explains how to get, setup, and run Hyrise. Please refer to our [readme](https://github.com/hyrise/hyrise/blob/master/README.md) for specific build/compiler options.
 
 ### Get the Hyrise source code
 
@@ -16,8 +16,5 @@ This short tutorial explains how to get, setup, and run Hyrise. Please follow co
 ### Run Hyrise
 
 1. Start the console: `./cmake-build-debug/hyriseConsole`
-1. 
-....
-
-
-
+1. Get instructions: `help`
+1. Load small TPC-H example tables: ``
