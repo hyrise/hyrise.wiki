@@ -1,2 +1,22 @@
-This short tutorial explains how to install, setup, and run Hyrise
+This short tutorial explains how to get, setup, and run Hyrise. Please follow consider our [readme](https://github.com/hyrise/hyrise/blob/master/README.md) for specific build/compiler options.
+
+### Get the Hyrise source code
+
+1. Clone the repository and enter the directory: `git clone git@github.com:hyrise/hyrise.git && cd hyrise`
+
+### Install the dependencies and prepare the build
+
+1. Let the install script handle Hyrise's dependencies: `./install.sh`
+1. Create the build directory: `mkdir cmake-build-debug && cd cmake-build-debug`
+1. Generate Makefiles: `cmake ..`
+1. Build the Hyrise Console: `make hyriseConsole -j [#Threads]
+1. Leave the build directory: `cd ..`
+
+### Run Hyrise
+
+1. Start the console: `./cmake-build-debug/hyriseConsole`
+1. 
+....
+
+
 
