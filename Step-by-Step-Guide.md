@@ -17,4 +17,4 @@ This short tutorial explains how to get, setup, and run Hyrise. Please refer to 
 
 1. Start the console: `./cmake-build-debug/hyriseConsole`
 1. Get instructions: `help`
-1. Load small TPC-H example tables: ``
+1. Load small TPC-H example tables: `script src/test/tables/tpch/load.script`
