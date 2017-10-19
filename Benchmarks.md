@@ -14,3 +14,4 @@
 
 * CH-benCHmark
 * [OLTP Bench](https://github.com/oltpbenchmark/oltpbench)
+* [Star Schema Benchmark](https://seanstuber.wordpress.com/2017/06/14/setting-up-the-star-schema-benchmark-ssb-in-oracle/)
