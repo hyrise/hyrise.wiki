@@ -1,6 +1,8 @@
 # Chunking Concept
-   * each table consists of a vector of chunks, each chunks has the same columns as the table
-   * each table has a default chunk size (in case the chunk size is 0, the rows per chunk is unlimited)
+
+In Hyrise, each table is horizontally partitioned into one or more units. These units are called chunks:
+   * all chunks of the same table share the same relational structure
+   * each table has a default chunk size
    * new tuples are added to the most recent chunk until this chunk reaches the chunk size limit
    * after a chunk is full, a new chunk for incoming tuples is created and the just filled chunk is considered **read-only**
 
