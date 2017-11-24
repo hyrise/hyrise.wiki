@@ -7,7 +7,7 @@
 * [Indexes](indexes)
 
 ## Remarks
-* [macOS Library Linking Issues](mac-os-library-link-issue)
+* [macOS Issues and Help](macOS-issues-and-help)
 
 ## Resources
 * [Benchmarks (Speed Center)](http://pella.eaalab.hpi.uni-potsdam.de:8080)
