@@ -11,10 +11,6 @@ Some operators create temporary columns that are only used by the subsequent ope
 #### UNION
 The translator currently does not translate *UNION* queries. The respective operator already exists.
 
-#### NATURAL JOIN
-The translator currently does not handle *NATURAL JOIN* queries. It is, however, the task of the `SQLToASTTranslator` to find the columns to join on and subsequently create a `JoinNode` of type *INNER JOIN*.
-The operators currently only support a single pair of *JOIN* columns, so the translator should fail if there is more than one column with the same name in both input tables.
-
 ### Rules
 
 #### Remove unnecessary Projections
