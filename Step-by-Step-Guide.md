@@ -2,7 +2,7 @@ This short tutorial explains how to get, setup, and run Hyrise. Please refer to 
 
 ### Get the Hyrise source code
 
-1. Clone the repository: `git clone git@github.com:hyrise/hyrise.git`
+1. Clone the repository: `git clone --recursive git@github.com:hyrise/hyrise.git`
 1. Enter the Hyrise directory: `cd hyrise`
 
 ### Install the dependencies and prepare the build
