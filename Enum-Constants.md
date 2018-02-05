@@ -15,9 +15,9 @@ using int32_t = int;
 class Date;
 
 enum class DataType { Int, Date };
-auto data_types = hana::make_tuple(
-    hana::make_pair(enum_c<DataType::Int>, type_c<int32_t>),
-    hana::make_pair(enum_c<DataType::Date>, type_c<int32_t>));
+auto data_types = make_tuple(
+    make_pair(enum_c<DataType::Int>, type_c<int32_t>),
+    make_pair(enum_c<DataType::Date>, type_c<int32_t>));
 ```
 
 This is how our definition could look like. At the moment, we have specialised implementations for data types in several classes (e.g. `AggregateTraits`). We don’t use the enum there to decide what to do, but the actual types. This wouldn’t be possible anymore. What we could do instead, is use the enums using tag-dispatching. We could update `resolve_data_type` to output `enum_constant`s instead of `hana::basic_type`s and then do the following:
