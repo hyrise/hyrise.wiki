@@ -5,6 +5,7 @@
 ## Documentation
 * [Operators](operators)
 * [Indexes](indexes)
+* [Enum Constants](enum-constants)
 
 ## Remarks
 * [macOS Issues and Help](macOS-issues-and-help)
