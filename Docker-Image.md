@@ -1,6 +1,6 @@
 ## Update Docker Image
 To update the Docker image, modify `Dockerfile` and build the image via
-`docker build -t hyrise/opossum-ci:$TAG`
+`docker build -t hyrise/opossum-ci:$TAG .`
 
 You can either reuse the current tag (caution: you will override the old image) or specify a new tag to keep the old image. When using a new tag, update the `Jenkinsfile` to use the new image.
 
