@@ -38,7 +38,7 @@ In the next 2 subsections the different methods are described in detail.
 
 Regardless of the used method the result of a run will be written in a file named `callgrind.out.<PID>`. In order to explore those results *kcachegrind* (respectively *qcachegrind*) might be the tool of your choice. *kcachegrind* is part of the *Valgrind* linux package and does not need to be installed additionally. Simply run `kcachegrind callgrind.out.<PID>`. The graphic below depicts the user interface of *kcachegrind*. It provides some nice features, such as call graphs, execution time and frequency of a method, the callers and callees of a function, and so on.
 
-![User interface of *kcachegrind*](https://imgur.com/VvY8OZh)
+![User interface of *kcachegrind*](https://imgur.com/VvY8OZh.jpg)
 
 #### Profiling an entire program
 
@@ -105,7 +105,7 @@ Again, we have to compile the program first via: `g++ simple.cpp -o simple.out`.
 
 The profiling results have changed in comparison to the previous method. The root node of the resulting call graph is no longer the *main* method, but the *add* method (see graphic below).
 
-![Result of profiling *add*](https://imgur.com/VvY8OZh)
+![Result of profiling *add*](https://imgur.com/VvY8OZh.jpg)
 
 ## Apple Instruments
 
