@@ -25,7 +25,11 @@ in order to install the tool suite.
 
 #### macOS
 
-TODO
+Valgrind is not supported on the current macOS version (High Sierra). In older versions it can be installed with `brew install valgrind`
+
+You can install the visualization tool *qcachegrind* on macOS High Sierra though. This tool lets you explore the profiling results from a linux results by importing the output files (as described in the next section).
+
+To install *qcachegrind* run: `brew install qcachegrind`
 
 ### Usage
 
