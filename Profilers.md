@@ -134,10 +134,60 @@ Tip 2: If you want to change the _Arguments_ or _Working Directory_ fields you f
 
 TODO
 
-## Intel vTune
+## Intel vTune Amplifier
 
-TODO
+Intel vTune Amplifier is a commercial profiler and part of the *Parallel Studio*, but available for free to students. It is available for Windows, Linux and macOS, however, local data collection on macOS is not supported. It performs statistical sampling. It features different analysis types and has access to performance counters in Intel CPUs.
 
+### Installation
+
+Register on the [Intel page for a Parallel Studio license](https://software.intel.com/en-us/qualify-for-free-software/student) and download the installer. Run the installer and follow the instructions.
+
+If you want to profile code on the same machine, it is recommended to install the kernel driver.
+
+When collecting data on Linux, it is suggested to change two runtime kernel parameters:
+* Allow processes to trace other processes: `echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope`
+* Allow processes to get event data about other processes: `echo 0 | sudo tee /proc/sys/kernel/perf_event_paranoid`
+
+### Running analyses
+
+In order to get not only function names, but also call stack information (highly recommended), the binary needs to contain debug symbols. We therefore suggest building the binary in CMake build type `RelWithDebInfo`.
+
+The profiler can be run locally or even remotely via SSH. Remote data collection however requires vTune Amplifier to be installed also on the remote machine.
+
+It suports starting an analysis in "paused" state, which means that the analyzed program will start running, but no data will be collected. This is useful to skip uninteresting parts. If e.g. initial data generation should be skipped, there is the option *Analysis Target -> [x] Automatically resume collection after (sec)*.
+
+![vTune Amplifier - Memory Access - Bottom-up view](https://i.imgur.com/YT725aw.png)
+
+
+#### Analysis types
+
+This is not a complete list. Here, we only highlight analysis types that we found useful for our needs.
+
+##### Basic Hotspots
+
+This performs code profiling like other tools, giving suggestions on expensive code parts ("hotspots"). It does not require the kernel driver to be installed.
+
+##### Advanced Hotspots
+
+This type performs code profiling aided by the kernel driver, which allows finer resolution and lower overhead. It also presents some performance counter values. We found that it provides more data, but in result leads to a more cluttered result.
+
+When using this type, we suggest picking *Event mode: USER* to prevent system and kernel methods from being collected.
+
+##### Memory Access
+
+This analysis uses hardware events to analyze memory accesses, showing memory bandwidth utilization, cache misses and information about memory-bound methods. It seems to only work on CPUs based on Sandy Bridge and newer.
+
+##### General Exploration
+
+This analysis collects all available performance events. Since only a subset of these counters can be active at any given time, it usually needs to run the application multiple times to collect all data.
+
+Unfortunately, the event names are often not self-explanatory. A description of each event can be found in the "Analysis Type" tab when viewing the analysis result.
+
+#### Comparison
+
+Two analysis results can be compared, yielding a diff that shows changes between these two results. Because of statistical sampling, noise is introduced in every result which leads to a noisy diff. Usually, only the top changes are of interest.
+
+We found that sometimes, stack frame information is garbled or lost and functions appear multiple times in different locations. This makes it harder to see what is really relevant.
 
 -----
 This page is going to be updated regularly during the next months.
