@@ -5,11 +5,11 @@ Thus, full column scans are no longer needed and the scan performance is greatly
 
 For Hyrise, there are currently three index implementations available:
 
-* [GroupKeyIndex](GroupKey-Index)
-* [CompositeGroupKeyIndex](Composite-GroupKey-Index)
-* [AdaptiveRadixTreeIndex](AdaptiveRadixTree-(ART)-Index)
+* [GroupKeyIndex](Indexes_GroupKey)
+* [CompositeGroupKeyIndex](Indexes_CompositeGroupKey)
+* [AdaptiveRadixTreeIndex](Indexes_ART)
 
-They all implement the [BaseIndex-interface](BaseIndex).
+They all implement the [BaseIndex-interface](Indexes_BaseIndex).
 
 A more detailed description of each index and the BaseIndex can be found on the respective wiki-page linked above.
 
