@@ -27,7 +27,6 @@ Each chunk stores three pieces of information per row:
 
 Tables that are loaded into the query plan using the `GetTable` operator contain all entries, both valid and invalid. One of the first steps is to remove all invisible rows by adding the `Validate` operator to the query plan. It uses the following truth table to determine if a table should be visible or not:
 
-| ------------------- | ---------------------------------- | -------------------------------- | -------- | ------------------------------------- |
 | tids[row] == tx.tid | tx.snapshot_cid >= begin_cids[row] | tx.snapshot_cid >= end_cids[row] | Visible? | Comment                               |
 | ------------------- | ---------------------------------- | -------------------------------- | -------- | ------------------------------------- |
 | yes                 | yes                                | yes                              | No       | Own Delete, committed                 |
@@ -38,13 +37,11 @@ Tables that are loaded into the query plan using the `GetTable` operator contain
 | yes                 | no                                 | no                               | Yes      | Own Insert                            |
 | no                  | yes                                | no                               | Yes      | Past Insert or Future Delete          |
 | no                  | no                                 | no                               | No       | Uncommitted Insert or Future Insert   |
-| ------------------- | ---------------------------------- | -------------------------------- | -------- | ------------------------------------- |
 
 ## Row Lifecycle
 
 A row goes through the following life cycle from memory allocation to deletion:
 
-| --------- | --------------- | ------------- | -------------------------------------- | ----------------------------- |
 | tids[row] | begin_cids[row] | end_cids[row] | `TransactionManager._last_commit_id`   | Status                        |
 | --------- | --------------- | ------------- | -------------------------------------- | ----------------------------- |
 | --        | Inf             | Inf           | 12                                     | Init                          |
@@ -54,4 +51,3 @@ A row goes through the following life cycle from memory allocation to deletion:
 | 6         | 13              | Inf           | 13                                     | delete uncommitted            |
 | 6         | 13              | 14            | 13                                     | delete commit in prog.        |
 | 6         | 13              | 14            | 14                                     | delete committed              |
-| --------- | --------------- | ------------- | -------------------------------------- | ----------------------------- |
