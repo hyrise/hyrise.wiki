@@ -1,4 +1,4 @@
-This short tutorial explains how to get, setup, and run Hyrise. Please refer to our [readme](https://github.com/hyrise/hyrise/blob/master/README.md) for specific build/compiler options.
+This short tutorial explains how to get, setup, and run Hyrise. Please refer to our [readme](https://github.com/hyrise/hyrise/blob/master/README) for specific build/compiler options.
 
 ### Get the Hyrise source code
 
@@ -34,4 +34,4 @@ ORDER BY revenue DESC;
 6. Experiment with our visualization (graphviz needed): `visualize [QUERY]`
 
 
-Please refer to the console's `help` function, our [readme](https://github.com/hyrise/hyrise/blob/master/README.md) or [wiki](https://github.com/hyrise/hyrise/wiki) for further information.
+Please refer to the console's `help` function, our [readme](https://github.com/hyrise/hyrise/blob/master/README) or [wiki](https://github.com/hyrise/hyrise/wiki) for further information.

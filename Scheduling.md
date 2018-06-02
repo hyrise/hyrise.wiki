@@ -4,11 +4,11 @@
 
 ## Inter-Query Parallelism
 
-When a scheduler is enabled, multiple queries can be executed at the same time. [Multi-Version Concurrency Control](MVCC.md) makes sure that modifying queries respect the ACID criteria.
+When a scheduler is enabled, multiple queries can be executed at the same time. [Multi-Version Concurrency Control](MVCC) makes sure that modifying queries respect the ACID criteria.
 
 ## Inter-Operator Parallelism
 
-For execution, [operators](Operators.md) are wrapped in `OperatorTask`s. While the former deal with the relational algebra side of things, the latter are responsible for being executed in the correct order and aborting if a transaction fails. We express dependencies between operators as a directed acylic graph of successors. If a task is complete, it decrements the predecessor count of its successors. Once the count is zero, the successor tasks either asks the scheduler to be scheduled or, if no scheduler exists, executes within the current thread.
+For execution, [operators](Operators) are wrapped in `OperatorTask`s. While the former deal with the relational algebra side of things, the latter are responsible for being executed in the correct order and aborting if a transaction fails. We express dependencies between operators as a directed acylic graph of successors. If a task is complete, it decrements the predecessor count of its successors. Once the count is zero, the successor tasks either asks the scheduler to be scheduled or, if no scheduler exists, executes within the current thread.
 
 ## Intra-Operator Parallelism
 

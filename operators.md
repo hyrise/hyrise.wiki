@@ -10,11 +10,11 @@ Each operator outputs a valid table, which is the only data input to the followi
 
 The aggregate operator takes a list of group-by-columns (SQL: `GROUP BY country`) and aggregate definitions (comprising of an aggregate function and a column, SQL: `SUM(order_amount)`). It can be called without group-by-columns, but also without an aggregate function, in which case it acts like a *distinct* operator. Because the group-by-key is currently stored as a vector of [`AllTypeVariant`s](TODO), the aggregate operator is not yet as efficient as it should be.
 
-Please find more information about the aggregate operator [Operators_Aggregate.md](here).
+Please find more information about the aggregate operator [Operators_Aggregate](here).
 
 ## Delete
 
-The delete operator takes a table as input and deletes (more correctly: invalidates) all rows. Usually, the input table would be a reference table, created by a table scan. In this case, only the referenced rows are invalidated in the table stored in the `StorageManager`, others would be unharmed. Invalidation is done using [Multi-Version Concurrency Control](MVCC.md).
+The delete operator takes a table as input and deletes (more correctly: invalidates) all rows. Usually, the input table would be a reference table, created by a table scan. In this case, only the referenced rows are invalidated in the table stored in the `StorageManager`, others would be unharmed. Invalidation is done using [Multi-Version Concurrency Control](MVCC).
 
 ## Difference
 
@@ -22,7 +22,7 @@ The difference operator takes two tables *a* and *b* and returns *a-b*, or in SQ
 
 ## Export(Binary|CSV)
 
-These operators take a table and a filename. The table is [exported](ImportExport.md) to either a CSV file or to our own binary format. For CSV, a meta file is created that contains additional information that cannot be represented in CSV, such as the data type of the columns.
+These operators take a table and a filename. The table is [exported](ImportExport) to either a CSV file or to our own binary format. For CSV, a meta file is created that contains additional information that cannot be represented in CSV, such as the data type of the columns.
 
 ## GetTable
 
@@ -34,19 +34,19 @@ Used to import tables stored either as CSV files or in the Hyrise binary format.
 
 ## IndexScan
 
-Similar to the TableScan, the IndexScan filters a table by a certain column. Instead of sequentially scanning the table, it uses [indexes](IndexAndFilters.md) to reduce the number of memory accesses. It is usually used in conjunction with a table scan, which deals with chunks that are not indexed. More details about this can be found on the [optimizer page](Optimizer.md).
+Similar to the TableScan, the IndexScan filters a table by a certain column. Instead of sequentially scanning the table, it uses [indexes](IndexAndFilters) to reduce the number of memory accesses. It is usually used in conjunction with a table scan, which deals with chunks that are not indexed. More details about this can be found on the [optimizer page](Optimizer).
 
 ## Insert
 
-The insert takes an input table and a target table name. All values in the input table are inserted into the stored table with the given name. The input table is either a dummy table defined by the user (`INSERT INTO t VALUES (1, 2, 'a')`) or a temporary table that is the result of a select query (`INSERT INTO t SELECT`). Inserts are handled using [Multi-Version Concurrency Control](MVCC.md).
+The insert takes an input table and a target table name. All values in the input table are inserted into the stored table with the given name. The input table is either a dummy table defined by the user (`INSERT INTO t VALUES (1, 2, 'a')`) or a temporary table that is the result of a select query (`INSERT INTO t SELECT`). Inserts are handled using [Multi-Version Concurrency Control](MVCC).
 
 ## JitOperatorWrapper
 
-When parts of the query plan are executed by the [JIT subsystem](JIT.md), this operator is the interface between JITted and non-JITted subplans.
+When parts of the query plan are executed by the [JIT subsystem](JIT), this operator is the interface between JITted and non-JITted subplans.
 
 ## JoinHash
 
-Please find more information about the JoinHash operator [Operators_JoinHash.md](here).
+Please find more information about the JoinHash operator [Operators_JoinHash](here).
 
 ## JoinIndex
 
@@ -54,7 +54,7 @@ Please find more information about the JoinHash operator [Operators_JoinHash.md]
 
 ## JoinSortMerge
 
-Please find more information about the JoinSortMerge operator [Operators_JoinSortMerge.md](here).
+Please find more information about the JoinSortMerge operator [Operators_JoinSortMerge](here).
 
 ## Limit
 
@@ -62,7 +62,7 @@ This operator takes an input table and a number of rows. Only the first *n* rows
 
 ## Print
 
-The glorious print operator prints the input table to `cout`, giving information on the chunk and column layouts as well as [MVCC information](MVCC.md). Because it outputs the input table, it can be placed anywhere in the query plan for debugging purposes.
+The glorious print operator prints the input table to `cout`, giving information on the chunk and column layouts as well as [MVCC information](MVCC). Because it outputs the input table, it can be placed anywhere in the query plan for debugging purposes.
 
 ## Product
 
@@ -90,6 +90,6 @@ Because a tuple `{a: 123, b: 2}` would fulfill both conditions, it is included o
 
 ## Update
 
-For updates, we pass a reference table with the values that are to be updated and a table with the new values. Both have to have the same length, as a 1:1 row-level mapping from old to new values is made. For cases where the new table does not hold all columns, the old values are used. Because of [MVCC](MVCC.md), updates are realized as invalidations and insertions. This is also the case in the operator implementation, where the *Delete* and *Insert* operators are called.
+For updates, we pass a reference table with the values that are to be updated and a table with the new values. Both have to have the same length, as a 1:1 row-level mapping from old to new values is made. For cases where the new table does not hold all columns, the old values are used. Because of [MVCC](MVCC), updates are realized as invalidations and insertions. This is also the case in the operator implementation, where the *Delete* and *Insert* operators are called.
 
 ## Validate

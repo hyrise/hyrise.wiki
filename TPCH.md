@@ -4,7 +4,7 @@ One of our goals is to make it easy to run the most relevant benchmarks right ou
 
 ## Usage
 
-First, build the TPC-H suite using `make -j hyriseBenchmarkTPCH` in your build folder. Remember to [set the build mode to release](Installation.md) if you want any reliable numbers. Now, you can simply execute the `hyriseBenchmarkTPCH` binary. The benchmark suite supports the same options as the General-Purpose Benchmark Runner and additional options for the TPC-H scale factor and for limiting the queries that are executed.
+First, build the TPC-H suite using `make -j hyriseBenchmarkTPCH` in your build folder. Remember to [set the build mode to release](Installation) if you want any reliable numbers. Now, you can simply execute the `hyriseBenchmarkTPCH` binary. The benchmark suite supports the same options as the General-Purpose Benchmark Runner and additional options for the TPC-H scale factor and for limiting the queries that are executed.
 
 ## Support
 

@@ -10,9 +10,9 @@ This effort was driven by a number of both functional and nonfunctional requirem
 
 * The original code was developed at a time when modern C++ features like smart pointers and move semantics were not common. Integrating these features into an existing codebase is cumbersome and prone to errors. With the new version of Hyrise, we introduced C++17 features in order to improve readability, maintainability, and performance of the database.
 
-* [Rewriting core data structures](TableAndChunkLayout.md) such as tables and internal data stores gave us the possibility to apply some of the learnings of the past years. We found that the high number of virtual method calls in the previous version of Hyrise caused a significant overhead during execution. This number has been considerably reduced in Hyrise2.
+* [Rewriting core data structures](TableAndChunkLayout) such as tables and internal data stores gave us the possibility to apply some of the learnings of the past years. We found that the high number of virtual method calls in the previous version of Hyrise caused a significant overhead during execution. This number has been considerably reduced in Hyrise2.
 
-* The design of Hyrise2 much better accounts for [NUMA awareness and NUMA-related optimizations](NUMA.md).
+* The design of Hyrise2 much better accounts for [NUMA awareness and NUMA-related optimizations](NUMA).
 
 * In the previous version of Hyrise, query plans had to be written by hand, creating and connecting physical operators using our own JSON format. This was a tiresome and error-prone process that resulted in [long files](https://github.com/hyrise/hyrise-v1/blob/master/test/tpcch/query3.json) that were hard to maintain.
 

@@ -4,7 +4,7 @@ Hyrise provides several secondary data structures. We classify them into two cat
 
 ## Indexes
 
-Indexes are used to directly map searched value to the positions at which they can be found in a table. Thus, for example, full column scans are no longer necessary and the scan or join performance is greatly improved. On the downside, the index itself consumes additional memory and might require maintenance. However, the immutability of [Chunks](TableAndChunkLayout.md) makes index maintenance in most cases unnecessary.
+Indexes are used to directly map searched value to the positions at which they can be found in a table. Thus, for example, full column scans are no longer necessary and the scan or join performance is greatly improved. On the downside, the index itself consumes additional memory and might require maintenance. However, the immutability of [Chunks](TableAndChunkLayout) makes index maintenance in most cases unnecessary.
 
 For Hyrise, there are currently three index implementations available:
 
