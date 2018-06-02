@@ -7,7 +7,7 @@ Hyrise does now, in contrast to its predecessor, offer an SQL interface. Typical
 The SQL interface's modular architecture consists of four core components each producing intermediary results as shown in above figure. We describe each component in more detail in this article. The input to the interface is a SQL string and its output being a physical query plan that is executed by our execution engine.
 
 ## SQL Parser
-The SQL parser transforms a given string into so-called *statements* which are data structures (C++ objects) that programmatically represent SQL statements. These statements are still on the abstraction level of the SQL language. The purpose of this transformation is to create a semantically well-defined processable representation instead of a plain string. Examples for statements are `SelectStatement, PrepareStatement or UpdateStatements`. 
+The SQL parser transforms a given string into so-called *statements* which are data structures (C++ objects) that programmatically represent SQL statements. These statements are still on the abstraction level of the SQL language. The purpose of this transformation is to create a semantically well-defined processable representation instead of a plain string. Examples for statements are `SelectStatement, PrepareStatement or UpdateStatements`.
 
 The parser was developed as a standalone module and is integrated into Hyrise as a git submodule. However, it could (and is) used independently in other environments. Further information and development documentation can be found at its GitHub [repository](https://github.com/hyrise/sql-parser).
 
@@ -16,7 +16,6 @@ The SQL translator takes the formerly produced statements and transforms these i
 
 
 ## Optimizer
-Erstmal Akku laden
 
 
 ## LQP Translator
