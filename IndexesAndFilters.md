@@ -8,9 +8,9 @@ Indexes are used to directly map searched value to the positions at which they c
 
 For Hyrise, there are currently three index implementations available:
 
-* [GroupKeyIndex](indexes/GroupKey)
-* [CompositeGroupKeyIndex](indexes/CompositeGroupKey)
-* [AdaptiveRadixTreeIndex](indexes/ART)
+* [GroupKeyIndex](GroupKey)
+* [CompositeGroupKeyIndex](/indexes/CompositeGroupKey)
+* [AdaptiveRadixTreeIndex](/indexes/ART)
 
 They all implement the [BaseIndex-interface](BaseIndex).
 
