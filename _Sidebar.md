@@ -1,41 +1,42 @@
 # Introduction
 * [About Hyrise](https://github.com/hyrise/hyrise/wiki)
-* [Comparison to the old version](ComparisonToHyrise1.md)
-* [Installation](Installation.md)
-* [First Steps](FirstSteps.md)
-* [Glossary](https://github.com/hyrise/hyrise/blob/master/GLOSSARY.md)
-* [Research Projects](ResearchProjects.md)
+* [Comparison to the old version](ComparisonToHyrise1)
+* [Installation](Installation)
+* [First Steps](FirstSteps)
+* [Glossary](https://github.com/hyrise/hyrise/blob/master/GLOSSARY)
+* [Research Projects](ResearchProjects)
 
 # Data Layout
-* [Table and Chunk Layout](TableAndChunkLayout.md)
-* [Compression](Compression.md)
+* [Table and Chunk Layout](TableAndChunkLayout)
+* [Compression](Compression)
 * NUMA Placement
-* [Indexes and Filters](IndexesAndFilters.md)
+* [Indexes and Filters](IndexesAndFilters)
 
 # Execution
-* [SQL Parsing and Translation](SQL.md)
+* [SQL Parsing and Translation](SQL)
 * Optimization
 	* Statistics
 	* Caching
 	* Inclusion/Exclusion 
-* [Operators](Operators.md)
-* [Scheduling](Scheduling.md)
+* [Operators](Operators)
+* [Scheduling](Scheduling)
 * JIT
-* [Concurrency Control (MVCC)](MVCC.md)
+* [Concurrency Control (MVCC)](MVCC)
 
 # Benchmarking
 * General Purpose Benchmark Runner
-* [TPC-H](TPCH.md)
+* [TPC-H](TPCH)
 * Microbenchmarks
-* [Speed Center](SpeedCenter.md)
+* [Speed Center](SpeedCenter)
 * Profiling
 
 # Development
 * Coding Style
-* [Testing and CI](TestingAndCI.md)
+* [Testing and CI](TestingAndCI)
+* [Profiling](Profiling)
 
 # Misc
 * Networking     
 * Logging
-* [Import/Export](ImportExport.md)
+* [Import/Export](ImportExport)
 * Plugins?
