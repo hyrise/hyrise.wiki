@@ -10,9 +10,9 @@ First, build the TPC-H suite using `make -j hyriseBenchmarkTPCH` in your build f
 
 So far, we support the following TPC-H Queries:
 
-+-------------+----------------------------------------+
+| ----------- | -------------------------------------- |
 | TPC-H Query | Status                                 |
-+-------------+----------------------------------------+
+| ----------- | -------------------------------------- |
 | 1           | supported                              |
 | 2           | supported                              |
 | 3           | supported                              |
@@ -35,7 +35,7 @@ So far, we support the following TPC-H Queries:
 | 20          | supported in expression rewrite branch |
 | 21          | supported in expression rewrite branch |
 | 22          | supported in expression rewrite branch |
-+-------------+----------------------------------------+
+| ----------- | -------------------------------------- |
 
 A major limitation is that we are using fixed values instead of randomized queries. Now that we are close to supporting TPC-H from an SQL perspective, properly executing the benchmark is high on our list, as is improving the overall TPC-H performance.
 
