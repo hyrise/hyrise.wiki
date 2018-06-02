@@ -1,0 +1,38 @@
+# Building Hyrise
+
+The preferred way of installing Hyrise for benchmarking or development purposes on current Linux or macOS systems is a native installation. The provided scripts make installation seamless. However, we also offer to run Hyrise via a precomposed Docker container.
+
+## Get the Hyrise Source Code 
+
+1. Clone the repository: `git clone --recursive git@github.com:hyrise/hyrise.git`
+1. Enter the Hyrise directory: `cd hyrise`
+
+
+## Alternative 1: Native Setup
+You can install the dependencies on your own or use the install.sh script (**recommended**) which installs all of the therein listed dependencies and submodules.
+The install script was tested under macOS High Sierra and Ubuntu 18.04 (apt-get).
+
+See [dependencies](DEPENDENCIES.md) for a detailed list of dependencies to use with `brew install` or `apt-get install`, depending on your platform. As compilers, we generally use the most recent version of clang and gcc (Linux only). Please make sure that the system compiler points to the most recent version or use cmake accordingly.
+Older versions may work, but are neither tested nor supported.
+
+### Example
+1. Let the install script handle Hyrise's dependencies: `./install.sh`
+1. Create the build directory: `mkdir cmake-build-debug && cd cmake-build-debug`
+1. Generate Makefiles: `cmake ..` (TODO: Funktioniert das mit OS X? Sollten wir den Default auf /opt/... setzen?)
+1. Build the Hyrise Console: `make hyriseConsole -j [#Threads]`
+1. Leave the build directory: `cd ..`
+
+These are the steps to build the debug version of Hyrise. This has all the features, but has more sanity checks and less compiler optimizations than the release version. For the release version, add `-DCMAKE_BUILD_TYPE=Release` to your cmake command. 
+
+## Alternative 2: Setup using Docker
+To get all dependencies of Hyrise in a docker image, run
+```
+docker-compose build
+```
+
+You can start the container via
+```
+docker-compose run --rm hyrise
+```
+
+Inside of the container, run `./install.sh` to download the required submodules.
