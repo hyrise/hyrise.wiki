@@ -3,7 +3,7 @@
 * [Comparison to the old version](ComparisonToHyrise1)
 * [Installation](Installation)
 * [First Steps](FirstSteps)
-* [Glossary](https://github.com/hyrise/hyrise/blob/master/GLOSSARY)
+* [Glossary](https://github.com/hyrise/hyrise/blob/master/GLOSSARY.md)
 * [Research Projects](ResearchProjects)
 
 # Data Layout
