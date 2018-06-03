@@ -1,6 +1,6 @@
 # First Steps
 
-This article expects you to have followed the [installation instructions](insert here) and built Hyrise natively
+This article expects you to have followed the (installation instructions)[Installation] and built Hyrise natively
 
 ## Run Hyrise
 
