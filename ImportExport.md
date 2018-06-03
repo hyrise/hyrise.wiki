@@ -1,6 +1,6 @@
 # Import and Export
 
-We currently support three ways to im- and export data
+We currently support three ways to im- and export data:
 
 ## tbl files / `load_table`
 

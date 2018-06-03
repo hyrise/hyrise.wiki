@@ -31,7 +31,7 @@
 * Profiling
 
 # Development
-* Coding Style
+* [Coding Style](https://github.com/hyrise/hyrise/blob/master/CONTRIBUTING.md)
 * [Testing and CI](TestingAndCI)
 * [Profiling](Profiling)
 
