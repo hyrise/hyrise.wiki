@@ -2,6 +2,16 @@
 
 ## Scheduling is optional
 
+TODO
+
+## NodeQueueScheduler
+
+TODO
+
+## Spawning of new worker threads
+
+TODO
+
 ## Inter-Query Parallelism
 
 When a scheduler is enabled, multiple queries can be executed at the same time. [Multi-Version Concurrency Control](MVCC) makes sure that modifying queries respect the ACID criteria.

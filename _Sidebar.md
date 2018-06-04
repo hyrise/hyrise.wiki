@@ -23,20 +23,17 @@
 * JIT
 * [Concurrency Control (MVCC)](MVCC)
 
+# Development
+* [Coding Style](https://github.com/hyrise/hyrise/blob/master/CONTRIBUTING.md)
+* [Testing and CI](TestingAndCI)
+
 # Benchmarking
 * General Purpose Benchmark Runner
 * [TPC-H](TPCH)
 * Microbenchmarks
 * [Speed Center](SpeedCenter)
-* Profiling
-
-# Development
-* [Coding Style](https://github.com/hyrise/hyrise/blob/master/CONTRIBUTING.md)
-* [Testing and CI](TestingAndCI)
 * [Profiling](Profiling)
 
 # Misc
-* Networking     
-* Logging
+* [Networking](Networking)
 * [Import/Export](ImportExport)
-* Plugins?
