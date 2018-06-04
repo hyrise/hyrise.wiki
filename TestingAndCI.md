@@ -2,7 +2,7 @@
 
 We aim at having a good coverage (i.e., higher than 90 percent). All components of the database should be tested by adding tests to the `src/test` folder. We use Google Test as our testing framework. All tests inherit from `BaseTest(WithParam)`, which makes sure that components such as the storage manager are cleared after each test.
 
-To easily compare two tables, we have the `EXPECT_TABLE_EQ_(UN)ORDERED(a, b)` macro that compares tables and prints differences. To compare your table with an expected result, use the (`load_table`)[ImportExport] interface.
+To easily compare two tables, we have the `EXPECT_TABLE_EQ_(UN)ORDERED(a, b)` macro that compares tables and prints differences. To compare your table with an expected result, use the [`load_table`](ImportExport) interface.
 
 Additionally, we have a number of high-level SQL tests that are executed both on Hyrise and on sqlite. We compare results and assume that they should be the same. Test queries are stored in `sqlite_testrunner_queries.sql`.
 

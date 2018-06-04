@@ -22,17 +22,20 @@ This effort was driven by a number of both functional and nonfunctional requirem
 
 * We have built a full SQL pipeline that starts with [our own SQL Parser](https://github.com/hyrise/sql-parser), translates the SQL query into an abstract syntax tree (AST), performs a number of rule-based optimizations, and returns an executable query plan.
 
+TODO:
 * chunks
 * psql networking
 * plan visualization
 
 
 ### SQL Support and Optimization
+TODO
 parser
 optimzier
 psql statt json
 
 ### Just-in-Time Compilation (JIT)
+TODO
 
 ## Still missing
 
@@ -50,8 +53,8 @@ While the storage- and execution-layer implementations of hybrid columns can be 
 ### Hyrise-NV
 Hyrise-NV was a fork of the Hyrise1 codebase that was used to experiment with instant recovery for non-volatile memory (NVRAM) [[1]](TODO). Because of IP questions, the fork was never made public. We (continue our research in the area of non-volatile memory)[TODO] and are p
 
-NUMA als prereq
+TODO: NUMA als prereq
 
 ### Replication
 
-logging als prereq
+TODO: logging als prereq

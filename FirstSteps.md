@@ -23,7 +23,3 @@ ORDER BY revenue DESC;
 ```
 
 6. Experiment with our visualization (graphviz needed): `visualize [QUERY]`
-
-
-## Benchmarking Hyrise
-...

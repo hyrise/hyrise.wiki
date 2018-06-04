@@ -1,6 +1,6 @@
 # Networking
 
-We implement the (Postgres Wire Protocol)[https://www.postgresql.org/docs/current/static/protocol.html] as a network interface. To start the server, simply run `./build/hyriseServer [port]`. To connect to it, run `psql -h localhost -p [port]`. We suggest to run the server as a background process so that you can see its output:
+We implement the [Postgres Wire Protocol](https://www.postgresql.org/docs/current/static/protocol.html) as a network interface. To start the server, simply run `./build/hyriseServer [port]`. To connect to it, run `psql -h localhost -p [port]`. We suggest to run the server as a background process so that you can see its output:
 
 ```
 > ./build/hyriseServer 1234 &

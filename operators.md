@@ -45,14 +45,18 @@ The insert takes an input table and a target table name. All values in the input
 When parts of the query plan are executed by the [JIT subsystem](JIT), this operator is the interface between JITted and non-JITted subplans.
 
 ## JoinHash
+TODO
 
 Please find more information about the JoinHash operator [Operators_JoinHash](here).
 
 ## JoinIndex
+TODO
 
 ## JoinNestedLoop
+TODO
 
 ## JoinSortMerge
+TODO
 
 Please find more information about the JoinSortMerge operator [Operators_JoinSortMerge](here).
 
@@ -69,18 +73,24 @@ The glorious print operator prints the input table to `cout`, giving information
 This is used for joins without conditions (e.g., `SELECT * FROM t1, t2;`).
 
 ## Projection
+TODO
 
 ## Sort
+TODO
 
 ## TableScan
+TODO
 
 ## TableWrapper
+TODO
 
 This allows us to use an `std::shared_ptr<Table>` in a query plan without having to store it in the `StorageManager`. It is not only more convenient to do so in tests, but also isolates our operator tests from a potential malfunction of the `StorageManager`.
 
 ## UnionAll
+TODO
 
 ## UnionPositions
+TODO
 
 There is no equivalent in the relational algebra for our UnionPositions operator. We use it for `OR` conditions that are currently executed as two independent scans:
 
