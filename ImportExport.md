@@ -4,7 +4,7 @@ We currently support three ways to im- and export data:
 
 ## tbl files / `load_table`
 
-This interface was built with (testing)[TestingAndCI] in mind. For operator tests, we need an easy, but more importantly reliable, way to load tables. We kept the code to a minimum so that we can be reasonably sure that any issues come from the tested operator, not some blown-up multi-threaded import component. Our tbl files look like this:
+This interface was built with [testing](TestingAndCI) in mind. For operator tests, we need an easy, but more importantly reliable, way to load tables. We kept the code to a minimum so that we can be reasonably sure that any issues come from the tested operator, not some blown-up multi-threaded import component. Our tbl files look like this:
 
 ```
 a|b
@@ -33,7 +33,7 @@ CSV files have a couple drawbacks:
 * They are written in a row-based fashion, which does not match our primarily column-bases data layout.
 * They take a lot of space, which is a problem for big benchmark files.
 * Because they length of rows is not clearly defined, importing takes more effort.
-* As they are uncompressed, we need to (recompress)[Compression] them, which takes some time as well.
+* As they are uncompressed, we need to [recompress](Compression) them, which takes some time as well.
 
 Because the speed in which files can be loaded is relevant for how efficiently we can run benchmarks, we implemented our own binary format.
 

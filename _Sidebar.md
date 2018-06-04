@@ -9,7 +9,7 @@
 # Data Layout
 * [Table and Chunk Layout](TableAndChunkLayout)
 * [Compression](Compression)
-* NUMA Placement
+* [NUMA Placement](NUMAPlacement)
 * [Indexes and Filters](IndexesAndFilters)
 
 # Execution
