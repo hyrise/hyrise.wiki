@@ -3,10 +3,11 @@
 To get a short introduction to profiling and the different profiling techniques you can read [this blogpost](https://medium.com/hyrise/need-for-speed-hyrise-e51d35075ad9).
 
 This page will show you how to create measurements in Hyrise with these tools:
-* [Callgrind (Valgrind)](#Callgrind-(Valgrind))
-* [Apple Instruments](#Apple-Instruments)
-* Performance API (PAPI)
-* Intel vTune
+* [Callgrind (Valgrind)](#callgrind-valgrind)
+* [Apple Instruments](#apple-instruments)
+* [Performance API (PAPI)](#performance-api-papi)
+* [Intel vTune](#intel-vtune-amplifier)
+* [Gprof](#gprof)
 
 ## Callgrind (Valgrind)
 
