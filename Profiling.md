@@ -3,8 +3,8 @@
 To get a short introduction to profiling and the different profiling techniques you can read [this blogpost](https://medium.com/hyrise/need-for-speed-hyrise-e51d35075ad9).
 
 This page will show you how to create measurements in Hyrise with these tools:
-* Callgrind (Valgrind)
-* Apple Instruments
+* [Callgrind (Valgrind)](#Callgrind-(Valgrind))
+* [Apple Instruments](#Apple-Instruments)
 * Performance API (PAPI)
 * Intel vTune
 
@@ -188,6 +188,45 @@ Unfortunately, the event names are often not self-explanatory. A description of 
 Two analysis results can be compared, yielding a diff that shows changes between these two results. Because of statistical sampling, noise is introduced in every result which leads to a noisy diff. Usually, only the top changes are of interest.
 
 We found that sometimes, stack frame information is garbled or lost and functions appear multiple times in different locations. This makes it harder to see what is really relevant.
+
+## Gprof
+
+Gprof is a performance analysis tool, that is part of the GNU project for [GNU Binutils](https://www.gnu.org/software/binutils/). It is a hybrid code profiler because gprof uses both instrumentation and sampling.
+
+A major drawback of the profiler is the bad visualition of the profiling results.
+
+### Installation (Linux)
+
+Gprof is only available on Linux so far. It does not understand Mach-O executables. Thus, it cannot be used to profile OS X programs.
+Normally, the profiler is already preinstalled on the Linux operating system. Otherwise, run:
+
+`sudo apt-get install binutils`
+
+### Usage
+
+
+First of all you need to compile hyrise with `-pg` flags as follows:
+
+`cmake -DCMAKE_C_FLAGS=-pg -DCMAKE_CXX_FLAGS=-pg -DCMAKE_BUILD_TYPE=Debug ..`
+
+With these flags the compiler inserts the instrumentation code during the compilation. After making your project, run the program you want to profile. Let us do this with TPC-H benchmark query 1:
+
+`./cmake-build-debug/hyriseBenchmarkTPCH -r 10 -s 1 -c 1000000 --queries 1`
+
+You will see, that there is a new file called `gmon.out` in your working directory. It contains the sampling information of the profiled program. In order to see the results you have to run:
+
+`gprof ./cmake-build-debug/hyriseBenchmarkTPCH gmon.out` (Note: you do not need to pass command line parameters to your executable)
+
+The results are printed to *stdout* in the console. You may want to pipe it to a file.
+So far we did not find the perfect visualiation tool for gprof. A good tool is [`gprof2dot`](https://github.com/jrfonseca/gprof2dot). In combination with *graphviz* it is capable to render the call graph as an image. The command for that is the following:
+
+`gprof ./cmake-build-debug/hyriseBenchmarkTPCH gmon.out | gprof2dot | dot -Tpng -o output.png` (here we pipe gprofs output to gprof2dot script)
+
+Gprof2dot has a few parameters for tuning. The most important ones are:
+ 
+- `-n <FLOAT>`: eliminate nodes below this threshold
+- `-s`: strip function parameters, template parameters, and const modifiers from demangled C++ function names
+- `-w`: wrap function names
 
 -----
 This page is going to be updated regularly during the next months.
