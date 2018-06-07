@@ -17,7 +17,7 @@
 * [SQL Parsing, Optimization and Translation](SQL)
 * [Operators](Operators)
 * [Scheduling](Scheduling)
-* JIT
+* [JIT](JIT)
 * [Concurrency Control (MVCC)](MVCC)
 
 # Development
