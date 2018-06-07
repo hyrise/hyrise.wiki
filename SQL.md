@@ -4,7 +4,7 @@ The [rewritten](ComparisonToHyrise1) Hyrise, in contrast to its predecessor, off
 
 ![SQLPipeline](figures/SQLPipeline.png)
 
-The SQL interface's modular architecture consists of four core components each producing intermediary results as shown in above figure. We describe each component in more detail in this article. The input to the interface is a SQL string and its output being a physical query plan that is executed by our execution engine. Throughout the next subsections we will look at the following example statement: `SELECT l_linenumber FROM lineitem WHERE l_shipdate >= '1994-01-01' AND l_quantity < 24;`
+The SQL interface's modular architecture consists of four core components each producing intermediary results as shown in above figure. We describe each component in more detail in this article. The input to the interface is an SQL string and its output being a physical query plan that is executed by our execution engine. Throughout the next subsections we will look at the following example statement: `SELECT l_linenumber FROM lineitem WHERE l_shipdate >= '1994-01-01' AND l_quantity < 24;`
 
 ## SQL Parser
 The SQL parser transforms a given string into so-called *statements* which are data structures (C++ objects) that programmatically represent SQL statements. These statements are still on the abstraction level of the SQL language. The purpose of this transformation is to create a semantically well-defined processable representation instead of a plain string. Examples for statements are `SelectStatement, PrepareStatement or UpdateStatements`.
