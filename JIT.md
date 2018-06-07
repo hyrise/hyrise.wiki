@@ -1,3 +1,4 @@
+# Just-in-time query specialisation
 ## Motivation
 Jitting the query plan can be a possibility to speed up query execution by generating and compiling or optimising and specialising query code. The approach does not have the additional costs for query plan interpretation which include indirect function calls, unused branches and use of variants to allow type independence.
 
