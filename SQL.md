@@ -7,12 +7,12 @@ The [rewritten](ComparisonToHyrise1) Hyrise, in contrast to its predecessor, off
 The SQL interface's modular architecture consists of four core components each producing intermediary results as shown in above figure. We describe each component in more detail in this article. The input to the interface is an SQL string and its output being a physical query plan that is executed by our execution engine. Throughout the next subsections we will look at the following example statement: `SELECT l_linenumber FROM lineitem WHERE l_shipdate >= '1994-01-01' AND l_quantity < 24;`
 
 ## SQL Parser
-The SQL parser transforms a given string into so-called *statements* which are data structures (C++ objects) that programmatically represent SQL statements. These statements are still on the abstraction level of the SQL language. The purpose of this transformation is to create a semantically well-defined processable representation instead of a plain string. Examples for statements are `SelectStatement, PrepareStatement or UpdateStatements`.
+The SQL parser transforms a given string into C++ data structures that form an abstract syntax tree ([AST](https://en.wikipedia.org/wiki/Abstract_syntax_tree)). 
 
 The parser was developed as a standalone module and is integrated into Hyrise as a git submodule. However, it could (and is) used independently in other environments. Further information and development documentation can be found at its GitHub [repository](https://github.com/hyrise/sql-parser).
 
 ## SQL Translator
-The SQL translator takes the formerly produced statements and transforms these into a *Logical Query Plan (LQP)* thereby changing the abstraction level. A LQP representation is closer to the relational algebra as the aforementioned statements. LQPs are directed acyclic graphs consisting of LQPNodes. The nodes of an LQP represent operations like the application of predicates or joins. While LQPs contain information about which logical operations to apply to data they do not specifically state which physical operator should handle the data. An example can be seen in the following figure.
+The SQL translator takes the formerly produced AST and transforms it into a *Logical Query Plan (LQP)* thereby changing the abstraction level. A LQP representation is closer to the relational algebra as the aforementioned AST. LQPs are directed acyclic graphs consisting of LQPNodes. The nodes of an LQP represent operations like the application of predicates or joins. While LQPs contain information about which logical operations to apply to data they do not specifically state which physical operator should handle the data. An example can be seen in the following figure.
 
 ![LQP](figures/lqp.png)
 
