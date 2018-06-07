@@ -1,6 +1,6 @@
 # SQL
 
-Hyrise does now, in contrast to its predecessor, offer an SQL interface. Typically, there is no need for research database systems to support the processing of SQL queries. In order to enable simpler benchmarking and also opening up opportunitites for research in the area of query optimization, we decided to include an SQL interface.
+The [rewritten](ComparisonToHyrise1) Hyrise, in contrast to its predecessor, offers an SQL interface. Typically, there is no need for research database systems to support the processing of SQL queries. In order to enable simpler benchmarking and also opening up opportunitites for research in the area of query optimization, we decided to include an SQL interface.
 
 **insert figure**
 

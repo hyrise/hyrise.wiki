@@ -4,6 +4,7 @@
 * [Installation](Installation)
 * [First Steps](FirstSteps)
 * [Glossary](https://github.com/hyrise/hyrise/blob/master/GLOSSARY.md)
+* [Teaching](Teaching)
 * [Research Projects](ResearchProjects)
 
 # Data Layout
