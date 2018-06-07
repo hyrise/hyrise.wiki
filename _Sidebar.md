@@ -15,10 +15,6 @@
 
 # Execution
 * [SQL Parsing, Optimization and Translation](SQL)
-<* Additional Information
-	* Statistics
-	* Caching
-	* Chunk Inclusion/Exclusion >
 * [Operators](Operators)
 * [Scheduling](Scheduling)
 * JIT
@@ -29,7 +25,6 @@
 * [Testing and CI](TestingAndCI)
 
 # Benchmarking
-<* General Purpose Benchmark Runner>
 * [TPC-H](TPCH)
 * Microbenchmarks
 * [Speed Center](SpeedCenter)
