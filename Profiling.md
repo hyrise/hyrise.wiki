@@ -5,7 +5,7 @@ To get a short introduction to profiling and the different profiling techniques 
 This page will show you how to create measurements in Hyrise with these tools:
 * [Callgrind (Valgrind)](#callgrind-valgrind)
 * [Apple Instruments](#apple-instruments)
-* [Performance API (PAPI)](#performance-api-papi)
+* [Performance API (PAPI)](#performance-api-papi) [**TODO**]
 * [Intel vTune](#intel-vtune-amplifier)
 * [Gprof](#gprof)
 
@@ -71,14 +71,14 @@ int main(int argc , char *argv[]) {
 First of all we have to compile it the known way (via `g++ simple.cpp -o simple.out`). Then we can start profiling via:
 `valgrind --tool=callgrind simple.out`
 
-On might notice that the program's execution time is significantly slower (I had a slowdown factor of 100). This is because of the instrumentation profiling technique. Callgrind adds additional instructions to the code in order to profile it. 
+One might notice that the program's execution time is significantly slower (I had a slowdown factor of 100). This is because of the instrumentation profiling technique. Callgrind adds additional instructions to the code in order to profile it. 
 
-The visualization of the output is shown in the previous picture. It shows, that the *main* method calls *add* 255 times. The *add* method itself takes 99.45 % of the execution time. Almost 56 % belong to the casting operation and 40.55 % are needed for the *std::cout* call.
+The visualization of the output is depicted in the previous graphic. It shows, that the *main* method calls *add* 255 times. The *add* method itself takes 99.45 % of the execution time. Almost 56 % belong to the casting operation and 40.55 % are needed for the *std::cout* call.
 
 
 #### Profiling a part of a program
 
-This was a rather small code example. Let us think of a larger application, such as *hyrise*. One might not want to profile the whole program, but only a few lines or a method of it. In order to do so, one has to include the callgrind library and tell the profiler when to start and stop profiling.
+This was a rather small code example. Let us think of a larger application, such as Hyrise. One might not want to profile the whole program, but only a few lines or a method of it. In order to do so, one has to include the callgrind library and tell the profiler when to start and stop profiling.
 
 Imagine, we only what to find out, which part of the *add* method is slow. This is how the modified code looks like:
 
@@ -170,7 +170,7 @@ This performs code profiling like other tools, giving suggestions on expensive c
 
 ##### Advanced Hotspots
 
-This type performs code profiling aided by the kernel driver, which allows finer resolution and lower overhead. It also presents some performance counter values. We found that it provides more data, but in result leads to a more cluttered result.
+This type performs code profiling aided by the kernel driver, which allows finer resolution and lower overhead. It also presents some performance counter values. We found that it provides more data, but finally leads to a more cluttered result.
 
 When using this type, we suggest picking *Event mode: USER* to prevent system and kernel methods from being collected.
 
@@ -192,7 +192,7 @@ We found that sometimes, stack frame information is garbled or lost and function
 
 ## Gprof
 
-Gprof is a performance analysis tool, that is part of the GNU project for [GNU Binutils](https://www.gnu.org/software/binutils/). It is a hybrid code profiler because gprof uses both instrumentation and sampling.
+Gprof is a performance analysis tool, that is part of the GNU project for [GNU Binutils](https://www.gnu.org/software/binutils/). It is a hybrid code profiler using both instrumentation and sampling technique.
 
 A major drawback of the profiler is the bad visualition of the profiling results.
 
@@ -206,7 +206,7 @@ Normally, the profiler is already preinstalled on the Linux operating system. Ot
 ### Usage
 
 
-First of all you need to compile hyrise with `-pg` flags as follows:
+First of all you need to compile Hyrise with `-pg` flags as follows:
 
 `cmake -DCMAKE_C_FLAGS=-pg -DCMAKE_CXX_FLAGS=-pg -DCMAKE_BUILD_TYPE=Debug ..`
 
@@ -214,12 +214,12 @@ With these flags the compiler inserts the instrumentation code during the compil
 
 `./cmake-build-debug/hyriseBenchmarkTPCH -r 10 -s 1 -c 1000000 --queries 1`
 
-You will see, that there is a new file called `gmon.out` in your working directory. It contains the sampling information of the profiled program. In order to see the results you have to run:
+A new file called *gmon.out* will be created in your working directory. It contains the sampling information of the profiled program. In order to see the results you have to run:
 
 `gprof ./cmake-build-debug/hyriseBenchmarkTPCH gmon.out` (Note: you do not need to pass command line parameters to your executable)
 
-The results are printed to *stdout* in the console. You may want to pipe it to a file.
-So far we did not find the perfect visualiation tool for gprof. A good tool is [`gprof2dot`](https://github.com/jrfonseca/gprof2dot). In combination with *graphviz* it is capable to render the call graph as an image. The command for that is the following:
+The results are printed to the console. You may want to pipe it to a file.
+So far we did not find the perfect visualization tool for gprof so far. A good tool is [`gprof2dot`](https://github.com/jrfonseca/gprof2dot). In combination with *graphviz* it is capable of rendering the call graph as an image. The command for that is the following:
 
 `gprof ./cmake-build-debug/hyriseBenchmarkTPCH gmon.out | gprof2dot | dot -Tpng -o output.png` (here we pipe gprofs output to gprof2dot script)
 
