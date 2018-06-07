@@ -26,7 +26,7 @@
 
 # Benchmarking
 * [TPC-H](TPCH)
-* Microbenchmarks
+* [Microbenchmarks](Microbenchmarks)
 * [Speed Center](SpeedCenter)
 * [Profiling](Profiling)
 
