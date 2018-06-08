@@ -12,13 +12,14 @@ The preferred way of installing Hyrise for benchmarking or development purposes 
 You can install the dependencies on your own or use the install.sh script (**recommended**) which installs all of the therein listed dependencies and submodules.
 The install script was tested under macOS High Sierra and Ubuntu 18.04 (apt-get).
 
-See [dependencies](DEPENDENCIES) for a detailed list of dependencies to use with `brew install` or `apt-get install`, depending on your platform. As compilers, we generally use the most recent version of clang and gcc (Linux only). Please make sure that the system compiler points to the most recent version or use cmake accordingly.
+See [dependencies](DEPENDENCIES) for a detailed list of dependencies to use with `brew install` or `apt-get install`, depending on your platform. As compilers, we generally use the most recent version of clang and gcc (Linux only). Please make sure that the system compiler points to the most recent version or use cmake accordingly. 
 Older versions may work, but are neither tested nor supported.
 
 ### Example
 1. Let the install script handle Hyrise's dependencies: `./install.sh`
 1. Create the build directory: `mkdir cmake-build-debug && cd cmake-build-debug`
-1. Generate Makefiles: `cmake ..` (TODO: Funktioniert das mit OS X? Sollten wir den Default auf /opt/... setzen?)
+1. Generate Makefiles: `cmake ..` (TODO: Funktioniert das mit OS X? Sollten wir den Default auf /opt/... setzen?
+Edit Nils: Ich bin mir ziemlich sicher, dass das nicht out of the box für OS X funktioniert. Zu mindest war das bei mir vor 4 Wochen der Fall. Vielleicht oben der Hinweis, dass auf Mac OS X nicht der systemeigene clang compiler unterstützt wird. Und hier der Hinweis, dass wenn der link zum systemeigenen compiler nicht überschrieben wurde '-DCMAKE_C_COMPILER=/usr/local/opt/llvm@6/bin/clang -DCMAKE_CXX_COMPILER=/usr/local/opt/llvm@6/bin/clang++' als flags verwendet werden müssen)
 1. Build the Hyrise Console: `make hyriseConsole -j [#Threads]`
 1. Leave the build directory: `cd ..`
 
