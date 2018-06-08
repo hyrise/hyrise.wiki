@@ -2,7 +2,7 @@
 
 The Tuning subsystem allows different aspects of the database to be tuned. The system can be extended to support concrete use cases by implementing the provided abstract classes.
 
-![](https://user-images.githubusercontent.com/236678/36397280-64afe062-15c2-11e8-9fd9-e7e9588e2944.png)
+![](figures/selfdriving.png)
 
 ## Basic Ideas & How to extend for your use case
 
