@@ -10,7 +10,7 @@ In Hyrise, each table is implicitly horizontally partitioned into one or multipl
 * When a chunk cannot take any further tuples, a new chunk is created and the just filled chunk is considered immutable. Tuples are neither updated nor deleted, Hyrise follows an **insert-only** approach. The visibility of outdated tuples is handled via [MVCC](Mvcc). 
 * We know that the column / column name is awful
 
-## Live Cycle of Chunks
+## Life Cycle of Chunks
 
 As shortly outlined above, chunks pass through multiple stages:
 
