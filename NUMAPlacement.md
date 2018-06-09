@@ -4,7 +4,7 @@ Once we go over the limits of a single CPU (28 cores, 1.5 TB memory) and add a s
 
 Our NUMA support is still under development and we can not yet claim to be NUMA-aware.
 
-## Inital Allocation
+## Initial Allocation
 
 We use [Polymorphic Memory Resources (PMR)](https://en.cppreference.com/w/cpp/memory/memory_resource) for all data structures that should be explicitly placed on a certain NUMA node. Currently, we define `pmr_vector = std::vector<T, PolymorphicAllocator<T>>;` and `pmr_concurrent_vector ~ tbb::concurrent_vector<T>`. To allocate such a vector on a given node, you need to pass a `polymorphic_allocator`, which you get from the `memory_resource`. In this example, a value column is allocated on NUMA node 3:
 
