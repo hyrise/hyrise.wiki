@@ -39,7 +39,8 @@ The characteristic of the three index implementations are outlined below for a q
 
 ## Filters
 
-Filters are (possibly probabilistic) secondary data structures that hold statistical information about a single column of a chunk. This information can be used during query optimization for two purposes: either to get more accurate results for cardinality estimations or to prune chunks which means to exclude them from processing to avoid unnecessary data accesses. In contrast to indexes, filters are not used for the retrieval of position lists or tuples.
+Filters are (possibly probabilistic) secondary data structures that hold aggregated/statistical information about a single column of a chunk. This information can be used *during query optimization* for two purposes: (i) to get more accurate results for cardinality estimations or (ii) to prune chunks which means to exclude them from processing to avoid unnecessary data accesses.
+In contrast to indexes, filters are supposed to be significantly smaller and are not used for the retrieval of position lists or tuples.
 
 At the moment, Hyrise only offers range filters. We currently work on an implementation of [Counting Quotient Filters](https://github.com/splatlab/cqf) for Hyrise.
 
