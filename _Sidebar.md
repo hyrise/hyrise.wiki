@@ -25,6 +25,7 @@
 * [Testing and CI](TestingAndCI)
 
 # Benchmarking
+* [GeneralPurposeBenchmarkRunner](Benchmark Runner)
 * [TPC-H](TPCH)
 * [Microbenchmarks](Microbenchmarks)
 * [Speed Center](SpeedCenter)
