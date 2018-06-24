@@ -1,6 +1,6 @@
 # TPC-H Benchmarks
 
-One of our goals is to make it easy to run the most relevant benchmarks right out of the box. Part of this is our TPC-H benchmark runner, which extends the [General-Purpose Benchmark Runner](TODO). We use [tpch-dbgen](https://github.com/electrum/tpch-dbgen) to generate the TPC-H tables.
+One of our goals is to make it easy to run the most relevant benchmarks right out of the box. Part of this is our TPC-H benchmark runner, which extends the [General-Purpose Benchmark Runner](GeneralPurposeBenchmarkRunner). We use [tpch-dbgen](https://github.com/electrum/tpch-dbgen) to generate the TPC-H tables.
 
 ## Usage
 
