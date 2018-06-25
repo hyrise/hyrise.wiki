@@ -29,13 +29,14 @@ The tables need to be specified via --tables=/path/to/tables and must point to e
 
 ### Queries
 The queries must be specified similarly to the tables via --queries=/path/to/queries and must point to either 1) a single file or 2) a directory.
-1) the single file must be a `.sql` file and may contain 1 or more queries which each must be in a separate line.
+1) the single file must be a `.sql` file and may contain 1 or more queries where each must be in a separate line.
 2) the directory must contain an arbirtray number of (nested) files as specified in 1).
 
 If only one query is present in a file, the query will be named as the file but without the ending, e.g. `query.sql` will become `query`. If 2 or more are present, they will become `query.0`, `query.1`, and so on.
 
 ### Encoding
-Aditionally to the normal config, a config for column encoings can be provieded. To do this, set the `encoding` option to a `.json` file which contains the encoding rules. The encoding config represents the column encodings specified for a benchmark. If encoding (and vector compression) were specified via command line args, this will contain no custom encoding mapping but only the column default.
+Aditionally to the normal config, a config for column encodings can be provided. To do this, set the `encoding` option to a `.json` file that contains the encoding rules. The encoding config represents the column encodings specified for a benchmark. If encoding (and vector compression) were specified via command line args, this will contain no custom encoding mapping but only the column default.
+
 This will lead to each column in each chunk to be encoded/compressed by this default. If a JSON config was provided, a column- and/or type-specific encoding/compression can be chosen (same in each chunk).
 All encoding/compression types can be viewed with the `help` command or seen in constant_mappings.cpp.
 The encoding is always required, the compression is optional. 
