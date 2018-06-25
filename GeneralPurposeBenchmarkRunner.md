@@ -34,6 +34,77 @@ The queries must be specified similarly to the tables via --queries=/path/to/que
 
 If only one query is present in a file, the query will be named as the file but without the ending, e.g. `query.sql` will become `query`. If 2 or more are present, they will become `query.0`, `query.1`, and so on.
 
+### Encoding
+Aditionally to the normal config, a config for column encoings can be provieded. To do this, set the `encoding` option to a `.json` file which contains the encoding rules. The encoding config represents the column encodings specified for a benchmark. If encoding (and vector compression) were specified via command line args, this will contain no custom encoding mapping but only the column default.
+This will lead to each column in each chunk to be encoded/compressed by this default. If a JSON config was provided, a column- and/or type-specific encoding/compression can be chosen (same in each chunk).
+All encoding/compression types can be viewed with the `help` command or seen in constant_mappings.cpp.
+The encoding is always required, the compression is optional. 
+
+The JSON config must look like this:
+```
+{
+  "default": {
+    "encoding": <ENCODING_TYPE_STRING>,               // required
+    "compression": <VECTOR_COMPRESSION_TYPE_STRING>,  // optional
+  },
+
+  "type": {
+    <DATA_TPYE>: {
+      "encoding": <ENCODING_TYPE_STRING>,
+      "compression": <VECTOR_COMPRESSION_TYPE_STRING>
+    },
+    <DATA_TPYE>: {
+      "encoding": <ENCODING_TYPE_STRING>
+    }
+  },
+
+  "custom": {
+    <TABLE_NAME>: {
+      <COLUMN_NAME>: {
+        "encoding": <ENCODING_TYPE_STRING>,
+        "compression": <VECTOR_COMPRESSION_TYPE_STRING>
+      },
+      <COLUMN_NAME>: {
+        "encoding": <ENCODING_TYPE_STRING>
+      }
+    },
+    <TABLE_NAME>: {
+      <COLUMN_NAME>: {
+        "encoding": <ENCODING_TYPE_STRING>,
+        "compression": <VECTOR_COMPRESSION_TYPE_STRING>
+      }
+    }
+  }
+}
+```
+
+A small example:
+```
+{
+  "default": {
+    "encoding": "Dictionary,
+    "compression": "SIMD-BP128",
+  },
+
+  "type": {
+    "int": {
+      "encoding": "FrameOfReference"
+    }
+  },
+
+  "custom": {
+    "nation": {
+      "id": {
+        "encoding": "Dictionary",
+        "compression": "Fixed-size byte-aligned"
+      }
+    }
+  }
+}
+```
+
+This will encode the `id` column of the `nation` table with a fixed-size byte-aligned dictionary, all other columns that are of type `int` with a frame-of-reference encoding and the rest with a SIMD bit-packed 128 dictionary.
+
 ### Using the `BenchmarkRunner` programatically
 As an example, the `hyriseBenchmarkTPCH` is basically just a wrapper around the `BenchmarkRunner`. It uses the options that it provides and adds some new ones (`scale`, `queries`, which is interpreted differently). When writing a wrapper around the `BenchmarkRunner`, three main things need to be done. 1) parse the custom args, 2) create all necessary tables, and 3) start the runner. For an example implementation, have a look at [tpch_benchmark.cpp](https://github.com/hyrise/hyrise/blob/master/src/benchmark/tpch_benchmark.cpp).
 
