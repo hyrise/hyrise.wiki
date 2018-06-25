@@ -1,6 +1,43 @@
-TODO...
+The `BenchmarkRunner` is the new core class for running Benchmarks. It expects a config, a set of tables to load, and a set of queries to execute. 
 
-## Comparing Benchmark Results
+### Config
+The config (`BenchmarkConfig`) contains some options to, e.g, be verbose, set the chunk size, or enable the scheduler. The full set of options can be viewed with `./build/hyriseBenchmark --help`. The config can be specified via command line options or via a JSON config file. They behave identically, so the arguments from the command line can just be copied into a valid JSON. If a JSON config is specified, no other command line options may be present. All non-present options will be set with their default values.
+
+Example: 
+```bash
+> ./build/hyriseBenchmark --verbose --chunk_size=1000 --queries="my-queries.sql" --tables="my-tables"
+```
+
+can also be written as
+
+```bash
+> cat config.json
+{
+    "verbose": true,
+    "chunk_size": 1000,
+    "queries": "my-queries.sql",
+    "tables": "my-tables"
+}
+
+> ./build/hyriseBenchmark config.json
+```
+
+### Tables
+The tables need to be specified via --tables=/path/to/tables and must point to either 1) a single file or 2) a directory.
+1) the single file must be a `.tbl` or `.csv` file.
+2) the directory must be contain an arbirtray number of (nested) files as specified in 1).
+
+### Queries
+The queries must be specified similarly to the tables via --queries=/path/to/queries and must point to either 1) a single file or 2) a directory.
+1) the single file must be a `.sql` file and may contain 1 or more queries which each must be in a separate line.
+2) the directory must contain an arbirtray number of (nested) files as specified in 1).
+
+If only one query is present in a file, the query will be named as the file but without the ending, e.g. `query.sql` will become `query`. If 2 or more are present, they will become `query.0`, `query.1`, and so on.
+
+### Using the `BenchmarkRunner` programatically
+As an example, the `hyriseBenchmarkTPCH` is basically just a wrapper around the `BenchmarkRunner`. It uses the options that it provides and adds some new ones (`scale`, `queries`, which is interpreted differently). When writing a wrapper around the `BenchmarkRunner`, three main things need to be done. 1) parse the custom args, 2) create all necessary tables, and 3) start the runner. For an example implementation, have a look at [tpch_benchmark.cpp](https://github.com/hyrise/hyrise/blob/master/src/benchmark/tpch_benchmark.cpp).
+
+# Comparing Benchmark Results
 
 If you run a benchmark twice (e.g., with old and new code) and store the JSON result, you can use `python ./scripts/compare_benchmarks old.json new.json` to easily compare the results:
 
