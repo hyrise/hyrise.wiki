@@ -21,7 +21,7 @@ Jitting is currently not enabled by default but is planned to be used automatica
 
 ## Debugging
 
-For debugging, you might want to play with the LLVM code itself. For this, follow the LLVM build instructions, but compile the build as follows:
+For debugging, you might want to play with the LLVM code itself or you want a debug build with symbols and assertions. For this, follow the LLVM build instructions, but compile the build as follows:
 
 `cmake -DLLVM_BUILD_LLVM_DYLIB=ON -DLLVM_ENABLE_RTTI=ON ../llvm-6.0.0.src`
 
