@@ -18,3 +18,17 @@ Once the query is scheduled and the jit operator wrapper is executed, the specia
 The operators are specialised by the data structure of the tables which is processed but not by the actual data in  the tables. For that reason do operators not hold the tuples which they process. A tuple is capsuled in a runtime context and only passed to the operators by reference. Before the first real jittable operator is executed, a read tuple operator is executed which retrieves the first value of each input column and saves it to the tuple in the runtime context. After the last real jittable operator, a write tuple operator adds the processed tuple to the output table of the jit operator wrapper. The current architecture entails that the jit operator wrapper in contrast to most of the other Hyrise operators materialises its result.
 
 Jitting is currently not enabled by default but is planned to be used automatically when appropriate in the future.
+
+## Debugging
+
+For debugging, you might want to play with the LLVM code itself. For this, follow the LLVM build instructions, but compile the build as follows:
+
+`cmake -DLLVM_BUILD_LLVM_DYLIB=ON -DLLVM_ENABLE_RTTI=ON ../llvm-6.0.0.src`
+
+These additional flags help keeping the compile time down: `-DLLVM_TARGETS_TO_BUILD=X86 -DLLVM_INCLUDE_TESTS=OFF -DLLVM_BUILD_TOOLS=OFF`.
+
+Next, change the main `CMakeLists.txt` and set 
+```
+set(LLVM_INCLUDE_DIR "~/llvm-6.0.0.src/include/;~/myllvm/include")
+set(LLVM_LIBRARY "~/myllvm/lib/libLLVM-6.0.so")
+```
