@@ -232,33 +232,33 @@ Gprof2dot has a few parameters for tuning. The most important ones are:
 
 ## USDT with SystemTap
 
-USDT(**U**ser-Level **S**tatically **D**efined **T**racing) is an alternative way of instrumenting your application code. In comparison to some other profilers (such as callgrind and gprof) one can exactly define where to instrument the code and what to trace. Therefore, you have to define probes (see [probes](#probes)) in your code. Furthermore, a script (description in section [SystemTap files](#systemtap-files)) is needed, that receives and processes the fired events. The big advantage of USDT is, that one can attach/detach the tracer on demand. The script can be started before running the program's binary or in the meantime. If not attached, the probe just has a very little execution time, since this is only a few lines of assembly code. When attached, the execution time might go up a little, depending on the frequency and complexity of the probe.
+USDT(**U**ser-Level **S**tatically **D**efined **T**racing) is an alternative way of instrumenting your application code. In comparison to some other profilers (such as callgrind and gprof) one can exactly define where to instrument the code and what to trace. Therefore, you have to define probes (see [probes](#probes)) in your code. Furthermore, a script (description in section [SystemTap files](#systemtap-files)) is needed, that receives and processes the fired events. The big advantage of USDT is, that one can attach/detach the tracer on demand. The script can be started before running the program's binary or in the meantime. If not attached, the probe just has a very little execution time, since this is only a few lines of assembly code (4 NOPs). When attached, the execution time might go up a little, depending on the frequency and complexity of the probe.
 
 ### Installation
 
 ##### Linux
 
-The systemtap package is available in the standard linux repository. Thus, you only have to run
+The SystemTap package is available in the standard Linux repository. Thus, you only have to run
 
 `sudo apt install systemtap systemtap-sdt-dev`
 
-in order to install the necessary packeages.
+in order to install the necessary packages.
 
 ##### Mac OS
 
-Systemtap is not available on Mac OS. An alternative would be dtrace. Unfortunately, Apple's dtrace implementation does not support systemtap's probe style.
+SystemTap is not available on Mac OS. An alternative would be dtrace. Unfortunately, Apple's dtrace implementation does not support SystemTap's probe style.
 Currently, we are working on a solution, but as of now you are out of luck!
 
 ##### Probes
 
-Systemtap probes have the following syntax:
+SystemTap probes have the following syntax:
 1. `DTRACE_PROBE(provider, probe_name)` OR
 2. `DTRACE_PROBEN(provider, probe_name, arg1, arg2, ..., argN)` (with N > 1, N <= 12)
 
 As you can see, the probe definition depends on the arguments passed to it. Let us have a closer look at those:
 - **provider**: This is an arbitrary symbol, that identifies the application or module.
-- **name**: A symbol identifying the probe. It is possible to use a probe with the same name at different point within the code. However, it is not advisable in this case to have a different amount of arguments
-- **arg1, ... , argN**: You can pass a fixed number of arguments to your probe. These can be primitive types (*int*, *long*, *floats*, *strings*) or pointer values. The probe's definition depends on the amount of these arguments. Here are two small examples:
+- **name**: A symbol identifying the probe. It is possible to use a probe with the same name at different points within the code. However, it is not advisable to have a different amount of arguments in this case.
+- **arg1, ... , argN**: You can pass a fixed number of arguments to your probe. These can be primitive types (*int*, *long*, *float*, *string*) or pointer values. The probe's definition depends on the amount of these arguments. Here are two small examples:
 
 1. `DTRACE_PROBE(hyrise, task_created)`
 2. `DTRACE_PROBE2(hyrise, task_started, _id, _description)`
@@ -267,7 +267,7 @@ The first probe has no additional arguments. Hence, its constructor is not *DTRA
 
 Probe no. 2 has **two** additional arguments. For this reason the constructor is *DTRACE_PROBE***2**. The arguments could be of the type *uint32_t* and *std::string* in this case.
 
-When adding a probe to the code you have to include `<sys/sdt.h>`. Probably you might also want to add it permanently to the hyrise code (not just for experimental purposes). In this case, I suggest to include `"utils/systemtap.hpp"`. In this macro file I define the probes for Mac OS, so that the Apple users still can compile the project.
+When adding a probe to the code you have to include `<sys/sdt.h>`. Probably you might also want to add it permanently to the Hyrise code (not just for experimental purposes). In this case, I suggest to include `"utils/systemtap.hpp"`. In this macro file I define the probes for Mac OS, so that the Apple users still can compile the project.
 
 In order to verify, that your binary contains probes, you can run `readelf -n <path/to/binary>` (if *readelf* is not installed, run `sudo apt install binutils`). The command line output should look like:
 
@@ -300,7 +300,7 @@ The SystemTap script allows users to monitor activities of a running Linux syste
 
 ##### Probe design
 
-The probe's design is relatively simple: `probe event {statements}` followd by a statement block enclosed by braces (`{}`). The code within this block has the syntax and semantic of C code.  Let us have a look at the following example and then analyze it step by step:
+The probe's design is relatively simple: `probe event {statements}` followed by a statement block enclosed by braces (`{}`). The code within this block has the syntax and semantic of C code. Let us have a look at the following example and then analyze it step by step:
 ```
    1   global job_start
    2   
@@ -320,17 +320,17 @@ The probe's design is relatively simple: `probe event {statements}` followd by a
    16              "\tDescription: \"%s\"\n", $arg1, job_caller[$arg3], cpu(), description)
    17   }
 ```
-The underlying probe in the code is: `DTRACE_PROBE2(hyrise, task_started, _id, _description, this)`
+The underlying probe in the code is: `DTRACE_PROBE3(hyrise, task_started, _id, _description, this)`
 
-At the beginning of the script the global variable `job_start` gets defined. This variable is shared among all probes. One does not need to specify a type. It is automatically inferred by the translator.
+At the beginning of the script the global variable `job_start` gets defined. This variable is shared among all probes. One does not need to specify a variable's type at all. It is automatically inferred by the translator.
 
-The third line specifies the observed event. With `process()` the binary containing the USDT probes is selected. In this example the first argument passed to the session should contain the path. After that, the provider and probe name are selected. Those specify the probe within the code we want to listen to. This line is followed by the statement block, that reaches until line 15.
+The third line specifies the observed event. With `process()` the binary containing the USDT probes is selected. In this example the first argument passed to the session should contain the path to it. After that, the provider and probe name are selected. Those specify the probe within the code we want to listen to. This line is followed by the statement block, that reaches until line 17.
 
-Skipping the comment, the first command executed is located in line 11. The current time with micro second precision is stored in the global variable `job_start`. The function `gettimeofday_us()` is just one out of many timestamp functions supported by SystemTap. With `$argN` one can access the N-th argument of a probe. In this case the 3rd argument of the DTRACE_PROBE serves as the key.
+Skipping the comment, the first command executed is located in line 11. The current time with micro second precision is stored in the global variable `job_start`. The function `gettimeofday_us()` is just one out of many timestamp functions supported by SystemTap. With `$argN` one can access the N-th argument of a probe. In this case the 3rd argument of the DTRACE_PROBE - which is *this* - serves as the key.
 
-After that, the second argument of the probe is evaluated. Since this is a *string*, it needs special attention. Depending whether it is defined in user-space (which it should be when talking about USDT) or kernel-space, the programmer has to call `user_string` or `kernel_string` respectively.
+After that, the second argument of the probe is evaluated. Since this is a *string*, it needs special attention. Depending whether it is defined in user-space (which it should be when talking about USDT) or kernel-space, the programmer has to call `user_string` or `kernel_string` respectively in order to retrieve the string.
 
-Finally, the results are printed. The function `cpu()` analyzes, on which CPU the process is running on. There are also different print function for different purposes. For example, `println()` does not support variable substitution, but adds a line terminator at the end of the string.
+Finally, the results are printed. The function `cpu()` analyzes, on which CPU the process is running on. There are also different print functions for different purposes. For example, `println()` does not support variable substitution, but adds a line terminator at the end of the string.
 
 Generally, there are a lot of functions supported by SystemTap. Most of them are listed [here](https://sourceware.org/systemtap/tapsets/) in combination with a small description. Here are some functions, that are worth knowing:
 - @hist_log(array) - Print logarithmic histogram on console
@@ -343,7 +343,7 @@ Besides tracing user-level probes, SystemTap is also able to trace kernel and mo
 `probe kernel.function("*@net/socket.c") { }`
 `probe module("ext3").function("*") { }`
 
-Furthermore, there are 3 types of asynchronous events: *begin*, *end* and *timer events*. The *begin* probe starts at the begin of a SystemTap session, whereas *end* will be executed after terminating the execution. Timer probes are running regularly. Attention: Their probe definition has a different style.  Here are 2 small examples of such probes:
+Furthermore, there are 3 types of asynchronous events: *begin*, *end* and *timer events*. The *begin* probe starts at the beginning of a SystemTap session, whereas *end* will be executed after terminating the execution. Timer probes are running regularly. Attention: Their probe definition has a different style.  Here are 2 small examples of such probes:
 
 ```
 // Print the first argument passed to SystemTap session, which is supposed to be the probed binary
@@ -364,8 +364,7 @@ probe timer.ms(10)
 
 ##### Executing a script
 
-Execute your SystemTap script via `stap <path/to/stap_file.stp>`. You will need privileged rights in order to run it. Either you run it via 'sudo' or you join *stapdev* and *stapusr* group. Note: After you execute the command, tracing will NOT start immidiately, because there are happening several things in the background (make them visable via `-v` option). First of all, SystemTap checks whether there are existing scripts ([tapsets](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/systemtap_beginners_guide/understanding-tapsets)) used and substitutes them if necessary. After that
-the script will be compiled to C code. Then, the compiler creates a kernel module from it. SystemTap loads this module and enables the containing probes. As soon as an event is fired, the specified routine will be executed. After terminating the session, all probes will be disabled and module gets unloaded.
+Execute your SystemTap script via `stap <path/to/stap_file.stp>`. You will need privileged rights in order to run it. Either you run it via 'sudo' or you join *stapdev* and *stapusr* group. Note: After you execute the command, tracing will NOT start immediately, because there are happening several things in the background (make them visible via `-v` option): First of all, SystemTap checks whether there are existing scripts ([tapsets](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/systemtap_beginners_guide/understanding-tapsets)) used and substitutes them if necessary. After that the script will be compiled to C code. Then, the compiler creates a kernel module from it. SystemTap loads this module and enables the containing probes. As soon as an event is fired, the specified routine will be executed. After terminating the session, all probes will be disabled and the module gets unloaded.
 
 
 ##### Further reading
@@ -390,7 +389,7 @@ probe process(@1).function("*chunk*").return
 ```
 
 This probe calculates the execution time of all methods containing the word *chunk*. NOTE: The compilation time of this script is relatively high.
-
+If you wish to profile a specific function, SystemTap identifies it via its mangled name.
 
 -----
 This page is going to be updated regularly during the next months.
