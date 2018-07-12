@@ -389,7 +389,8 @@ probe process(@1).function("*chunk*").return
 ```
 
 This probe calculates the execution time of all methods containing the word *chunk*. NOTE: The compilation time of this script is relatively high.
-If you wish to profile a specific function, SystemTap identifies it via its mangled name.
+
+If you wish to profile a specific function, SystemTap identifies it via its mangled name as soon as you are probing a release build. Whereas you can use the demangled name in builds with debug information.
 
 -----
 This page is going to be updated regularly during the next months.
