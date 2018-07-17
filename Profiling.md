@@ -267,20 +267,12 @@ The first probe has no additional arguments. Hence, its constructor is not *DTRA
 
 Probe no. 2 has **two** additional arguments. For this reason the constructor is *DTRACE_PROBE***2**. The arguments could be of the type *uint32_t* and *std::string* in this case.
 
-When adding a probe to the code you have to include `<sys/sdt.h>`. Probably you might also want to add it permanently to the Hyrise code (not just for experimental purposes). In this case, I suggest to include `"utils/systemtap.hpp"`. In this macro file I define the probes for Mac OS, so that the Apple users still can compile the project.
+When adding a probe to the Hyrise code you have to include `"utils/systemtap.hpp"`. In this macro file the probe definitions are defined for Mac OS (but they are doing nothing), so that the Apple users still can compile the project.
 
 In order to verify, that your binary contains probes, you can run `readelf -n <path/to/binary>` (if *readelf* is not installed, run `sudo apt install binutils`). The command line output should look like:
 
 ```
-Displaying notes found in: .note.ABI-tag
-  Owner                 Data size   Description
-  GNU                  0x00000010   NT_GNU_ABI_TAG (ABI version tag)
-    OS: Linux, ABI: 3.2.0
-
-Displaying notes found in: .note.gnu.build-id
-  Owner                 Data size   Description
-  GNU                  0x00000014   NT_GNU_BUILD_ID (unique build ID bitstring)
-    Build ID: 87186c36127f4c614d12d2ef790896cef87e754a
+...
 
 Displaying notes found in: .note.stapsdt
   Owner                 Data size   Description
@@ -292,15 +284,13 @@ Displaying notes found in: .note.stapsdt
 ...
 ```
 
-NOTE: You can ignore the first two entries. The USDT probes are listed below that.
-
 #### SystemTap files
 
 The SystemTap script allows users to monitor activities of a running Linux system. It contains handlers, that listen to specific events - called probes. Once an observed event occurs a subroutine is started in order to collect, evaluate, filter or summarize data.
 
 ##### Probe design
 
-The probe's design is relatively simple: `probe event {statements}` followed by a statement block enclosed by braces (`{}`). The code within this block has the syntax and semantic of C code. Let us have a look at the following example and then analyze it step by step:
+The probe's design is relatively simple: `probe event {statements}` followed by a statement block enclosed by braces (`{}`). The code within this block is written in SystemTap language, which has the syntax and semantic of C code. Let us have a look at the following example and then analyze it step by step:
 ```
    1   global job_start
    2   
@@ -322,11 +312,11 @@ The probe's design is relatively simple: `probe event {statements}` followed by 
 ```
 The underlying probe in the code is: `DTRACE_PROBE3(hyrise, task_started, _id, _description, this)`
 
-At the beginning of the script the global variable `job_start` gets defined. This variable is shared among all probes. One does not need to specify a variable's type at all. It is automatically inferred by the translator.
+At the beginning of the script the global variable `job_start` gets defined. This variable is shared among all probes. We will use it as an associative array storing the job as a key and its starting point as value. One does not need to specify a variable's type at all. It is automatically inferred by the translator.
 
 The third line specifies the observed event. With `process()` the binary containing the USDT probes is selected. In this example the first argument passed to the session should contain the path to it. After that, the provider and probe name are selected. Those specify the probe within the code we want to listen to. This line is followed by the statement block, that reaches until line 17.
 
-Skipping the comment, the first command executed is located in line 11. The current time with micro second precision is stored in the global variable `job_start`. The function `gettimeofday_us()` is just one out of many timestamp functions supported by SystemTap. With `$argN` one can access the N-th argument of a probe. In this case the 3rd argument of the DTRACE_PROBE - which is *this* - serves as the key.
+Skipping the comment, the first command executed is located in line 11. The current time with micro second precision is stored in the global variable `job_start`. The function `gettimeofday_us()` is just one out of many timestamp functions supported by SystemTap. With `$argN` one can access the N-th argument of a probe. In this case the 3rd argument of the DTRACE_PROBE - which is *this* - serves as the key. Actually, we do not use the variable in this probe. It simply shows what possible is.
 
 After that, the second argument of the probe is evaluated. Since this is a *string*, it needs special attention. Depending whether it is defined in user-space (which it should be when talking about USDT) or kernel-space, the programmer has to call `user_string` or `kernel_string` respectively in order to retrieve the string.
 
@@ -366,6 +356,9 @@ probe timer.ms(10)
 
 Execute your SystemTap script via `stap <path/to/stap_file.stp>`. You will need privileged rights in order to run it. Either you run it via 'sudo' or you join *stapdev* and *stapusr* group. Note: After you execute the command, tracing will NOT start immediately, because there are happening several things in the background (make them visible via `-v` option): First of all, SystemTap checks whether there are existing scripts ([tapsets](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/systemtap_beginners_guide/understanding-tapsets)) used and substitutes them if necessary. After that the script will be compiled to C code. Then, the compiler creates a kernel module from it. SystemTap loads this module and enables the containing probes. As soon as an event is fired, the specified routine will be executed. After terminating the session, all probes will be disabled and the module gets unloaded.
 
+##### Known issues
+
+We experienced a crash of the SystemTap session, as soon as the handler gets more complex. In our case, we analyzed the stack trace every time the probe was fired. Due to a high frequency of events, the script crashed relatively fast.
 
 ##### Further reading
 
