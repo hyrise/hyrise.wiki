@@ -249,7 +249,7 @@ in order to install the necessary packages.
 SystemTap is not available on Mac OS. An alternative would be dtrace. Unfortunately, Apple's dtrace implementation does not support SystemTap's probe style.
 Currently, we are working on a solution, but as of now you are out of luck!
 
-##### Probes
+### Probes
 
 SystemTap probes have the following syntax:
 1. `DTRACE_PROBE(provider, probe_name)` OR
@@ -284,7 +284,7 @@ Displaying notes found in: .note.stapsdt
 ...
 ```
 
-#### SystemTap files
+### SystemTap files
 
 The SystemTap script allows users to monitor activities of a running Linux system. It contains handlers, that listen to specific events - called probes. Once an observed event occurs a subroutine is started in order to collect, evaluate, filter or summarize data.
 
