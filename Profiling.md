@@ -5,7 +5,6 @@ To get a short introduction to profiling and the different profiling techniques 
 This page will show you how to create measurements in Hyrise with these tools:
 * [Callgrind (Valgrind)](#callgrind-valgrind)
 * [Apple Instruments](#apple-instruments)
-* [Performance API (PAPI)](#performance-api-papi) [**TODO**]
 * [Intel vTune](#intel-vtune-amplifier)
 * [Gprof](#gprof)
 * [USDT with SystemTap](#usdt-with-systemtap)
@@ -131,10 +130,6 @@ Now click on _Choose_. That's it. You can click on the record button (top left c
 
 Tip 1: [Display the console output in Instruments](https://stackoverflow.com/a/26199113/5203308),
 Tip 2: If you want to change the _Arguments_ or _Working Directory_ fields you first have to navigate to the binary and select it again.
-
-## Performance API (PAPI)
-
-TODO
 
 ## Intel vTune Amplifier
 
