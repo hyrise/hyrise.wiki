@@ -253,7 +253,7 @@ Currently, we are working on a solution, but as of now you are out of luck!
 
 SystemTap probes have the following syntax:
 1. `DTRACE_PROBE(provider, probe_name)` OR
-2. `DTRACE_PROBEN(provider, probe_name, arg1, arg2, ..., argN)` (with N > 1, N <= 12)
+2. `DTRACE_PROBEN(provider, probe_name, arg1, arg2, ..., argN)` (with N > 0, N <= 12)
 
 As you can see, the probe definition depends on the arguments passed to it. Let us have a closer look at those:
 - **provider**: This is an arbitrary symbol, that identifies the application or module.
