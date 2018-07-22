@@ -1,4 +1,4 @@
-This short tutorial explains how to get, setup, and run Hyrise. Please refer to our [readme](https://github.com/hyrise/hyrise/blob/master/README) for specific build/compiler options.
+This short tutorial explains how to get, setup, and run Hyrise. Please refer to our [readme](https://github.com/hyrise/hyrise/blob/master/README.md) for specific build/compiler options.
 
 ### Get the Hyrise source code
 
