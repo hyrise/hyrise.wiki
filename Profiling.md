@@ -20,7 +20,7 @@ Callgrind is a code profiler, that is part of the [Valgrind instrumentation fram
 
 The main Ubuntu package repository already contains the Valgrind framework. Hence, you simply have to run:
 
-`sudo apt-get install valgrind`
+`sudo apt-get install valgrind kcachegrind`
 
 in order to install the tool suite.
 
@@ -41,7 +41,7 @@ There are 2 possible ways of using callgrind:
 
 In the next 2 subsections the different methods are described in detail.
 
-Regardless of the used method the result of a run will be written in a file named `callgrind.out.<PID>`. In order to explore those results *kcachegrind* (respectively *qcachegrind*) might be the tool of your choice. *kcachegrind* is part of the *Valgrind* linux package and does not need to be installed additionally. Simply run `kcachegrind callgrind.out.<PID>`. The graphic below depicts the user interface of *kcachegrind*. It provides some nice features, such as call graphs, execution time and frequency of a method, the callers and callees of a function, and so on.
+Regardless of the used method the result of a run will be written in a file named `callgrind.out.<PID>`. In order to explore those results *kcachegrind* (respectively *qcachegrind*) might be the tool of your choice. *kcachegrind* is part of the *Valgrind* linux package. Simply run `kcachegrind callgrind.out.<PID>`. The graphic below depicts the user interface of *kcachegrind*. It provides some nice features, such as call graphs, execution time and frequency of a method, the callers and callees of a function, and so on.
 
 ![User interface of *kcachegrind*](https://i.imgur.com/h9iOro9.jpg)
 
