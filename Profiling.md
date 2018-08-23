@@ -241,8 +241,10 @@ in order to install the necessary packages.
 
 ##### Mac OS
 
-SystemTap is not available on Mac OS. An alternative would be dtrace. Unfortunately, Apple's dtrace implementation does not support SystemTap's probe style.
-Currently, we are working on a solution, but as of now you are out of luck!
+SystemTap is not available on Mac OS systems. Even compiling its source code does not work. Hence, there is a need for an alternative tracer. Dtrace is one of the most common ones. However, the code probes have a different style compared to SystemTap. The tokens are converted automatically. For a detailed description how this works, see HERE TODO .
+Dtrace should already be installed on Apple systems, since it comes with Xcode.
+
+A version for Debian-like systems is under development.
 
 ### Probes
 
@@ -262,9 +264,7 @@ The first probe has no additional arguments. Hence, its constructor is not *DTRA
 
 Probe no. 2 has **two** additional arguments. For this reason the constructor is *DTRACE_PROBE***2**. The arguments could be of the type *uint32_t* and *std::string* in this case.
 
-When adding a probe to the Hyrise code you have to include `"utils/systemtap.hpp"`. In this macro file the probe definitions are defined for Mac OS (but they are doing nothing), so that the Apple users still can compile the project.
-
-In order to verify, that your binary contains probes, you can run `readelf -n <path/to/binary>` (if *readelf* is not installed, run `sudo apt install binutils`). The command line output should look like:
+(Only on Linux systems) In order to verify, that your binary contains probes, you can run `readelf -n <path/to/binary>` (if *readelf* is not installed, run `sudo apt install binutils`). The command line output should look like:
 
 ```
 ...
@@ -278,6 +278,22 @@ Displaying notes found in: .note.stapsdt
     Arguments: 4@24(%rdi) 32@224(%rdi) 8@%rdi
 ...
 ```
+
+##### Writing your own probes
+
+- In order to convert code probes properly both provider and probe name must be uppercase. We added an assertion for this.
+- SystemTap scripts are written in SystemTap language which is similar to `C` programming language. Dtrace scripts are written in `D`. Some basic operations, such as if-statements or loops, are not available. Furthermore, some functions might not be available or have a different name.
+- In some cases you may wish to have an identifier. Therefore, we used `this` in some cases (but also other objects). SystemTap automatically converts these objects to addresses of type `long`. Dtrace cannot handle those pointers. Hence, you have to add `reinterpret_cast<uintptr_t>(this)`
+- Dtrace cannot handle `std::string`s but `char*`
+
+##### Internal code probe conversion
+
+Dtrace probe names are a concatenation of the provider and probe name joined by an underscore. We do this with the help of a macro file. Here is an example how the probes are converted:
+
+Probe as it appears in the code (SystemTap compatible): DTRACE_PROBE1(HYRISE, DEMO_PROBE, some_variable)
+Converted probe (Dtrace compatible): HYRISE_DEMO_PROBE(some_variable)
+
+If the generated token (HYRISE_DEMO_PROBE in this case) is not defined, an error would be raised. In order to avoid this, we wrote a CMake command, that generates another macro file containing an empty definition. This definition will be used, if there is no other available.
 
 ### SystemTap files
 
@@ -354,6 +370,15 @@ Execute your SystemTap script via `stap <path/to/stap_file.stp>`. You will need 
 ##### Known issues
 
 We experienced a crash of the SystemTap session, as soon as the handler gets more complex. In our case, we analyzed the stack trace every time the probe was fired. Due to a high frequency of events, the script crashed relatively fast.
+
+###### Writing a dtrace probe
+
+1. Add a probe to the code, considering the points above.
+2. Add it to the provider.d file
+3. Generate a header file by running `dtrace -h -s provider.d` and `make` the project
+4. Write your dtrace script
+5. Run it via `dtrace -s <path/to/script> -c "<command to be executed>"` OR
+   `dtrace -s <path/to/script> -p <PID>`
 
 ##### Further reading
 
