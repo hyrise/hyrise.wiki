@@ -225,7 +225,7 @@ Gprof2dot has a few parameters for tuning. The most important ones are:
 - `-s`: strip function parameters, template parameters, and const modifiers from demangled C++ function names
 - `-w`: wrap function names
 
-## USDT with SystemTap
+## USDT with SystemTap and dtrace
 
 USDT(**U**ser-Level **S**tatically **D**efined **T**racing) is an alternative way of instrumenting your application code. In comparison to some other profilers (such as callgrind and gprof) one can exactly define where to instrument the code and what to trace. Therefore, you have to define probes (see [probes](#probes)) in your code. Furthermore, a script (description in section [SystemTap files](#systemtap-files)) is needed, that receives and processes the fired events. The big advantage of USDT is, that one can attach/detach the tracer on demand. The script can be started before running the program's binary or in the meantime. If not attached, the probe just has a very little execution time, since this is only a few lines of assembly code (4 NOPs). When attached, the execution time might go up a little, depending on the frequency and complexity of the probe.
 
@@ -291,6 +291,7 @@ Displaying notes found in: .note.stapsdt
 Dtrace probe names are a concatenation of the provider and probe name joined by an underscore. We do this with the help of a macro file. Here is an example how the probes are converted:
 
 Probe as it appears in the code (SystemTap compatible): DTRACE_PROBE1(HYRISE, DEMO_PROBE, some_variable)
+
 Converted probe (Dtrace compatible): HYRISE_DEMO_PROBE(some_variable)
 
 If the generated token (HYRISE_DEMO_PROBE in this case) is not defined, an error would be raised. In order to avoid this, we wrote a CMake command, that generates another macro file containing an empty definition. This definition will be used, if there is no other available.
@@ -367,11 +368,7 @@ probe timer.ms(10)
 
 Execute your SystemTap script via `stap <path/to/stap_file.stp>`. You will need privileged rights in order to run it. Either you run it via 'sudo' or you join *stapdev* and *stapusr* group. Note: After you execute the command, tracing will NOT start immediately, because there are happening several things in the background (make them visible via `-v` option): First of all, SystemTap checks whether there are existing scripts ([tapsets](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/systemtap_beginners_guide/understanding-tapsets)) used and substitutes them if necessary. After that the script will be compiled to C code. Then, the compiler creates a kernel module from it. SystemTap loads this module and enables the containing probes. As soon as an event is fired, the specified routine will be executed. After terminating the session, all probes will be disabled and the module gets unloaded.
 
-##### Known issues
-
-We experienced a crash of the SystemTap session, as soon as the handler gets more complex. In our case, we analyzed the stack trace every time the probe was fired. Due to a high frequency of events, the script crashed relatively fast.
-
-###### Writing a dtrace probe
+##### Writing a dtrace probe
 
 1. Add a probe to the code, considering the points above.
 2. Add it to the provider.d file
@@ -379,6 +376,10 @@ We experienced a crash of the SystemTap session, as soon as the handler gets mor
 4. Write your dtrace script
 5. Run it via `dtrace -s <path/to/script> -c "<command to be executed>"` OR
    `dtrace -s <path/to/script> -p <PID>`
+
+##### Known issues
+
+We experienced a crash of the SystemTap session, as soon as the handler gets more complex. In our case, we analyzed the stack trace every time the probe was fired. Due to a high frequency of events, the script crashed relatively fast.
 
 ##### Further reading
 
