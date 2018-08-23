@@ -7,7 +7,7 @@ This page will show you how to create measurements in Hyrise with these tools:
 * [Apple Instruments](#apple-instruments)
 * [Intel vTune](#intel-vtune-amplifier)
 * [Gprof](#gprof)
-* [USDT with SystemTap](#usdt-with-systemtap)
+* [USDT with SystemTap and dtrace](#usdt-with-systemtap-and-dtrace)
 
 ## Callgrind (Valgrind)
 
