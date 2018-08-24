@@ -10,7 +10,7 @@ Each operator outputs a valid table, which is the only data input to the followi
 
 The aggregate operator takes a list of group-by-columns (SQL: `GROUP BY country`) and aggregate definitions (comprising of an aggregate function and a column, SQL: `SUM(order_amount)`). It can be called without group-by-columns, but also without an aggregate function, in which case it acts like a *distinct* operator.
 
-Please find more information about the aggregate operator [Operators_Aggregate](../Operators_Aggregate).
+Please find more information about the aggregate operator [Operators_Aggregate](Operators_Aggregate).
 
 ## Delete
 
