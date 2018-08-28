@@ -241,10 +241,12 @@ in order to install the necessary packages.
 
 ##### Mac OS
 
-SystemTap is not available on Mac OS systems. Even compiling its source code does not work. Hence, there is a need for an alternative tracer. Dtrace is one of the most common ones. However, the code probes have a different style compared to SystemTap. The tokens are converted automatically. For a detailed description how this works, see HERE TODO .
+SystemTap is not available on Mac OS systems. Even compiling its source code does not work. Hence, there is a need for an alternative tracer. Dtrace is one of the most common ones. However, the code probes have a different style compared to SystemTap. The tokens are converted automatically. For a detailed description how this works, see [here](https://github.com/hyrise/hyrise/wiki/Profiling#internal-code-probe-conversion).
 Dtrace should already be installed on Apple systems, since it comes with Xcode.
 
 A version for Debian-like systems is under development.
+
+**NOTE**: System integrity protection (SIP) is enabled by default. This safety feature prohibits the usage of USDT in combination with dtrace. You can fully disable SIP, but also partially by allowing the usage of dtrace. A detailed description how this can be achieved, have a look this [post](https://stackoverflow.com/a/33584192).
 
 ### Probes
 
