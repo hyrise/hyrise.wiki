@@ -30,7 +30,7 @@ Tables that are loaded into the query plan using the `GetTable` operator contain
 | tids[row] == tx.tid | tx.snapshot_cid >= begin_cids[row] | tx.snapshot_cid >= end_cids[row] | Visible? | Comment                               |
 | ------------------- | ---------------------------------- | -------------------------------- | -------- | ------------------------------------- |
 | yes                 | yes                                | yes                              | No       | Own Delete, committed                 |
-| no                  | yes                                | yes                              | No       | Past Delete                           |
+| no                  | yes                                | yes                              | No       | Past Delete (or deleted by self)          |
 | yes                 | no                                 | yes                              | No       | Impossible                            |
 | yes                 | yes                                | no                               | No       | Own Delete, uncommitted               |
 | no                  | no                                 | yes                              | No       | Impossible                            |
@@ -51,3 +51,5 @@ A row goes through the following life cycle from memory allocation to deletion:
 | 6         | 13              | Inf           | 13                                     | delete uncommitted            |
 | 6         | 13              | 14            | 13                                     | delete commit in prog.        |
 | 6         | 13              | 14            | 14                                     | delete committed              |
+
+If a row gets deleted in the same transaction that inserted it, the tid gets reset to zero, so that future reads will not see it.
