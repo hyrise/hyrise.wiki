@@ -79,13 +79,13 @@ return std::make_shared<AggregateContext<ColumnType, decltype(aggregate_type)>>(
 ```
 
 ## Partitioning Phase
-The partitioning phase groups the input table by the given list of `groupby_columns`. This is achieved by invoking the `PartitionBuilder` on each group column of each chunk. The visitors will slowly build a global structure called `keys_per_chunk`, which contains the *group key* for each row in the input table. It is a vector of vectors, i.e., `std::vector<std::shared_ptr<std::vector<AggregateKey>>>`. The first level is the chunk ID and the second level is the chunk offset. So the group by for the third row in the second chunk is stored in `(*keys_per_chunk[1])[2]`. Adding the additional level of chunks allows us to execute the partitioning in parallel for every chunk. The group key's type is `AggregateKey` and is currently defined as a list of values:
+The partitioning phase groups the input table by the given list of `groupby_columns`. This is achieved by invoking the `PartitionBuilder` on each group column of each chunk. The visitors will slowly build a global structure called `keys_per_chunk`, which contains the *group key* for each row in the input table. It is a vector of vectors, i.e., `std::vector<std::shared_ptr<std::vector<AggregateKey>>>`. The first level is the chunk ID and the second level is the chunk offset. So the group by for the third row in the second chunk is stored in `(*keys_per_chunk[1])[2]`. Adding the additional level of chunks allows us to execute the partitioning in parallel for every chunk. The group key's type is `AggregateKey` and is currently defined as a list of IDs:
 
 ```C++
-using AggregateKey = std::vector<AllTypeVariant>;
+using AggregateKey = std::vector<uint64_t>;
 ```
 
-So if we group by three columns, each group key will be a vector of three `AllTypeVariant`s. These vectors are gradually filled by the `PartitionBuilder`s, each adding the values of the next group by to the existing group keys.
+The IDs are calculated by creating an unordered_map and having an ID counter for each group by column. Thus, each value gets a unique subkey. The ID `0` is reserved for NULL values. So if we group by three columns, each group key will be a vector of three `uint64_t`s. They AggregateKey vectors are gradually filled by the `PartitionBuilder`s, each adding the values of the next group by to the existing group keys.
 
 Assuming the following input table with three columns and two chunks:
 
@@ -97,12 +97,12 @@ Assuming the following input table with three columns and two chunks:
 | Chunk 2|
 | 3 | a | 7 |
 
-Grouping this by columns `a` and `b` would result in a `keys_per_chunk` like this:
+In column `b`, the value `a` would have the ID `1` and the value `b` would have the ID `2`. In column `a`, the IDs would be equal to the values. Grouping the table by columns `a` and `b` would result in a `keys_per_chunk` like this:
 
 ```C++
 keys_per_chunk = {
-  std::shared_ptr<std::vector<AggregateKey>>{ { 1, "a" }, { 2, "b"} },
-  std::shared_ptr<std::vector<AggregateKey>>{ { 3, "a" } }
+  std::shared_ptr<std::vector<AggregateKey>>{ { 1, 1 }, { 2, 2} },
+  std::shared_ptr<std::vector<AggregateKey>>{ { 3, 1 } }
 }
 ```
 
