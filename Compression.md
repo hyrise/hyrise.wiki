@@ -3,7 +3,7 @@ For in-memory databases, compression and the resulting reduction of the database
 
 ## Logical Encoding Schemes
 
-Hyrise supports three encoding schemes: Dictionary Encoding, Run-Length Encoding, and Frame of Reference. Within a [chunk](TableAndChunkLayout), each column can either be an uncompressed `ValueColumn` or an encoded column as described below. Across chunks, the same column can be encoded using different schemes. This is important especially for the last chunk of a table, which is used for inserts and updates. Here, data is stored uncompressed, which makes it easy to insert new entries.
+Hyrise supports three encoding schemes: Dictionary Encoding, Run-Length Encoding, and Frame of Reference. Within a [chunk](TableAndChunkLayout), each segment (part of a column) can either be an uncompressed `ValueSegment` or an encoded segment as described below. Across chunks, the different segments that constitute a column can be encoded using different schemes. This is important especially for the last chunk of a table, which is used for inserts and updates. Here, data is stored uncompressed, which makes it easy to insert new entries.
 
 ### Dictionary Encoding
 TODO
