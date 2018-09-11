@@ -16,6 +16,6 @@ Please have a look at the sidebar to navigate through our wiki.
 
 ## Development Mode
 
-Hyrise is developed by the [research group of Prof. Plattner](https://hpi.de/plattner) at the [Hasso Plattner Institute](https://hpi.de) in Potsdam, Germany. It is a joint effort by our PhD students, student assistants, and graduate students who contribute as part of a seminar, a master's project, or their master's thesis.
+Hyrise is developed by the [research group of Prof. Plattner](https://hpi.de/plattner) at the [Hasso Plattner Institute](https://hpi.de) in Potsdam, Germany. It is a joint effort by our PhD students, student assistants, and graduate students who contribute as part of a seminar, a master's project, or their master's theses.
 
 While virtually all development is done at HPI, we encourage external researchers to use Hyrise and to adapt it to their needs. We will gladly help with such efforts.
