@@ -1,6 +1,6 @@
 # Operators
 
-Hyrise follows a push-based operator model. At the beginning of (almost) every query plan, there is a `GetTable` operator. It is responsible for retrieving a named table from the `StorageManager`. The next operator then calls `get_output()` on the `GetTable` operator, which returns a shared pointer to the table. If, for example, the following operator is a scan operator, it iterates over the chunks in the table and, within each chunk, over the rows in the search column. Matching values are written into a position list, or short `PosList`. These lists form the basis of `ReferenceColumns` - columns that do not hold values themselves, but refer to the original table and column:
+Hyrise follows a push-based operator model. At the beginning of (almost) every query plan, there is a `GetTable` operator. It is responsible for retrieving a named table from the `StorageManager`. The next operator then calls `get_output()` on the `GetTable` operator, which returns a shared pointer to the table. If, for example, the following operator is a scan operator, it iterates over the chunks in the table and, within each chunk, over the rows in the search segment. Matching values are written into a position list, or short `PosList`. These lists form the basis of `ReferenceSegments` - segments that do not hold values themselves, but refer to the original table and segment:
 
 ![](figures/operators.png)
 
@@ -66,7 +66,7 @@ This operator takes an input table and a number of rows. Only the first *n* rows
 
 ## Print
 
-The glorious print operator prints the input table to `cout`, giving information on the chunk and column layouts as well as [MVCC information](MVCC). Because it outputs the input table, it can be placed anywhere in the query plan for debugging purposes.
+The glorious print operator prints the input table to `cout`, giving information on the table and chunk layouts as well as [MVCC information](MVCC). Because it outputs the input table, it can be placed anywhere in the query plan for debugging purposes.
 
 ## Product
 
