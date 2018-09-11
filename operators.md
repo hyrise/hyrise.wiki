@@ -45,9 +45,8 @@ The insert takes an input table and a target table name. All values in the input
 When parts of the query plan are executed by the [JIT subsystem](JIT), this operator is the interface between JITted and non-JITted subplans.
 
 ## JoinHash
-TODO
 
-Please find more information about the JoinHash operator [Operators_JoinHash](here).
+Please find more information about the JoinHash operator [here](Hash-Join-Operator).
 
 ## JoinIndex
 TODO
