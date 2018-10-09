@@ -4,8 +4,6 @@ This article expects you to have followed the [installation instructions](Instal
 
 ## Run Hyrise
 
-Let's start the database server:
-
 1. Start the console: `./cmake-build-debug/hyriseConsole`
 1. Get instructions: `help`
 1. Load small TPC-H example tables: `script src/test/tables/tpch/sf-0.001/load.script`
