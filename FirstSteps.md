@@ -23,3 +23,10 @@ ORDER BY revenue DESC;
 ```
 
 6. Experiment with our visualization (graphviz needed): `visualize [QUERY]`
+
+## Run the TPC-H benchmark
+
+1. Simply execute `hyriseBenchmarkTPCH` in your build folder. If you have built Hyrise in a debug mode, you will receive a warning telling you that the numbers are not representative for the actual performance.
+1. To change parameters such as the scale factor or the default execution time, have a look at `hyriseBenchmarkTPCH --help`.
+
+More details and some limitations can be found [here](https://github.com/hyrise/hyrise/wiki/TPCH).
