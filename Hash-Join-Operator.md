@@ -57,7 +57,7 @@ However, we need to check the accessed values of the hash table with the request
 
 ### Probe Phase
 In the probe phase we make use of the previous preparing steps and find the actual join matches. Therefore we iterate over each partition of the right input and match them with the appropriate left partition. Having these two partitions, we can simply lookup for each right value, whether the left hash table contains a matching value. Since we wrote lists of RowIDs for all same values, we get all matching RowIDs with one lookup. These matching rows are written into a new PosList[b][c][d].
-After iterating all right rows in this chunk, we add a new chunk to the output table, which contains ReferenceColumns with the new PosList. Thus we will have one output chunk per right partition.
+After iterating all right rows in this chunk, we add a new chunk to the output table, which contains ReferenceSegments with the new PosList. Thus we will have one output chunk per right partition.
 This approach allows a lock-free write in the probe phase, however, we might end up with quite a lot of chunks at this point.
 
 

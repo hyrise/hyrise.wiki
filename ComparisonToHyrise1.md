@@ -28,33 +28,24 @@ TODO:
 * plan visualization
 
 
-### SQL Support and Optimization
+<!-- ### SQL Support and Optimization
 TODO
 parser
 optimzier
 psql statt json
 
 ### Just-in-Time Compilation (JIT)
-TODO
+TODO -->
 
 ## Still missing
 
 Most features of Hyrise1 are supported by Hyrise2 and many more have been added. In the following areas, we have not (yet) reimplemented some features that were discussed in prior publications:
 
 ### Hybrid Column Layouts
-One of the earliest research ideas evaluated on Hyrise1 was that of hybrid column layouts. The idea was that when certain columns are almost always accessed together, they should also be physically stored together. For example, think of the quantity of a product, which is often stored as a number and a unit (e.g., 15 kg). By storing these two values in the same cache line, they can be loaded and stored at the same time. Other, unrelated columns are still stored seperately with the known benefits (and drawbacks) of the columnar layout. We have [shown](TODO) for this to bring an advantage of TODO
+One of the earliest research ideas evaluated on Hyrise1 was that of hybrid column layouts. The idea was that when certain columns are almost always accessed together, they should also be physically stored together. For example, think of the quantity of a product, which is often stored as a number and a unit (e.g., 15 kg). By storing these two values in the same cache line, they can be loaded and stored at the same time. Other, unrelated columns are still stored seperately with the known benefits (and drawbacks) of the columnar layout.
 
-Currently, we are not pursuing any further research into this area, which is why we have not yet implemented hybrid layouts in Hyrise2. From a conceptual point of view, this would be straight-forward, as we can make use of our [architecture for compressed columns](TODO). A simple approach would be to add a `ProxyColumn : public BaseEncodedColumn` that shares physical storage with the other proxy columns in the same hybrid column group. On the execution side, the proxy column would behave just like any other encoded column, so that operators do not need to change.
+Currently, we are not pursuing any further research into this area, which is why we have not yet implemented hybrid layouts in Hyrise2. From a conceptual point of view, this would be straight-forward, as we can make use of our [architecture for compressed columns](Compression). A simple approach would be to add a `ProxySegment : public BaseEncodedSegment` that shares physical storage with the other proxy segments in the same hybrid segment group. On the execution side, the proxy segment would behave just like any other encoded segment, so that operators do not need to change.
 
 ![](figures/hybrid.png)
 
 While the storage- and execution-layer implementations of hybrid columns can be done with a relatively low effort, more steps would have to be made for these to be meaningful. This includes automatically deciding how to group columns, making the optimizer aware of hybrid columns, configuration options for im- and export, DDL commands, and more. In the spirit of keeping Hyrise2 a lightweight platform for research experiment, we will thus only revisit hybrid columns once new research ideas emerge.
-
-### Hyrise-NV
-Hyrise-NV was a fork of the Hyrise1 codebase that was used to experiment with instant recovery for non-volatile memory (NVRAM) [[1]](TODO). Because of IP questions, the fork was never made public. We (continue our research in the area of non-volatile memory)[TODO] and are p
-
-TODO: NUMA als prereq
-
-### Replication
-
-TODO: logging als prereq

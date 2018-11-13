@@ -1,10 +1,10 @@
 # CompositeGroupKey-Index
 
-The CompositeGroupKey-Index works on an arbitrary number of dictionary compressed column, but is closely related to the [GroupKeyIndex](group-key-index) in its internal workings.
+The CompositeGroupKey-Index works on an arbitrary number of dictionary compressed segment, but is closely related to the [GroupKeyIndex](group-key-index) in its internal workings.
 
  It uses three structures:
  *  A **position list** containing record positions (ie ChunkOffsets)
- * A **sorted store** containing all unique concatenated keys of the input columns
+ * A **sorted store** containing all unique concatenated keys of the input segments
  * An **offset list** storing where the positions for a certain concatenated key start at in the position list
 
 Two exemplary input attribute vector might look like this:

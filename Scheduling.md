@@ -22,7 +22,7 @@ For execution, [operators](Operators) are wrapped in `OperatorTask`s. While the 
 
 ## Intra-Operator Parallelism
 
-If the processing steps within an operator should be executed in parallel, we can use the `JobTask` to spawn tasks on a sub-operator granularity. Their interface is the same as that of `std::thread`, only that the resulting tasks are scheduled by our scheduler and are not mapped to a thread in the operating system. If we wanted to calculate the sum of a column stored as `ValueColumn<int>`, we could parallelize it across chunks as follows:
+If the processing steps within an operator should be executed in parallel, we can use the `JobTask` to spawn tasks on a sub-operator granularity. Their interface is the same as that of `std::thread`, only that the resulting tasks are scheduled by our scheduler and are not mapped to a thread in the operating system. If we wanted to calculate the sum of a segment stored as `ValueSegment<int>`, we could parallelize it across chunks as follows:
 
 ```
 Table table = [...];
@@ -31,10 +31,10 @@ std::atomic_int total_sum;
 for(ChunkId chunk_id{0}; chunk_id < table->chunk_count(); ++chunk_id) {
 	tasks.emplace_back([chunk_id, &total_sum]() {
 		const auto& chunk = table->get_chunk(chunk_id);
-		const auto& value_column = std::dynamic_pointer_cast<ValueColumn<int>>(chunk->get_column(0));
+		const auto& value_segment = std::dynamic_pointer_cast<ValueSegment<int>>(chunk->get_segment(0));
 
 		int partial_sum;
-		for (const auto value : value_column->values()) {
+		for (const auto value : value_segment->values()) {
 			partial_sum += value;
 		}
 		total_sum += partial_sum;

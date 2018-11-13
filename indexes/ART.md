@@ -1,6 +1,6 @@
 # AdaptiveRadixTree-Index
 
-The AdaptiveRadixTreeIndex (ART) currently works on single DictionaryColumns. Conceptually it also works on ValueColumns.
+The AdaptiveRadixTreeIndex (ART) currently works on single DictionarySegments. Conceptually it also works on ValueSegments.
  
 As the name suggest, it internally uses a radix tree that stores partial keys in its nodes. Each node varies depending on the number of keys it has to hold - hence the tree is adaptive. This allows for a very efficient indexing in main memory.
 

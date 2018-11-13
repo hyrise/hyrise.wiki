@@ -21,7 +21,7 @@ All current index-implementations as well as the BaseIndex-interface were built 
 
 2.  *Indexes are immutable*: Once created, Indexes are never altered. This greatly simplifies the use of Indexes since no maintenance is necessary. Furthermore, this assumption aligns well with the first decision, since completed chunks in Hyrise are by design immutable as well. This means that Indexes can be created on any chunk except for the last, incomplete chunk and they automatically do not have to care about updating themselves since the underlying chunks cannot be updated as well.
 
-3.  *Indexes are only built on DictionaryColumns*: This decision only applies for the current index-implementations to simplify the development but is not necessarily a permanent one. The BaseIndex-interface is generalized to also support other types of [BaseColumns](https://github.com/hyrise/zweirise/blob/master/src/lib/storage/base_column.hpp). However, it has to be kept in mind that in the current implementation of Hyrise, only the DictionaryColumn guarantees to be immutable and is thus in line with the first two restrictions. If Indexes are also built on e.g. ValueColumns, it has to be kept in mind that ValueColumns can be altered which would invalidate the index and is not handled.
+3.  *Indexes are only built on DictionarySegments*: This decision only applies for the current index-implementations to simplify the development but is not necessarily a permanent one. The BaseIndex-interface is generalized to also support other types of [BaseColumns](https://github.com/hyrise/zweirise/blob/master/src/lib/storage/base_column.hpp). However, it has to be kept in mind that in the current implementation of Hyrise, only the DictionarySegment guarantees to be immutable and is thus in line with the first two restrictions. If Indexes are also built on e.g. ValueSegments, it has to be kept in mind that ValueSegments can be altered which would invalidate the index and is not handled.
 
 ## Index Comparison
 
@@ -31,5 +31,5 @@ All three index implementations have strength and weaknesses which are outlined 
 | ---------------------------------------- | ------------------------------------ | ------------------------------------------------------ |
 | **+** Fastest creation                         | **-** Slow creation                       | **-** Slow creation                                                 |
 | **-** Only works on a single column | **+** Works on multiple columns | **-** Currently only works on a single column       |
-| **-** Only works on DictCols             | **-** Only works on DictCols        | **+** Easy to adapt to also handle ValueColumns  |
+| **-** Only works on DictCols             | **-** Only works on DictCols        | **+** Easy to adapt to also handle ValueSegments  |
 |                                                            |                                                       | **-** Slower when query-value is not in the chunk |
