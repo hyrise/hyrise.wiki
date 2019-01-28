@@ -4,7 +4,7 @@ To update the Docker image, modify `Dockerfile` and build the image via
 
 You can either reuse the current tag (caution: you will override the old image) or specify a new tag to keep the old image. When using a new tag, update the `Jenkinsfile` to use the new image.
 
-Push your new image to the docker registry via `docker push hyrise/opossum-ci:$TAG`. You will need a docker hub account that is a member of the hyrise organization to be able to push images. Talk to the maintainers to get your account added.
+Login to the docker registry using `docker login` and push your new image to the docker registry via `docker push hyrise/opossum-ci:$TAG`. You will need a docker hub account that is a member of the hyrise organization to be able to push images. Talk to the maintainers to get your account added.
 
 ### Add dependencies
 There are 2 places to add dependencies: `install.sh` and `Dockerfile`
