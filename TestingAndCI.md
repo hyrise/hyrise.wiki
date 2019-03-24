@@ -22,4 +22,4 @@ Generally, we do not merge any Pull Requests that are untested, even if only in 
 
 # Jenkins
 
-Our Jenkins server is running on an HPI-internal VM, exposed [here](https://ares.epic.hpi.uni-potsdam.de/jenkins/). You can log in with your HPI credentials to cancel or restart jobs.
+Our Jenkins server is running on an HPI-internal VM, exposed [here](https://hyrise-ci.epic-hpi.de/). You can log in with your HPI credentials to cancel or restart jobs.
