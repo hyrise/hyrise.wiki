@@ -80,7 +80,7 @@ The visualization of the output is depicted in the previous graphic. It shows, t
 
 This was a rather small code example. Let us think of a larger application, such as Hyrise. One might not want to profile the whole program, but only a few lines or a method of it. In order to do so, one has to include the callgrind library and tell the profiler when to start and stop profiling.
 
-Imagine, we only what to find out, which part of the *add* method is slow. This is how the modified code looks like:
+Imagine, we only want to find out, which part of the *add* method is slow. This is how the modified code looks like:
 
 ```
 #include <iostream>
