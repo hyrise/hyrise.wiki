@@ -40,4 +40,5 @@ Hold [B] and [C] constant but use all other [B]-blocks yields to:
 Since this derived combination is infeasible (index is empty but contains postings), one of the blocks held constant is changed so that a feasible combination is achieved:
 A1, B2, C2
 
+#### References
 [AmOf17] Introduction to Software Testing (2nd Edition); Paul Ammann, Jeff Offutt, Cambridge University Press, 2017
