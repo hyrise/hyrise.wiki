@@ -1,6 +1,19 @@
 Some test files explicitly use input domain modeling, e.g., file `btree_index_test.cpp`:
 
 ```
+|    Characteristic               | Block 1 | Block 2 |
+|---------------------------------|---------|---------|
+|[A] index is empty               |    true |   false |
+|[B] index has NULL positions     |    true |   false |
+|[C] index has non-NULL positions |    true |   false |
+
+Base Choice:
+  A2, B1, C1
+Further derived combinations:
+  A2, B1, C2 
+  A2, B2, C1
+ (A1, B1, C1) --infeasible---+
+  A1, B2, C2 <-alternative-<-+
 ```
 
 Input Domain Modeling is used here as testing technique. The input domain is scoped by parameters, which are structured in terms of characteristics (here `index is empty`, for example).
