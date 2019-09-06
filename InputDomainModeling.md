@@ -1,0 +1,27 @@
+Some test files explicitly use input domain modeling, e.g., file `btree_index_test.cpp`:
+
+```
+```
+
+Input Domain Modeling is used here as testing technique. The input domain is scoped by parameters, which are structured in terms of characteristics (here `index is empty`, for example).
+These characteristics are then partitioned into blocks, which represent the different options for a characteristic and thus sets of values for the actual test case. After characteristics are defined and partitioned into blocks, combinations of these blocks have to be chosen. Choosing all combinations is usually infeasible. (Since in the example above only three characteristics are listed with only two blocks each, choosing all combinations would be possible here.) Instead of choosing all combinations, other choice strategies such as _Each Choice_, _Pair-Wise Choice_ and _Base Choice_ exist.
+
+The added tests are created by using the _Base Choice_:
+>Base Choice Coverage (BCC): A base choice block is chosen for each characteristic, and a base test is formed by using the base choice for each characteristic. Subsequent tests are chosen by holding all but one base choice constant and using each non-base choice in each other characteristic.
+
+[AmOf17]
+
+Therefore, a specific base choice has to be chosen. In the example above, the most likely combination from an end-use point of view is chosen, which is (a) the index is not empty, (b) the index stores NULL-positions and (c) the index stores non-NULL-positions. With this base choice, the additional combinations to be tested can be calculated as mentioned in the quote.
+
+Base choice:
+  A2, B1, C1
+Hold [A] and [B] constant but use all other [C]-blocks yields to:
+  A2, B1, C2
+Hold [A] and [C] constant but use all other [B]-blocks yields to:
+  A2, B2, C1
+Hold [B] and [C] constant but use all other [B]-blocks yields to:
+  A1, B1, C1
+Since this derived combination is infeasible (index is empty but contains postings), one of the blocks held constant is changed so that a feasible combination is achieved:
+A1, B2, C2
+
+[AmOf17] Introduction to Software Testing (2nd Edition); Paul Ammann, Jeff Offutt, Cambridge University Press, 2017
