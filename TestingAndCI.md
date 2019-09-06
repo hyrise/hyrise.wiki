@@ -6,6 +6,8 @@ To easily compare two tables, we have the `EXPECT_TABLE_EQ_(UN)ORDERED(a, b)` ma
 
 Additionally, we have a number of high-level SQL tests that are executed both on Hyrise and on sqlite. We compare results and assume that they should be the same. Test queries are stored in `sqlite_testrunner_queries.sql`.
 
+Some test files explicitly use [input domain modeling](Input-Domain-Modeling).
+
 # Coverage
 
 To generate coverage information, run `./scripts/coverage.sh`. This should do all necessary steps for you. For OS X, we use clang; for Linux gcc. As such, results may slightly differ.
