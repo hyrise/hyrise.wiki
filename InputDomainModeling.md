@@ -1,6 +1,9 @@
 Some test files explicitly use input domain modeling, e.g., file `btree_index_test.cpp`:
 
 ```
+Tested functions:
+  size_t memory_consumption() const;
+
 |    Characteristic               | Block 1 | Block 2 |
 |---------------------------------|---------|---------|
 |[A] index is empty               |    true |   false |
