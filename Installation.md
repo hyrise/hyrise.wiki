@@ -23,7 +23,7 @@ Edit Nils: Ich bin mir ziemlich sicher, dass das nicht out of the box für OS X 
 4. Build the Hyrise Console: `make hyriseConsole -j [#Threads]`
 5. Leave the build directory: `cd ..`
 
-These are the steps to build the debug version of Hyrise. This has all the features, but has more sanity checks and less compiler optimizations than the release version. For the release version, add v-DCMAKE_BUILD_TYPE=Release` to your cmake command. 
+These are the steps to build the debug version of Hyrise. This has all the features, but has more sanity checks and less compiler optimizations than the release version. For the release version, add `-DCMAKE_BUILD_TYPE=Release` to your cmake command. 
 
 ## Alternative 2: Setup using Docker
 To get all dependencies of Hyrise in a docker image, run
