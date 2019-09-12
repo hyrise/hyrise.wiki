@@ -1,6 +1,6 @@
 # Building Hyrise
 
-The preferred way of installing Hyrise for benchmarking or development purposes on current Linux or macOS systems is a native installation. The provided scripts make installation seamless. However, we also offer to run Hyrise via a precomposed Docker container.
+The preferred way of installing Hyrise for benchmarking or development purposes on current Linux or macOS systems is a native installation. The provided scripts make installation seamless. We also offer to run Hyrise via a precomposed Docker container.
 
 ## Get the Hyrise Source Code 
 
@@ -9,10 +9,10 @@ The preferred way of installing Hyrise for benchmarking or development purposes 
 
 
 ## Alternative 1: Native Setup
-You can install the dependencies on your own or use the install.sh script (**recommended**) which installs all of the therein listed dependencies and submodules.
+You can install the dependencies on your own or use the install.sh script (**recommended**), which installs all of the therein listed dependencies and submodules.
 The install script was tested under macOS High Sierra and Ubuntu 19.04 (apt-get).
 
-See [dependencies](DEPENDENCIES) for a detailed list of dependencies to use with `brew install` or `apt-get install`, depending on your platform. As compilers, we generally use the most recent version of clang and gcc (Linux only). Please make sure that the system compiler points to the most recent version or use cmake accordingly. 
+See [dependencies](https://github.com/hyrise/hyrise/blob/master/DEPENDENCIES.md) for a detailed list of dependencies to use with `brew install` or `apt-get install`, depending on your platform. As compilers, we generally use the most recent version of clang and gcc (Linux only). Please make sure that the system compiler points to the most recent version or use cmake accordingly. 
 Older versions may work, but are neither tested nor supported.
 
 ### Example
