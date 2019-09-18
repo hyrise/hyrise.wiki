@@ -44,7 +44,7 @@ In contrast to indexes, filters are supposed to be significantly smaller and are
 
 At the moment, Hyrise offers min/max and range filters. We currently work on an implementation of [Counting Quotient Filters](https://github.com/splatlab/cqf) as well as pruning histograms for Hyrise.
 
-All filters implement the [AbstractFilter-interface](https://github.com/hyrise/hyrise/blob/master/src/lib/statistics/chunk_statistics/abstract_filter.hpp).
+All filters implement the [AbstractStatisticsObject interface](https://github.com/hyrise/hyrise/blob/master/src/lib/statistics/statistics_objects/abstract_statistics_object.hpp).
 
 
 ### Range Filters
