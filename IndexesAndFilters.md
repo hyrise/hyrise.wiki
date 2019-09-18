@@ -12,7 +12,7 @@ For Hyrise, there are currently three index implementations available:
 * [CompositeGroupKeyIndex](CompositeGroupKey)
 * [AdaptiveRadixTreeIndex](ART)
 
-They all implement the [BaseIndex-interface](BaseIndex).
+They all implement the [AbstractIndex interface](https://github.com/hyrise/hyrise/blob/master/src/lib/storage/index/abstract_index.hpp).
 
 A more detailed description of each index and the BaseIndex can be found on their respective wiki page.
 
