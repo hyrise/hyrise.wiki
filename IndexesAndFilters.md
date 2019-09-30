@@ -14,17 +14,17 @@ For Hyrise, there are currently three index implementations available:
 
 They all implement the [AbstractIndex interface](https://github.com/hyrise/hyrise/blob/master/src/lib/storage/index/abstract_index.hpp).
 
-A more detailed description of each index and the BaseIndex can be found on their respective wiki page.
+A more detailed description of each index and the AbstractIndex can be found on their respective wiki page.
 
 ### General Design Decisions
-All current index-implementations as well as the BaseIndex-interface were built under certain constraints and assumptions that specifically reflect the architecture of Hyrise.
+All current index-implementations as well as the AbstractIndex-interface were built under certain constraints and assumptions that specifically reflect the architecture of Hyrise.
 
 
 1. *Indexes are created per Chunk*: An index is not created for a whole table but always ob a per-chunk basis, since all operations in Hyrise are conducted per chunk.
 
 1. *Indexes are immutable*: Once created, indexes are not updated. This greatly simplifies the index implementations because no maintenance is necessary. Furthermore, this assumption aligns well with the first decision, since completed chunks in Hyrise are by design immutable as well. This means that the indexes can currently only be created on immutable chunks.
 
-1. *Indexes are only built on encoded segments*: This constraint only applies to the current index implementations to simplify the development, but this could possibly change in the future. The BaseIndex interface is generalized to potentially also support unencoded (mutable) chunk segments at a later point in time.
+1. *Indexes are only built on encoded segments*: This constraint only applies to the current index implementations to simplify the development, but this could possibly change in the future. The AbstractIndex interface is generalized to potentially also support unencoded (mutable) chunk segments at a later point in time.
 
 ### Index Comparison
 
