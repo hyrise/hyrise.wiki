@@ -38,6 +38,9 @@ Tables that are loaded into the query plan using the `GetTable` operator contain
 | no                  | yes                                | no                               | Yes      | Past Insert or Future Delete          |
 | no                  | no                                 | no                               | No       | Uncommitted Insert or Future Insert   |
 
+### Optimization
+Our chunk concept enables an optimisation regarding the visibility check. Usually, the visibility is evaluated for each individual row in a chunk. Instead, we can aggregate visibility information on chunk level and check if the entire chunk is visible. If this is the case, no further steps are necessary. Otherwise, the individual rows need to be checked.
+
 ## Row Lifecycle
 
 A row goes through the following life cycle from memory allocation to deletion:
