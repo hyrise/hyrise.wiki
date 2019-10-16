@@ -40,10 +40,6 @@ Similar to the TableScan, the IndexScan filters a table by a certain column. Ins
 
 The insert takes an input table and a target table name. All values in the input table are inserted into the stored table with the given name. The input table is either a dummy table defined by the user (`INSERT INTO t VALUES (1, 2, 'a')`) or a temporary table that is the result of a select query (`INSERT INTO t SELECT`). Inserts are handled using [Multi-Version Concurrency Control](MVCC).
 
-## JitOperatorWrapper
-
-When parts of the query plan are executed by the [JIT subsystem](JIT), this operator is the interface between JITted and non-JITted subplans.
-
 ## JoinHash
 
 Please find more information about the JoinHash operator [here](Hash-Join-Operator).
