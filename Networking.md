@@ -92,6 +92,6 @@ A good summary of the message flow and also message fields can be found [here](h
 
 A good tool for implementing new protocol features is [Wireshark](https://www.wireshark.org/). It captures and analyzes network traffic on a specified network device and understands the PostgreSQL Wire Protocol (cf. figure below). If the Hyrise server is started on the default port (same as PostgreSQL's default port: 5432) Wireshark detects the protocol automatically. Otherwise, you have to set it manually. As soon as you want to analyze PostgreSQL's network traffic make sure to disable SSL. This can be done easily in PSQL via `psql -h localhost "sslmode=disable"` or within the client script respectively.
 
-<img src="https://github.com/hyrise/hyrise/wiki/figures/wireshark_pg_protocol.png" width=60%>
+<img src="https://github.com/hyrise/hyrise/wiki/figures/wireshark_pg_protocol.png" width=70%>
 
 ### Benchmarks (?)
