@@ -61,7 +61,9 @@ Each connection runs within exactly one new thread. All operations within this t
 
 #### Buffer management
 
-Both read and write buffer are implemented as a circular buffer. This is realized by an `InputIterator` on an `std::array` of `char`s. Data received from the network device will be written into the `ReadBuffer`, data that is going to be sent to the client is written in the `WriteBuffer`.
+Both read and write buffer are implemented as a circular buffer. This is realized by an `InputIterator` on an `std::array` of `char`s. Data received from the network device will be written into the `ReadBuffer`, data that is going to be sent to the client is written in the `WriteBuffer`. The `WriteBuffer`s size was determined experimentally. Therefore, we transmitted 1024 rows of the `lineitem` table and measured the query's round trip time (c.f. chart below). The `ReadBuffer` size mainly depends on the workload being executed. However, in order to determine a size, we used the average query size of the TPC-DS benchmark. Both sizes are set to 4096 Bytes.
+
+<img src="https://github.com/hyrise/hyrise/wiki/figures/server_buffer_sizes.png" width=70%>
 
 #### Error handling
 
@@ -94,4 +96,15 @@ A good tool for implementing new protocol features is [Wireshark](https://www.wi
 
 <img src="https://github.com/hyrise/hyrise/wiki/figures/wireshark_pg_protocol.png" width=70%>
 
-### Benchmarks (?)
+### Benchmarks
+
+This section shows Hyrise' server performance compared to other established database systems. The benchmarks were performed on a machine with 240 logical cores, 6 TB of main memory, using a 1 Gbit Ethernet connection.
+
+Effective: July 2019 (performance might have changed until today)
+
+To compare the latency of the systems we used a simple query (`SELECT 1;` in relational DBs and `{'1': 1}` in MongoDB). Results are shown below.
+
+<img src="https://github.com/hyrise/hyrise/wiki/figures/server_latency_comparison.png" width=70%>
+
+To measure the throughput of the systems we selected 1024 rows of the `lineitem` table using one client. See graphic below.
+<img src="https://github.com/hyrise/hyrise/wiki/figures/server_throughput_comparison.png" width=70%>
