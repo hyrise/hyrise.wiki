@@ -107,4 +107,5 @@ To compare the latency of the systems we used a simple query (`SELECT 1;` in rel
 <img src="https://github.com/hyrise/hyrise/wiki/figures/server_latency_comparison.png" width=70%>
 
 To measure the throughput of the systems we selected 1024 rows of the `lineitem` table using one client. See graphic below.
+
 <img src="https://github.com/hyrise/hyrise/wiki/figures/server_throughput_comparison.png" width=70%>
