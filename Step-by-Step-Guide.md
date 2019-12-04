@@ -34,3 +34,10 @@ o_orderdate < '1995-01-01' GROUP BY n_name ORDER BY revenue DESC;
 
 
 Please refer to the console's `help` function, our [readme](https://github.com/hyrise/hyrise/blob/master/README) or [wiki](https://github.com/hyrise/hyrise/wiki) for further information.
+
+## Run the TPC-H benchmark
+
+1. Simply execute `hyriseBenchmarkTPCH` in your build folder. If you have built Hyrise in a debug mode, you will receive a warning telling you that the numbers are not representative for the actual performance.
+1. To change parameters such as the scale factor or the default execution time, have a look at `hyriseBenchmarkTPCH --help`.
+
+More details and some limitations can be found [here](https://github.com/hyrise/hyrise/wiki/TPCH).
