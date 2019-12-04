@@ -2,7 +2,7 @@
 * [About Hyrise](https://github.com/hyrise/hyrise/wiki)
 * [Comparison to the old version](ComparisonToHyrise1)
 * [Installation](Installation)
-* [First Steps](FirstSteps)
+* [First Steps](Step-by-Step-Guide)
 * [Glossary](https://github.com/hyrise/hyrise/blob/master/GLOSSARY.md)
 * [Teaching](Teaching)
 * [Research Projects](ResearchProjects)
