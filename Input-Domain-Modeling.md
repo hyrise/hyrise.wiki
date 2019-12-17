@@ -45,8 +45,7 @@ Examples:
 - [group_key_index_test.cpp](https://github.com/mweisgut/hyrise/blob/d38b9103e8adde176d0b5c0a860f0a7262470b55/src/test/storage/group_key_index_test.cpp#L68-L87)
 - [single_segment_index_test.cpp (1)](https://github.com/mweisgut/hyrise/blob/d38b9103e8adde176d0b5c0a860f0a7262470b55/src/test/storage/single_segment_index_test.cpp#L220-L245)
 - [single_segment_index_test.cpp (2)](https://github.com/mweisgut/hyrise/blob/d38b9103e8adde176d0b5c0a860f0a7262470b55/src/test/storage/single_segment_index_test.cpp#L270-L301)
-
-https://github.com/mweisgut/hyrise/blob/d38b9103e8adde176d0b5c0a860f0a7262470b55/src/test/storage/single_segment_index_test.cpp#L349-L378
+- [single_segment_index_test.cpp (3)](https://github.com/mweisgut/hyrise/blob/d38b9103e8adde176d0b5c0a860f0a7262470b55/src/test/storage/single_segment_index_test.cpp#L349-L378)
 
 #### References
 [AmOf17] Introduction to Software Testing (2nd Edition); Paul Ammann, Jeff Offutt, Cambridge University Press, 2017
