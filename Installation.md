@@ -28,12 +28,12 @@ These are the steps to build the debug version of Hyrise. This has all the featu
 ## Alternative 2: Setup using Docker
 To get all dependencies of Hyrise in a docker image, run
 ```
-docker-compose build
+docker build -t hyrise .
 ```
 
 You can start the container via
 ```
-docker-compose run --rm hyrise
+docker run -it hyrise
 ```
 
-Inside of the container, run `./install.sh` to download the required submodules.
+Inside of the container, you can then follow the steps above.
