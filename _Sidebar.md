@@ -22,6 +22,7 @@
 # Development
 * [Coding Style](https://github.com/hyrise/hyrise/blob/master/CONTRIBUTING.md)
 * [Testing and CI](TestingAndCI)
+* [Useful scripts](DevScripts)
 
 # Benchmarking
 * [Benchmark Runner](GeneralPurposeBenchmarkRunner)
