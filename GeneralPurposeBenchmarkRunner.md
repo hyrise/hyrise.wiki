@@ -1,25 +1,10 @@
 The `BenchmarkRunner` is the new core class for running Benchmarks. It expects a config, a set of tables to load, and a set of queries to execute. 
 
 ### Config
-The config (`BenchmarkConfig`) contains some options to, e.g, be verbose, set the chunk size, or enable the scheduler. The full set of options can be viewed with `./build/hyriseBenchmark --help`. The config can be specified via command line options or via a JSON config file. They behave identically, so the arguments from the command line can just be copied into a valid JSON. If a JSON config is specified, no other command line options may be present. All non-present options will be set with their default values.
+The config (`BenchmarkConfig`) contains some options to, e.g, be verbose, set the chunk size, or enable the scheduler. The full set of options can be viewed with `./build/hyriseBenchmark --help`. The config can be specified via command line options. Example: 
 
-Example: 
 ```bash
 > ./build/hyriseBenchmark --verbose --chunk_size=1000 --queries="my-queries.sql" --tables="my-tables"
-```
-
-can also be written as
-
-```bash
-> cat config.json
-{
-    "verbose": true,
-    "chunk_size": 1000,
-    "queries": "my-queries.sql",
-    "tables": "my-tables"
-}
-
-> ./build/hyriseBenchmark config.json
 ```
 
 ### Tables

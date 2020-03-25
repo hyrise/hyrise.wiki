@@ -13,12 +13,6 @@ The translator currently does not translate *UNION* queries. The respective oper
 
 ### Rules
 
-#### Remove unnecessary Projections
-There could be an easy rule to remove unnecessary `Projections` from the query plan. Those `Projections` could for example be *Star-SELECTs*. The rule can recognize this by comparing the `output_column_names` of the `ProjectionNode` with those of the previous node.
-
-#### Transform to BETWEEN
-If a query has a predicate like `x >= a AND x <= b` it could be transformed to `x BETWEEN a and b`. This is easy for integral types, slightly harder for floating point numbers, and impossible for strings. Thus, the translator has to consider the underlying data type.
-
 #### JOIN elimination
 A quite advanced rule could be added to the optimizer to find *JOINs* that are not necessary. This [article](https://blog.jooq.org/2017/09/01/join-elimination-an-essential-optimiser-feature-for-advanced-sql-usage/?utm_source=dbweekly&utm_medium=email) provides a nice introduction into some *JOINs* that can be avoided.
 
@@ -30,12 +24,6 @@ A quite advanced rule could be added to the optimizer to find *JOINs* that are n
 
 
 ### Statistics component
-
-#### Histograms for more precise predictions
-Currently, only the min and max value as well as the distinct count and null value ratio of a column are used in statistics component. This is sufficient for columns with equal value distributions but inaccurate if outliers are present.
-
-#### Efficient gathering of statistics
-Statistics are currently calculated via an unscheduled aggregate operator. Especially the calculation of the distinct count can be done more efficiently outside of an operator as it is currently achieved by looking at the row count of the result table of a group by.
 
 #### Updating statistics
 Statistics for a column are generated when needed but never updated. A functionality to update statistics is therefore needed. Updates could be triggered manually or after a certain amount of time or changes to a table, or when the estimations become bad despite precise statistics (such as histograms).
