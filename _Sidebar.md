@@ -1,4 +1,4 @@
-# Introduction
+### Introduction
 * [About Hyrise](https://github.com/hyrise/hyrise/wiki)
 * [Comparison to the old version](ComparisonToHyrise1)
 * [Installation](Installation)
@@ -7,30 +7,30 @@
 * [Teaching](Teaching)
 * [Research Projects](ResearchProjects)
 
-# Data Layout
+### Data Layout
 * [Table and Chunk Layout](TableAndChunkLayout)
 * [Compression](Compression)
 * [NUMA Placement](NUMAPlacement)
 * [Indexes and Filters](IndexesAndFilters)
 
-# Execution
+### Execution
 * [SQL Parsing, Optimization and Translation](SQL)
 * [Operators](Operators)
 * [Scheduling](Scheduling)
 * [Concurrency Control (MVCC)](MVCC)
 
-# Development
+### Development
 * [Coding Style](https://github.com/hyrise/hyrise/blob/master/CONTRIBUTING.md)
 * [Testing and CI](TestingAndCI)
 * [Useful scripts](DevScripts)
 
-# Benchmarking
+### Benchmarking
 * [Benchmark Runner](GeneralPurposeBenchmarkRunner)
 * [TPC-H](TPCH)
 * [Microbenchmarks](Microbenchmarks)
 * [Speed Center](SpeedCenter)
 * [Profiling](Profiling)
 
-# Misc
+### Misc
 * [Networking](Networking)
 * [Import/Export](ImportExport)
