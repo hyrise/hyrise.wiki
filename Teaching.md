@@ -6,7 +6,7 @@ In addition to the seminar, we offer our Hyrise [master's project](https://hpi.d
 
 | Time                | Type             | Name                                                                                                                                                                                         | Level    |
 | ------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| Summer Term 2019    | Master's Project | [Parallelization and Query Plan Optimizations for the TPC-DS benchmark](https://hpi.de/plattner/teaching/summer-term-2019/masters-project.html) | Graduate |
+| Summer Term 2019    | Master's Project | [Parallelization and Query Plan Optimizations for the TPC-DS benchmark](https://hpi.de/plattner/teaching/archive/summer-term-2019/masters-project.html) | Graduate |
 | Winter Term 2018/19 | Project Seminar | [Develop your own Database](https://hpi.de/plattner/teaching/archive/winter-term-201819/develop-your-own-database.html) | Graduate |
 | Summer Term 2018    | Master's Project | [C++ Low-Level Performance Engineering for Database Systems](https://hpi.de/plattner/teaching/archive/summer-term-2018/master-project-c-low-level-performance-engineering-for-database-systems.html) | Graduate |
 | Winter Term 2017/18 | Project Seminar  | [Build your own Database](https://hpi.de/plattner/teaching/archive/winter-term-201718/build-your-own-database.html)                                                                          | Graduate |
