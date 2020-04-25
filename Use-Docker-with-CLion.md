@@ -43,7 +43,7 @@ Next, we want to create a CMake profile to use our Docker-toolchain.
 
 1. Click `CMake` in the left sidebar of the preferences window.
 2. Create a new profile or change an existing one to use the Remote Host or Docker toolchain we created earlier.
-3. Add CMake options as required. For example, add `-DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DENABLE_JIT_SUPPORT=OFF`
+3. Add CMake options as required. For example, add `-DCMAKE_CXX_COMPILER_LAUNCHER=ccache`
 4. Under `Build options`, you may want to add `-j <number of cores>` to speed up the compilation process later on.
 5. Close the settings by clicking `OK`
 
