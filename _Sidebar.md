@@ -29,7 +29,6 @@
 * [Benchmark Runner](GeneralPurposeBenchmarkRunner)
 * [TPC-H](TPCH)
 * [Microbenchmarks](Microbenchmarks)
-* [Speed Center](SpeedCenter)
 * [Profiling](Profiling)
 
 ### Misc
