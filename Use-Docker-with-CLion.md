@@ -10,7 +10,7 @@ In terms of **Windows-based hosts**, we have not experience yet. So please tell 
 ### Using CLion
 CLion offers several remote development capabilities, which can be used [to interact with Docker containers](https://blog.jetbrains.com/clion/2020/01/using-docker-with-clion). Although running on the same host, the Docker container is treated as a remote instance. CLion controls it using the ssh protocol.
 
-### Setup guide
+## Setup guide
 
 1. Create a working directory which to hold the project.
 2. Clone Hyrise into it using `git clone`.
