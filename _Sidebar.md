@@ -23,6 +23,7 @@
 * [Coding Style](https://github.com/hyrise/hyrise/blob/master/CONTRIBUTING.md)
 * [Testing and CI](TestingAndCI)
 * [Useful scripts](DevScripts)
+* [Use Docker with Clion](Use-Docker-with-CLion)
 
 ### Benchmarking
 * [Benchmark Runner](GeneralPurposeBenchmarkRunner)
