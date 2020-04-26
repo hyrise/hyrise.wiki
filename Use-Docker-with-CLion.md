@@ -18,7 +18,7 @@ CLion offers several remote development capabilities, which can be used [to inte
 4. Build a Docker image using `docker build . -t hyrise` (in project root)
 5. Run a container from the image using `docker run -itd --cap-add sys_ptrace -p 2222:22 --name hyrise_dev_env hyrise sleep infinity`
 
-Now that we have a basic Hyrise container running (with the name `hyrise_dev_env`), we have to set up SSH. Type in the following commands:
+Now that we have a basic container for compiling Hyrise running (with the name `hyrise_dev_env`), we have to set up SSH. Type in the following commands:
 
 ```bash
 docker exec -it hyrise_dev_env mkdir /root/.ssh
