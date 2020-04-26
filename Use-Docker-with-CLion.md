@@ -14,7 +14,7 @@ CLion offers several remote development capabilities, which can be used [to inte
 
 1. Create a working directory which to hold the project.
 2. Clone Hyrise into it using `git clone`.
-3. `cd` into it and use `git submodule update --init --recursive` to fetch all dependencies.
+3. `cd` into it and use `git submodule update --init --recursive` to fetch the project's dependencies.
 4. Build a Docker image using `docker build . -t hyrise` (in project root)
 5. Run a container from the image using `docker run -itd --cap-add sys_ptrace -p 2222:22 --name hyrise_dev_env hyrise sleep infinity`
 
