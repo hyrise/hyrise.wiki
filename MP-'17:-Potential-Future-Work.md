@@ -2,9 +2,6 @@
 
 ### Translators
 
-#### Aliases for Aggregates are not handled correctly
-In the current implementation, ALIASing the aggregate in the select list such as `SELECT SUM(a) as b FROM t GROUP BY c HAVING SUM(a) > 5` will not work, since Expressions are compared using their ALIAS as well. See `find_column_id_for_expression`
-
 #### Temporary columns
 Some operators create temporary columns that are only used by the subsequent operator, but should not be part of the result set (see the *HAVING* functionality right above). We might want to have an option in the translator to mark a column as temporary and then use a `Projection` as the final operator to remove all those temporary columns from the result.
 
