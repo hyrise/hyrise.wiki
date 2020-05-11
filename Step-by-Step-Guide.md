@@ -13,6 +13,8 @@ This short tutorial explains how to get, setup, and run Hyrise. Please refer to 
 1. Build the Hyrise Console: `make hyriseConsole -j [#Threads]`
 1. Leave the build directory: `cd ..`
 
+In case you are using an unsupported system and are seeing compiler errors, you can turn off the extraordinarily strict compiler flags by passing `-DHYRISE_RELAXED_BUILD=On` to cmake.
+
 ### Run Hyrise
 
 1. Start the console: `./cmake-build-debug/hyriseConsole`
