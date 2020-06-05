@@ -1,5 +1,46 @@
 Some scripts may be helpful more than once but are too specific to be placed into the scripts folder. Let's collect them here.
 
+# Running on a single NUMA node
+
+When multiple users use a single machine, it is helpful to limit the compiler processes as well as the execution of Hyrise to a single NUMA node. That way, the risk of interfering with the other users' processes is reduced. This script prompts the user for a node number and calls numactl accordingly:
+
+```bash
+default_numa_node=2
+if [ -z "$NUMACTL_NODE" ]; then
+  target_numa_node=""
+  echo "Enter NUMA node index(es) (default: $default_numa_node):"
+  while [ -z "$target_numa_node" ]; do
+    read input
+    case $input in
+      "") # enter as input
+        echo "using default node"
+        target_numa_node=$default_numa_node;;
+      *[!0-9]*) # non-numeric input
+        echo "Please enter an unsigned numeric node index.";;
+      *) # numeric input
+        node_size=$(numactl --hardware | grep available | cut -c12-12)
+        if [ $input -lt $node_size ]; then
+          target_numa_node=$input
+        else
+          echo "The entered node index exceeds the maximum index. $node_size nodes are available."
+        fi;;
+    esac
+  done
+  bind_numa_node $target_numa_node
+else
+  numactl -s
+fi
+```
+
+If you add this to your `~/.bashrc`, you will be prompted automatically. For iTerm users, you can also add the following in order to have a small badge reminding you of what node you are on:
+
+```bash
+function set_iterm_badge {
+  printf "\e]1337;SetBadgeFormat=%s\a" $(echo -n "Node(s): $NUMACTL_NODE" | base64)
+}
+export PROMPT_COMMAND="set_iterm_badge; $PROMPT_COMMAND"
+```
+
 # Search for CI failures across branches and builds
 
 Sometimes you want to check how many builds were affected by a given issue. For example, #1954 discussed a data race in the aggregate operator:
