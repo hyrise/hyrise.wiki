@@ -12,7 +12,8 @@ function bind_numa_node {
 default_numa_node=2
 if [ -z "$NUMACTL_NODE" ]; then
   target_numa_node=""
-  echo "Enter NUMA node index(es) (default: $default_numa_node):"
+  # TODO(anyone) add script support for multiple nodes
+  echo "Enter NUMA node index (default: $default_numa_node):"
   while [ -z "$target_numa_node" ]; do
     read input
     case $input in
