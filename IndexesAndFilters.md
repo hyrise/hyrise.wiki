@@ -42,7 +42,7 @@ The characteristic of the three index implementations are outlined below for a q
 Filters are (possibly probabilistic) auxiliary data structures that hold aggregated/statistical information about a single segment of a chunk. This information can be used *during query optimization* for two purposes: (i) to get more accurate results for cardinality estimations or (ii) to prune chunks which means to exclude them from processing to avoid unnecessary data accesses.
 In contrast to indexes, filters are supposed to be significantly smaller and are not used for the retrieval of position lists or tuples.
 
-At the moment, Hyrise offers min/max and range filters. We currently work on an implementation of [Counting Quotient Filters](https://github.com/splatlab/cqf) as well as pruning histograms for Hyrise.
+At the moment, Hyrise offers min/max and range filters.
 
 All filters implement the [AbstractStatisticsObject interface](https://github.com/hyrise/hyrise/blob/master/src/lib/statistics/statistics_objects/abstract_statistics_object.hpp).
 
