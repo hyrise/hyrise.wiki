@@ -6,14 +6,14 @@ All column types are supported and can be aggregated unless it is non-sensical, 
 The current interface looks like this:
 
 ```C++
-Aggregate(const std::shared_ptr<AbstractOperator> in,
-          const std::vector<std::pair<std::string, AggregateFunction>> aggregates,
-          const std::vector<std::string> groupby_columns);
+AggregateHash(const std::shared_ptr<AbstractOperator>& in,
+                const std::vector<std::shared_ptr<AggregateExpression>>& aggregates,
+                const std::vector<ColumnID>& groupby_column_ids);
 ```
 
 Currently supported aggregate functions are the following: 
 ```C++
-enum AggregateFunction { Min, Max, Sum, Avg, Count };
+enum class AggregateFunction { Min, Max, Sum, Avg, Count, CountDistinct, StandardDeviationSample, Any };
 ```
 
 The following is a basic example that groups a table by columns `a` and `b`, and for each group calculates `COUNT(c)`:
@@ -22,7 +22,7 @@ The following is a basic example that groups a table by columns `a` and `b`, and
 std::vector<std::string> groupby = {std::string("a"), std::string("b")};
 std::vector<std::pair<std::string, AggregateFunction>> aggregates = {std::make_pair(std::string("c"), Count)};
 
-auto aggregate = std::make_shared<Aggregate>(some_table_wrapper, aggregates, groupby);
+auto aggregate = std::make_shared<AggregateHash>(some_table_wrapper, aggregates, groupby);
 aggregate->execute();
 ```
 As previously mentioned, `aggregates` is optional and an empty vector can be passed as well. This would be the equivalent of a `DISTINCT` query.
