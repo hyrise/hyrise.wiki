@@ -20,6 +20,6 @@ As shortly outlined above, chunks pass through multiple stages:
 
 
 ## Research Notes
-   * Over the past years multiple databases started to use some kind of chunking concept in contrast to previous columnar databases such as SAP HANA, MonetDB
-   * Examples are [HyperDB](http://hyper-db.de), [PelotonDB](http://pelotondb.io), or SAP Vora
+   * Over the past years multiple databases started to use some kind of chunking/horizontal table partitioning concept in contrast to previous columnar databases such as SAP HANA, MonetDB
+   * Examples are [HyperDB](http://hyper-db.de), [PelotonDB](http://pelotondb.io), [DuckDB](https://duckdb.org), [Quickstep](https://quickstep.cs.wisc.edu) or SAP Vora
    * An interesting argument for chunking can be found here: http://www.vldb.org/pvldb/vol6/p1474-chasseur.pdf
