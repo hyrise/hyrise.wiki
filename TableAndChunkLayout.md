@@ -16,10 +16,10 @@ As shortly outlined above, chunks pass through multiple stages:
 * Over time, chunks are becoming more and more read-optimized
 	* As soons as a chunk is filled up, it becomes immutable
 	* Asynchronously, Hyrise applies [compression](Compression) techniques to immutable chunks. Thereby, value segments are replaced with [encoded segments](sourceCodeLink)
-	* With increasing age, certain chunks are possibly accessed less frequently and more heavyweight compression compression could be applied or chunks could be moved to other storage tiers
+	* With increasing age, certain chunks are possibly accessed less frequently and more heavyweight compression could be applied or chunks could be moved to other storage tiers
 
 
 ## Research Notes
-   * Over the past years multiple databases started to use some kind of chunking/horizontal table partitioning concept in contrast to previous columnar databases such as SAP HANA, MonetDB
+   * Over the past years multiple databases started to use some kind of chunking concept in contrast to previous columnar databases such as SAP HANA, MonetDB
    * Examples are [HyperDB](http://hyper-db.de), [PelotonDB](http://pelotondb.io), [DuckDB](https://duckdb.org), [Quickstep](https://quickstep.cs.wisc.edu) or SAP Vora
    * An interesting argument for chunking can be found here: http://www.vldb.org/pvldb/vol6/p1474-chasseur.pdf
