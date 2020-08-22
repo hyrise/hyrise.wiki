@@ -7,8 +7,8 @@ The current interface looks like this:
 
 ```C++
 AggregateHash(const std::shared_ptr<AbstractOperator>& in,
-                const std::vector<std::shared_ptr<AggregateExpression>>& aggregates,
-                const std::vector<ColumnID>& groupby_column_ids);
+              const std::vector<std::shared_ptr<AggregateExpression>>& aggregates,
+              const std::vector<ColumnID>& groupby_column_ids);
 ```
 
 Currently supported aggregate functions are the following: 
