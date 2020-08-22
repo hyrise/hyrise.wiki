@@ -12,7 +12,7 @@ The SQL parser transforms a given string into C++ data structures that form an a
 The parser was developed as a standalone module and is integrated into Hyrise as a git submodule. However, it could (and is) used independently in other environments. Further information and development documentation can be found at its GitHub [repository](https://github.com/hyrise/sql-parser).
 
 ## SQL Translator
-The SQL translator takes the formerly produced AST and transforms it into a *Logical Query Plan (LQP)* thereby changing the abstraction level. A LQP representation is closer to the relational algebra as the aforementioned AST. LQPs are directed acyclic graphs consisting of LQPNodes. The nodes of an LQP represent operations like the application of predicates or joins. While LQPs contain information about which logical operations to apply to data they do not specifically state which physical operator should handle the data. An example can be seen in the following figure.
+The SQL translator takes the formerly produced AST and transforms it into a *Logical Query Plan (LQP)* thereby changing the abstraction level. An LQP representation is closer to the relational algebra as the aforementioned AST. LQPs are directed acyclic graphs consisting of LQPNodes. The nodes of an LQP represent operations like the application of predicates or joins. While LQPs contain information about which logical operations to apply to data they do not specifically state which physical operator should handle the data. An example can be seen in the following figure.
 
 ![LQP](figures/lqp.png)
 
