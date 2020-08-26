@@ -57,7 +57,8 @@ Please find more information about the JoinSortMerge operator [Operators_JoinSor
 
 ## Limit
 
-This operator takes an input table and a number of rows. Only the first *n* rows are returned. In the future, this information should be attached to the result-producing operators themselves, so that they can stop producing results after *n* rows.
+This operator takes an input table and a number of rows. Only the first *n* rows are returned.
+Potential optimization: This information could be attached to the result-producing operators themselves so that they can stop producing results after *n* rows.
 
 ## Print
 
