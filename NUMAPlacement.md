@@ -14,11 +14,3 @@ auto value_segment = std::allocate_shared<ValueSegment<int>>(alloc, alloc);
 ```
 
 You can also use `NUMAPlacementManager::get_next_memory_resource`, for which the placement manager gives you the memory resource considered "best" for the next allocation. Currently, this is simply round robin.
-
-## Migration
-
-Chunks are migrated using the `ChunkMigrationTask`, which asynchronously moves a chunk's memory to a different node by copying the contents. Migration decisions are made by the `MigrationPreparationTask`, which calculates the utilization of the chunks both in terms of memory and bandwidth usage.
-
-## Scheduling
-
-Scheduler support for NUMA is still under development.
