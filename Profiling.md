@@ -5,7 +5,7 @@ To get a short introduction to profiling and the different profiling techniques 
 This page will show you how to create measurements in Hyrise with these tools:
 * [Callgrind (Valgrind)](#callgrind-valgrind)
 * [Apple Instruments](#apple-instruments)
-* [Intel vTune](#intel-vtune-amplifier)
+* [Intel vTune](#intel-vtune-profiler)
 * [Gprof](#gprof)
 * [USDT with SystemTap and dtrace](#usdt-with-systemtap-and-dtrace)
 
