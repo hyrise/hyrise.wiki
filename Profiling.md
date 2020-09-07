@@ -131,9 +131,9 @@ Now click on _Choose_. That's it. You can click on the record button (top left c
 Tip 1: [Display the console output in Instruments](https://stackoverflow.com/a/26199113/5203308),
 Tip 2: If you want to change the _Arguments_ or _Working Directory_ fields you first have to navigate to the binary and select it again.
 
-## Intel vTune Amplifier
+## Intel vTune Profiler
 
-Intel vTune Amplifier is a commercial profiler and part of the *Parallel Studio*, but available for free to students. It is available for Windows, Linux and macOS, however, local data collection on macOS is not supported. It performs statistical sampling. It features different analysis types and has access to performance counters in Intel CPUs.
+Intel vTune Profiler is a commercial profiler and part of the *Parallel Studio*, but available for free to students. It is available for Windows, Linux and macOS, however, local data collection on macOS is not supported. It performs statistical sampling. It features different analysis types and has access to performance counters in Intel CPUs.
 
 ### Installation
 
@@ -149,7 +149,7 @@ When collecting data on Linux, it is suggested to change two runtime kernel para
 
 In order to get not only function names, but also call stack information (highly recommended), the binary needs to contain debug symbols. We therefore suggest building the binary in CMake build type `RelWithDebInfo`.
 
-The profiler can be run locally or even remotely via SSH. Remote data collection however requires vTune Amplifier to be installed also on the remote machine.
+The profiler can be run locally or even remotely via SSH. Remote data collection, however, requires vTune Profiler to be installed also on the remote machine.
 
 It suports starting an analysis in "paused" state, which means that the analyzed program will start running, but no data will be collected. This is useful to skip uninteresting parts. If e.g. initial data generation should be skipped, there is the option *Analysis Target -> [x] Automatically resume collection after (sec)*.
 
