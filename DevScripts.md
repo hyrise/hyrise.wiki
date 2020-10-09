@@ -46,6 +46,17 @@ function set_iterm_badge {
 export PROMPT_COMMAND="set_iterm_badge; $PROMPT_COMMAND"
 ```
 
+# Checking who is using a given NUMA node
+```bash
+for pid in $(ps -a -o pid=); do cmdline=$(tr '\0' ' ' < /proc/$pid/cmdline 2>/dev/null); if [ "$cmdline" = "" ] || [ "$cmdline" = "zsh " ] || [ "$cmdline" = "bash " ]; then continue; fi; getent passwd $(tr '\0' ' ' < /proc/$pid/loginuid) | cut -d: -f1; echo $cmdline; taskset -pc $pid 2>/dev/null; echo; done
+```
+
+```
+Jan.Kossmann
+python3 rl_main.py 100000
+pid 8187's current affinity list: 84-111,196-223
+```
+
 # Search for CI failures across branches and builds
 
 Sometimes you want to check how many builds were affected by a given issue. For example, #1954 discussed a data race in the aggregate operator:
