@@ -5,12 +5,18 @@ Some scripts may be helpful more than once but are too specific to be placed int
 When multiple users use a single machine, it is helpful to limit the compiler processes as well as the execution of Hyrise to a single NUMA node. That way, the risk of interfering with the other users' processes is reduced. This script prompts the user for a node number and calls numactl accordingly:
 
 ```bash
-function bind_numa_node { 
- NUMACTL_NODE=$1 numactl -N $1 -m $1 bash 
-} 
+function bind_numa_node {
+  if [ -z "$NESTED_BASH" ]; then
+    NUMACTL_NODE=$1 NESTED_BASH=1 numactl -N $1 -m $1 bash
+  fi
+}
 
-default_numa_node=2
-if [ -z "$NUMACTL_NODE" ]; then
+default_numa_node=0
+# Login without promt. If a promt shall be required, remove the following two lines.
+bind_numa_node $default_numa_node
+prompt=true
+
+if [ -z "$NUMACTL_NODE" ] && ["$prompt" = true]; then
   target_numa_node=""
   # TODO(anyone) add script support for multiple nodes
   echo "Enter NUMA node index (default: $default_numa_node):"
