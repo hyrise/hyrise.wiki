@@ -14,7 +14,7 @@ function bind_numa_node {
 default_numa_node=0
 # Login without promt. If a promt shall be required, remove the following two lines.
 bind_numa_node $default_numa_node
-skip_prompt
+skip_prompt=1
 
 if [ -z "$NUMACTL_NODE" ] && [ -z "$skip_prompt"]; then
   target_numa_node=""
