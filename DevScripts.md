@@ -14,9 +14,9 @@ function bind_numa_node {
 default_numa_node=0
 # Login without promt. If a promt shall be required, remove the following two lines.
 bind_numa_node $default_numa_node
-prompt=true
+skip_prompt
 
-if [ -z "$NUMACTL_NODE" ] && ["$prompt" = true]; then
+if [ -z "$NUMACTL_NODE" ] && [ -z "$skip_prompt"]; then
   target_numa_node=""
   # TODO(anyone) add script support for multiple nodes
   echo "Enter NUMA node index (default: $default_numa_node):"
