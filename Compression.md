@@ -5,17 +5,4 @@ For in-memory databases, compression and the resulting reduction of the database
 
 Hyrise supports three encoding schemes: Dictionary Encoding, Run-Length Encoding, and Frame of Reference. Within a [chunk](TableAndChunkLayout), each segment (part of a column) can either be an uncompressed `ValueSegment` or an encoded segment as described below. Across chunks, the different segments that constitute a column can be encoded using different schemes. This is important especially for the last chunk of a table, which is used for inserts and updates. Here, data is stored uncompressed, which makes it easy to insert new entries.
 
-### Dictionary Encoding
-TODO
-
-### Run-Length Encoding
-TODO
-
-### Frame of Reference
-TODO
-
-## Physical Compression schemes
-TODO
-
-## Iterables and Iterators
-TODO
+More information about Hyrise's encoding and compression approach can be found in the following publication: [Robust and Budget-Constrained Encoding Configurations for In-Memory Database Systems. PVLDB, 15(4): 780 - 793, 2022](https://www.vldb.org/pvldb/vol15/p780-boissier.pdf)
