@@ -13,6 +13,7 @@ For Hyrise, there are currently three index implementations available:
 * [AdaptiveRadixTreeIndex](ART)
 
 They all implement the [AbstractIndex interface](https://github.com/hyrise/hyrise/blob/master/src/lib/storage/index/abstract_index.hpp).
+A more recent addition is the table-wide PartialIndex which indexes selected immutable chunks. In the future, chunk-wise indexes will probably be removed.
 
 A more detailed description of each index and the AbstractIndex can be found on their respective wiki page.
 
