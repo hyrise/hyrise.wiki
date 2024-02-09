@@ -2,15 +2,12 @@
 
 ## Scheduling is optional
 
-TODO
+While `hyriseServer` uses the multi-threaded `NodeQueueScheduler` (see below), the benchmark binaries currently default to the sequential scheduler. The flag `--scheduler` allows to enable the multi-threaded scheduler.
 
 ## NodeQueueScheduler
 
-TODO
-
-## Spawning of new worker threads
-
-TODO
+The NodeQueueScheduler is the main scheduler in Hyrise. It creates task queues per NUMA node and workers are pinned to hardware threads (either all available or a limited set when constrained by `numactl` or `--cores).
+Worker mainly pull tasks from their assigned NUMA node queue and only steal from distant queues when their queue is empty.
 
 ## Inter-Query Parallelism
 
@@ -25,20 +22,24 @@ For execution, [operators](Operators) are wrapped in `OperatorTask`s. While the 
 If the processing steps within an operator should be executed in parallel, we can use the `JobTask` to spawn tasks on a sub-operator granularity. Their interface is the same as that of `std::thread`, only that the resulting tasks are scheduled by our scheduler and are not mapped to a thread in the operating system. If we wanted to calculate the sum of a segment stored as `ValueSegment<int>`, we could parallelize it across chunks as follows:
 
 ```
-Table table = [...];
-std::vector<JobTask> tasks;
-std::atomic_int total_sum;
-for(ChunkId chunk_id{0}; chunk_id < table->chunk_count(); ++chunk_id) {
+auto table = [...];
+auto tasks = std::vector<JobTask>{};
+auto total_sum = std::atomic_int{0};
+const auto chunk_count = table->chunk_count();
+for(auto chunk_id = ChunkID{0}; chunk_id < chunk_count; ++chunk_id) {
 	tasks.emplace_back([chunk_id, &total_sum]() {
 		const auto& chunk = table->get_chunk(chunk_id);
+                if (!chunk) {
+                	continue;  // chunk is deleted.
+                }
 		const auto& value_segment = std::dynamic_pointer_cast<ValueSegment<int>>(chunk->get_segment(0));
 
-		int partial_sum;
+		auto partial_sum = int32_t{0};
 		for (const auto value : value_segment->values()) {
 			partial_sum += value;
 		}
 		total_sum += partial_sum;
 	});
 }
-CurrentScheduler::schedule_and_wait_for_tasks(tasks);
+Hyrise::get().scheduler()->schedule_and_wait_for_tasks(tasks);
 ```
