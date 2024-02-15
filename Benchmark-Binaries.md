@@ -2,9 +2,12 @@
  * benchmark binaries for well-known benchmarks such as TPC-H, TPC-DS, or Join Order Benchmark
  * file based benchmarks where both data and queries are provided by the user
 
-### Benchmark Binaries
+## Benchmark Binaries
 
-### The File-Based Benchmark Runner
+Benchmark binaries are intended to ease running well-known benchmarks. They automatically load/generate benchmark data and execute the benchmarks' queries.
+Supported benchmarks include TPC-H, TPC-C, TPC-DS, Star Schema Benchmark, or Join Order Benchmark.
+
+## The File-Based Benchmark Runner
 
 The `FileBasedBenchmarkRunner` expects a config, a set of tables to load, and a set of queries to execute. 
 
