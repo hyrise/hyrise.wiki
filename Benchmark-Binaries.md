@@ -1,6 +1,8 @@
-There are two main ways for running benchmarks:
+**There are two main ways for running benchmarks:**
  * benchmark binaries for well-known benchmarks such as TPC-H, TPC-DS, or Join Order Benchmark
  * file based benchmarks where both data and queries are provided by the user
+
+### Benchmark Binaries
 
 ### The File-Based Benchmark Runner
 
