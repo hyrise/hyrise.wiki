@@ -1,10 +1,16 @@
-The `BenchmarkRunner` is the new core class for running Benchmarks. It expects a config, a set of tables to load, and a set of queries to execute. 
+There are two main ways for running benchmarks:
+ * benchmark binaries for well-known benchmarks such as TPC-H, TPC-DS, or Join Order Benchmark
+ * file based benchmarks where both data and queries are provided by the user
+
+### The File-Based Benchmark Runner
+
+The `FileBasedBenchmarkRunner` expects a config, a set of tables to load, and a set of queries to execute. 
 
 ### Config
-The config (`BenchmarkConfig`) contains some options to, e.g, be verbose, set the chunk size, or enable the scheduler. The full set of options can be viewed with `./build/hyriseBenchmark --help`. The config can be specified via command line options. Example: 
+The config (`BenchmarkConfig`) contains some options to, e.g, be verbose, set the chunk size, or enable the scheduler. The full set of options can be viewed with `./build/hyriseBenchmark**** --help`. The config can be specified via command line options. Example: 
 
 ```bash
-> ./build/hyriseBenchmark --verbose --chunk_size=1000 --queries="my-queries.sql" --tables="my-tables"
+> ./build/hyriseBenchmark**** --verbose --chunk_size=1000 --queries="my-queries.sql" --tables="my-tables"
 ```
 
 ### Tables
@@ -20,7 +26,7 @@ The queries must be specified similarly to the tables via --queries=/path/to/que
 If only one query is present in a file, the query will be named as the file but without the ending, e.g. `query.sql` will become `query`. If 2 or more are present, they will become `query.0`, `query.1`, and so on.
 
 ### Encoding
-Aditionally to the normal config, a config for column encodings can be provided. To do this, set the `encoding` option to a `.json` file that contains the encoding rules. The encoding config represents the column encodings  (applied to all segments of a column) specified for a benchmark. If encoding (and vector compression) were specified via command line args, this will contain no custom encoding mapping but only the column default.
+Additionally to the normal config, a config for column encodings can be provided. To do this, set the `encoding` option to a `.json` file that contains the encoding rules. The encoding config represents the column encodings  (applied to all segments of a column) specified for a benchmark. If encoding (and vector compression) were specified via command line args, this will contain no custom encoding mapping but only the column default.
 
 This will lead to each column to be encoded/compressed by this default. If a JSON config was provided, a column- and/or type-specific encoding/compression can be chosen (same for all segments of a column).
 All encoding/compression types can be viewed with the `help` command or seen in constant_mappings.cpp.
@@ -68,8 +74,7 @@ A small example:
 ```
 {
   "default": {
-    "encoding": "Dictionary,
-    "compression": "SIMD-BP128",
+    "encoding": "Dictionary
   },
 
   "type": {
@@ -81,18 +86,14 @@ A small example:
   "custom": {
     "nation": {
       "id": {
-        "encoding": "Dictionary",
-        "compression": "Fixed-size byte-aligned"
+        "encoding": "LZ4"
       }
     }
   }
 }
 ```
 
-This will encode the `id` column of the `nation` table with a fixed-size byte-aligned dictionary, all other columns that are of type `int` with a frame-of-reference encoding and the rest with a SIMD bit-packed 128 dictionary.
-
-### Using the `BenchmarkRunner` programatically
-As an example, the `hyriseBenchmarkTPCH` is basically just a wrapper around the `BenchmarkRunner`. It uses the options that it provides and adds some new ones (`scale`, `queries`, which is interpreted differently). When writing a wrapper around the `BenchmarkRunner`, three main things need to be done. 1) parse the custom args, 2) create all necessary tables, and 3) start the runner. For an example implementation, have a look at [tpch_benchmark.cpp](https://github.com/hyrise/hyrise/blob/master/src/benchmark/tpch_benchmark.cpp).
+This will encode the `id` column of the `nation` table with LZ4 heavy-weight compression, all other columns that are of type `int` with a frame-of-reference encoding and the rest with dictionary encoding.
 
 # Comparing Benchmark Results
 
