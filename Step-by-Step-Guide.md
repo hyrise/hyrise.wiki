@@ -15,6 +15,8 @@ This short tutorial explains how to get, setup, and run Hyrise. Please refer to 
 
 In case you are using an unsupported system and are seeing compiler errors, you can turn off the extraordinarily strict compiler flags by passing `-DHYRISE_RELAXED_BUILD=On` to cmake.
 
+For most users, we recommend using the [Ninja build system](https://ninja-build.org) (install it via `brew install ninja` or `apt install ninja-build`). When calling `cmake`, pass `-G Ninja` to use ninja (e.g., `cmake -DCMAKE_BUILD_TYPE=Release -G Ninja ..`). Ninja is faster than `make` in most cases and automatically uses all system threads (thus, there is no need to pass `-j`).
+
 ### Run Hyrise
 
 1. Start the console: `./cmake-build-debug/hyriseConsole`
