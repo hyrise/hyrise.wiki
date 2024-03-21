@@ -1,0 +1,3 @@
+Hyrise uses a *operator-at-a-time* model, similar to MonetDB. Operators of a query are executed in order bottom to top (using a push-based model). Before an operator is executed, all its inputs have to fully computed. Thus, we do not use any form of pipelining.
+
+If a query contains more than a single path, operators of different paths are scheduled concurrently. Further, each operator is responsible to issue concurrent tasks when applicable.
