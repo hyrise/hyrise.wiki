@@ -104,7 +104,7 @@ This will encode the `id` column of the `nation` table with LZ4 heavy-weight com
 
 If you run a benchmark twice (e.g., with old and new code) and store the JSON result, you can use `python ./scripts/compare_benchmarks old.json new.json` to easily compare the results:
 
-<img width="929" alt="image" src="https://github.com/hyrise/hyrise/assets/1745857/642f9be5-8d6a-4cd7-8f5b-b53179dadda4">
+<img width="1585" alt="image" src="https://github.com/hyrise/hyrise/assets/1745857/d48408bc-cb7c-466d-8aee-a567199a5a76">
 
 If you want to post the results to GitHub, you can format the output using GitHub markdown by passing the `--github` flag to the script.
 
@@ -141,36 +141,36 @@ If you want to post the results to GitHub, you can format the output using GitHu
 </details>
 
 ```diff
- +----------++------------+------------+--------++------------+------------+--------+----------------------+
- | Item     || Med. Latency (ms/iter)  | Change || Throughput (iter/s)     | Change |              p-value |
- |          ||        old |        new |        ||        old |        new |        |                      |
- +----------++------------+------------+--------++------------+------------+--------+----------------------+
- | TPC-H 01 ||    4632.05 |    4685.29 |   +1%  ||       0.20 |       0.20 |   +0%  | (run time too short) |
--| TPC-H 02 ||      60.32 |      61.81 |   +2%˄ ||      16.83 |      14.19 |  -16%˄ | (run time too short) |
- | TPC-H 03 ||     594.13 |     595.35 |   +0%˄ ||       1.65 |       1.64 |   -1%˄ | (run time too short) |
- | TPC-H 04 ||     506.43 |     502.80 |   -1%˄ ||       1.92 |       1.92 |   +0%˄ | (run time too short) |
- | TPC-H 05 ||     506.85 |     509.66 |   +1%˄ ||       1.95 |       1.93 |   -1%˄ | (run time too short) |
--| TPC-H 06 ||      59.40 |      62.92 |   +6%˄ ||      15.58 |      14.53 |   -7%˄ | (run time too short) |
- | TPC-H 07 ||     274.46 |     273.78 |   -0%˄ ||       3.63 |       3.59 |   -1%˄ | (run time too short) |
- | TPC-H 08 ||     250.79 |     249.39 |   -1%˄ ||       3.93 |       3.90 |   -1%˄ | (run time too short) |
- | TPC-H 09 ||    1696.99 |    1716.30 |   +1%  ||       0.58 |       0.57 |   -3%  | (run time too short) |
- | TPC-H 10 ||     993.73 |     996.04 |   +0%˄ ||       1.00 |       0.99 |   -1%˄ | (run time too short) |
--| TPC-H 11 ||      55.68 |      58.90 |   +6%˄ ||      16.00 |      15.42 |   -4%˄ | (run time too short) |
- | TPC-H 12 ||     453.65 |     453.93 |   +0%˄ ||       2.17 |       2.17 |   +0%˄ | (run time too short) |
- | TPC-H 13 ||    2341.71 |    2337.74 |   -0%  ||       0.42 |       0.42 |   +0%  | (run time too short) |
- | TPC-H 14 ||     141.71 |     145.50 |   +3%˄ ||       6.77 |       6.62 |   -2%˄ | (run time too short) |
- | TPC-H 15 ||     148.07 |     147.33 |   -0%˄ ||       6.50 |       6.52 |   +0%˄ | (run time too short) |
- | TPC-H 16 ||     640.79 |     626.57 |   -2%˄ ||       1.53 |       1.59 |   +3%˄ | (run time too short) |
- | TPC-H 17 ||      75.02 |      76.10 |   +1%˄ ||      12.50 |      12.00 |   -4%˄ | (run time too short) |
- | TPC-H 18 ||    2513.13 |    2551.24 |   +2%  ||       0.38 |       0.38 |   -0%  | (run time too short) |
- | TPC-H 19 ||     120.72 |     122.85 |   +2%˄ ||       7.83 |       7.56 |   -4%˄ | (run time too short) |
-+| TPC-H 20 ||     198.91 |     187.51 |   -6%˄ ||       4.70 |       4.70 |   +0%˄ | (run time too short) |
- | TPC-H 21 ||     857.73 |     847.94 |   -1%˄ ||       1.15 |       1.16 |   +1%˄ | (run time too short) |
- | TPC-H 22 ||     139.20 |     136.07 |   -2%˄ ||       6.88 |       6.68 |   -3%˄ | (run time too short) |
- +----------++------------+------------+--------++------------+------------+--------+----------------------+
- | Sum      ||   17261.47 |   17345.03 |   +0%  ||            |            |        |                      |
- | Geomean  ||            |            |        ||            |            |   -2%  |                      |
- +----------++------------+------------+--------++------------+------------+--------+----------------------+
- |    Notes || ˄ Execution stopped due to max runs reached                                                 |
- +----------++------------+------------+--------++------------+------------+--------+----------------------+
+ +----------++----------+----------+--------++----------+----------+--------+----------------------+
+ | Item     || Latency (ms/iter)   | Change || Throughput (iter/s) | Change |              p-value |
+ |          ||      old |      new |        ||      old |      new |        |                      |
+ +----------++----------+----------+--------++----------+----------+--------+----------------------+
+ | TPC-H 01 ||  4633.24 |  4676.75 |   +1%  ||     0.20 |     0.20 |   +0%  | (run time too short) |
+-| TPC-H 02 ||    54.10 |    65.15 |  +20%˄ ||    16.83 |    14.19 |  -16%˄ | (run time too short) |
+ | TPC-H 03 ||   599.47 |   605.32 |   +1%˄ ||     1.65 |     1.64 |   -1%˄ | (run time too short) |
+ | TPC-H 04 ||   517.11 |   514.61 |   -0%˄ ||     1.92 |     1.92 |   +0%˄ | (run time too short) |
+ | TPC-H 05 ||   507.03 |   514.08 |   +1%˄ ||     1.95 |     1.93 |   -1%˄ | (run time too short) |
+-| TPC-H 06 ||    59.90 |    63.22 |   +6%˄ ||    15.58 |    14.53 |   -7%˄ | (run time too short) |
+ | TPC-H 07 ||   269.46 |   273.94 |   +2%˄ ||     3.63 |     3.59 |   -1%˄ | (run time too short) |
+ | TPC-H 08 ||   248.94 |   250.87 |   +1%˄ ||     3.93 |     3.90 |   -1%˄ | (run time too short) |
+ | TPC-H 09 ||  1700.07 |  1716.18 |   +1%  ||     0.58 |     0.57 |   -3%  | (run time too short) |
+ | TPC-H 10 ||   990.97 |  1001.90 |   +1%˄ ||     1.00 |     0.99 |   -1%˄ | (run time too short) |
+-| TPC-H 11 ||    56.68 |    59.49 |   +5%˄ ||    16.00 |    15.42 |   -4%˄ | (run time too short) |
+ | TPC-H 12 ||   453.07 |   454.64 |   +0%˄ ||     2.17 |     2.17 |   +0%˄ | (run time too short) |
+ | TPC-H 13 ||  2342.58 |  2337.10 |   -0%  ||     0.42 |     0.42 |   +0%  | (run time too short) |
+ | TPC-H 14 ||   142.36 |   145.71 |   +2%˄ ||     6.77 |     6.62 |   -2%˄ | (run time too short) |
+ | TPC-H 15 ||   148.48 |   147.39 |   -1%˄ ||     6.50 |     6.52 |   +0%˄ | (run time too short) |
+ | TPC-H 16 ||   640.44 |   625.76 |   -2%˄ ||     1.53 |     1.59 |   +3%˄ | (run time too short) |
+ | TPC-H 17 ||    74.53 |    77.37 |   +4%˄ ||    12.50 |    12.00 |   -4%˄ | (run time too short) |
+ | TPC-H 18 ||  2533.67 |  2513.12 |   -1%  ||     0.38 |     0.38 |   -0%  | (run time too short) |
+ | TPC-H 19 ||   122.55 |   126.69 |   +3%˄ ||     7.83 |     7.56 |   -4%˄ | (run time too short) |
+ | TPC-H 20 ||   207.64 |   207.75 |   +0%˄ ||     4.70 |     4.70 |   +0%˄ | (run time too short) |
+ | TPC-H 21 ||   859.17 |   854.94 |   -0%˄ ||     1.15 |     1.16 |   +1%˄ | (run time too short) |
+ | TPC-H 22 ||   140.31 |   144.28 |   +3%˄ ||     6.88 |     6.68 |   -3%˄ | (run time too short) |
+ +----------++----------+----------+--------++----------+----------+--------+----------------------+
+ | Sum      || 17301.77 | 17376.25 |   +0%  ||          |          |        |                      |
+ | Geomean  ||          |          |        ||          |          |   -2%  |                      |
+ +----------++----------+----------+--------++----------+----------+--------+----------------------+
+ |    Notes || ˄ Execution stopped due to max runs reached                                         |
+ +----------++----------+----------+--------++----------+----------+--------+----------------------+
 ```
