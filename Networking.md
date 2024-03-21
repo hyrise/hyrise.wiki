@@ -94,17 +94,3 @@ A good summary of the message flow and also message fields can be found [here](h
 A good tool for implementing new protocol features is [Wireshark](https://www.wireshark.org/). It captures and analyzes network traffic on a specified network device and understands the PostgreSQL Wire Protocol (cf. figure below). If the Hyrise server is started on the default port (same as PostgreSQL's default port: 5432) Wireshark detects the protocol automatically. Otherwise, you have to set it manually. As soon as you want to analyze PostgreSQL's network traffic make sure to disable SSL. This can be done easily in PSQL via `psql -h localhost "sslmode=disable"` or within the client script respectively.
 
 <img src="https://github.com/hyrise/hyrise/wiki/figures/wireshark_pg_protocol.png" width=70%>
-
-### Benchmarks
-
-This section shows Hyrise' server performance compared to other established database systems. The benchmarks were performed on a machine with 240 logical cores, 6 TB of main memory, using a 1 Gbit Ethernet connection.
-
-Effective: July 2019 (performance might have changed until today)
-
-To compare the latency of the systems we used a simple query (`SELECT 1;` in relational DBs and `{'1': 1}` in MongoDB). Results are shown below.
-
-<img src="https://github.com/hyrise/hyrise/wiki/figures/server_latency_comparison.png" width=70%>
-
-To measure the throughput of the systems we selected 1024 rows of the `lineitem` table using one client. See graphic below.
-
-<img src="https://github.com/hyrise/hyrise/wiki/figures/server_throughput_comparison.png" width=70%>
