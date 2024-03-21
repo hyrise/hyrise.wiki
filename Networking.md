@@ -40,7 +40,6 @@ Supported:
 
 Unsupported:
 
-- Transactions: currently the parser does not understand "begin", "commit", "rollback". Therefore, use autocommit mode for client connections. Statements will be executed immediately.
 - SQL CURSOR operations: cursors operate on so called *portals*. However, CURSORs are currently not supported by Hyrise. Nevertheless, the PostgreSQL Wire Protocol relies on those portals when it comes to execution of prepared statements. Therefore, the Hyrise server implements some basic operations on unnamed portals.
 - Predefinition of a prepared statement's parameter types: the PostgreSQL C-library allows to specify the data types of parameters. We do not support this.
 - Multiple prepared statements at once: neither the PostgreSQL Wire Protocol nor Hyrise supports this.
