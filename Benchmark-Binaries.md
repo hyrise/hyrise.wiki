@@ -15,7 +15,7 @@ The `FileBasedBenchmarkRunner` expects a config, a set of tables to load, and a 
 The config (`BenchmarkConfig`) contains some options to, e.g, be verbose, set the chunk size, or enable the scheduler. The full set of options can be viewed with `./build/hyriseBenchmark**** --help`. The config can be specified via command line options. Example: 
 
 ```bash
-> ./build/hyriseBenchmark**** --verbose --chunk_size=1000 --queries="my-queries.sql" --tables="my-tables"
+> ./build/hyriseBenchmarkFiledBased --verbose --chunk_size=1000 --queries="my-queries.sql" --tables="my-tables"
 ```
 
 ### Tables
