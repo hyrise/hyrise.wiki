@@ -104,6 +104,73 @@ This will encode the `id` column of the `nation` table with LZ4 heavy-weight com
 
 If you run a benchmark twice (e.g., with old and new code) and store the JSON result, you can use `python ./scripts/compare_benchmarks old.json new.json` to easily compare the results:
 
-![](https://user-images.githubusercontent.com/575106/41331748-f289d372-6eda-11e8-92d5-ff0e1f7589f5.png)
+<img width="929" alt="image" src="https://github.com/hyrise/hyrise/assets/1745857/642f9be5-8d6a-4cd7-8f5b-b53179dadda4">
 
-Right now, this only works if the benchmark results use the same configuration (e.g., for TPC-H: The same selection of executed queries). If you feel like it, you can expand the python script so that it can deal with different benchmark configurations.
+If you want to post the results to GitHub, you can format the output using GitHub markdown by passing the `--github` flag to the script.
+
+<details>
+<summary>Configuration Overview - click to expand</summary>
+
+```diff
+ +Configuration Overview---------+------------------------------------------------+------------------------------------------------+
+ | Parameter                     | old.json                                       | new.json                                       |
+ +-------------------------------+------------------------------------------------+------------------------------------------------+
+ |  GIT-HASH                     | f7417f58c4618845c7b8a8d4559788ad3c7a04e6-dirty | ce0e86e0d7a6d6dc1ef6bb92f710e8f995f4ea27-dirty |
+ |  benchmark_mode               | Ordered                                        | Ordered                                        |
+ |  build_type                   | release                                        | release                                        |
+ |  chunk_indexes                | False                                          | False                                          |
+ |  chunk_size                   | 65535                                          | 65535                                          |
+ |  clients                      | 1                                              | 1                                              |
+ |  clustering                   | None                                           | None                                           |
+ |  compiler                     | clang 15.0.7                                   | clang 15.0.7                                   |
+ |  cores                        | 28                                             | 28                                             |
+ |  data_preparation_cores       | 0                                              | 0                                              |
+ |  date                         | 2024-03-05 00:15:11                            | 2024-03-15 23:36:28                            |
+ |  encoding                     | {'default': {'encoding': 'Dictionary'}}        | {'default': {'encoding': 'Dictionary'}}        |
+ |  max_duration                 | 60000000000                                    | 60000000000                                    |
+-| ≠max_runs                     | -1                                             | 50                                             |
+ |  scale_factor                 | 10.0                                           | 10.0                                           |
+ |  time_unit                    | ns                                             | ns                                             |
+ |  use_prepared_statements      | False                                          | False                                          |
+ |  using_scheduler              | True                                           | True                                           |
+ |  utilized_cores_per_numa_node | [0, 0, 0, 28]                                  | [0, 0, 0, 28]                                  |
+ |  verify                       | False                                          | False                                          |
+-| ≠warmup_duration              | 0                                              | 1000000000                                     |
+ +-------------------------------+------------------------------------------------+------------------------------------------------+
+```
+</details>
+
+```diff
+ +----------++------------+------------+--------++------------+------------+--------+----------------------+
+ | Item     || Med. Latency (ms/iter)  | Change || Throughput (iter/s)     | Change |              p-value |
+ |          ||        old |        new |        ||        old |        new |        |                      |
+ +----------++------------+------------+--------++------------+------------+--------+----------------------+
+ | TPC-H 01 ||    4632.05 |    4685.29 |   +1%  ||       0.20 |       0.20 |   +0%  | (run time too short) |
+-| TPC-H 02 ||      60.32 |      61.81 |   +2%˄ ||      16.83 |      14.19 |  -16%˄ | (run time too short) |
+ | TPC-H 03 ||     594.13 |     595.35 |   +0%˄ ||       1.65 |       1.64 |   -1%˄ | (run time too short) |
+ | TPC-H 04 ||     506.43 |     502.80 |   -1%˄ ||       1.92 |       1.92 |   +0%˄ | (run time too short) |
+ | TPC-H 05 ||     506.85 |     509.66 |   +1%˄ ||       1.95 |       1.93 |   -1%˄ | (run time too short) |
+-| TPC-H 06 ||      59.40 |      62.92 |   +6%˄ ||      15.58 |      14.53 |   -7%˄ | (run time too short) |
+ | TPC-H 07 ||     274.46 |     273.78 |   -0%˄ ||       3.63 |       3.59 |   -1%˄ | (run time too short) |
+ | TPC-H 08 ||     250.79 |     249.39 |   -1%˄ ||       3.93 |       3.90 |   -1%˄ | (run time too short) |
+ | TPC-H 09 ||    1696.99 |    1716.30 |   +1%  ||       0.58 |       0.57 |   -3%  | (run time too short) |
+ | TPC-H 10 ||     993.73 |     996.04 |   +0%˄ ||       1.00 |       0.99 |   -1%˄ | (run time too short) |
+-| TPC-H 11 ||      55.68 |      58.90 |   +6%˄ ||      16.00 |      15.42 |   -4%˄ | (run time too short) |
+ | TPC-H 12 ||     453.65 |     453.93 |   +0%˄ ||       2.17 |       2.17 |   +0%˄ | (run time too short) |
+ | TPC-H 13 ||    2341.71 |    2337.74 |   -0%  ||       0.42 |       0.42 |   +0%  | (run time too short) |
+ | TPC-H 14 ||     141.71 |     145.50 |   +3%˄ ||       6.77 |       6.62 |   -2%˄ | (run time too short) |
+ | TPC-H 15 ||     148.07 |     147.33 |   -0%˄ ||       6.50 |       6.52 |   +0%˄ | (run time too short) |
+ | TPC-H 16 ||     640.79 |     626.57 |   -2%˄ ||       1.53 |       1.59 |   +3%˄ | (run time too short) |
+ | TPC-H 17 ||      75.02 |      76.10 |   +1%˄ ||      12.50 |      12.00 |   -4%˄ | (run time too short) |
+ | TPC-H 18 ||    2513.13 |    2551.24 |   +2%  ||       0.38 |       0.38 |   -0%  | (run time too short) |
+ | TPC-H 19 ||     120.72 |     122.85 |   +2%˄ ||       7.83 |       7.56 |   -4%˄ | (run time too short) |
++| TPC-H 20 ||     198.91 |     187.51 |   -6%˄ ||       4.70 |       4.70 |   +0%˄ | (run time too short) |
+ | TPC-H 21 ||     857.73 |     847.94 |   -1%˄ ||       1.15 |       1.16 |   +1%˄ | (run time too short) |
+ | TPC-H 22 ||     139.20 |     136.07 |   -2%˄ ||       6.88 |       6.68 |   -3%˄ | (run time too short) |
+ +----------++------------+------------+--------++------------+------------+--------+----------------------+
+ | Sum      ||   17261.47 |   17345.03 |   +0%  ||            |            |        |                      |
+ | Geomean  ||            |            |        ||            |            |   -2%  |                      |
+ +----------++------------+------------+--------++------------+------------+--------+----------------------+
+ |    Notes || ˄ Execution stopped due to max runs reached                                                 |
+ +----------++------------+------------+--------++------------+------------+--------+----------------------+
+```
