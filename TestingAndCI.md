@@ -21,7 +21,3 @@ Github enforces that only Pull Requests that pass all tests can be merged. Howev
 Generally, we do not merge any Pull Requests that are untested, even if only in parts. The automatic status checks include the new coverage of the branch as well as the information on how it compares to the current (!) master.
 
 ![](figures/ci_checks.png)
-
-# Jenkins
-
-Our Jenkins server is running on an HPI-internal VM, exposed [here](https://hyrise-ci.epic-hpi.de/). You can log in with your HPI credentials to cancel or restart jobs.
