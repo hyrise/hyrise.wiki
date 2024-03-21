@@ -26,7 +26,7 @@
 * [Use Docker with Clion](Use-Docker-with-CLion)
 
 ### Benchmarking
-* [TPC-H and others](TPC-H-and-Co.)
+* [TPC-H and others](TPC%E2%80%90H-and-Co.)
 * [Micro Benchmarks](Microbenchmarks)
 * [Profiling](Profiling)
 
