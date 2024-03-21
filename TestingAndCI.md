@@ -1,12 +1,14 @@
 # Testing
 
-We aim at having a good coverage (i.e., higher than 90 percent). All components of the database should be tested by adding tests to the `src/test` folder. We use Google Test as our testing framework. All tests inherit from `BaseTest(WithParam)`, which makes sure that components such as the storage manager are cleared after each test.
+We aim at having a good coverage (i.e., higher than 90 percent). All components of the database should be tested by adding tests to the `src/test` folder. We use Google Test as our testing framework. All tests inherit from `BaseTest(WithParam)`, which makes sure that components such as the storage manager are cleared after each test. The main test binary is `hyriseTest`.
 
 To easily compare two tables, we have the `EXPECT_TABLE_EQ_(UN)ORDERED(a, b)` macro that compares tables and prints differences. To compare your table with an expected result, use the [`load_table`](ImportExport) interface.
 
 Additionally, we have a number of high-level SQL tests that are executed both on Hyrise and on sqlite. We compare results and assume that they should be the same. Test queries are stored in `sqlite_testrunner_queries.sql`.
 
 Some test files explicitly use [input domain modeling](Input-Domain-Modeling).
+
+Besides `hyriseTest`, we create the `hyriseSystemTest` test binary that contains longer running system tests (e.g., stress tests). Further, we use Python scripts to externally test Hyrise components using `pexpect` (e.g., connecting to a Hyrise server and issue queries).
 
 # Coverage
 
