@@ -24,6 +24,7 @@
 * [Testing and CI](TestingAndCI)
 * [Useful scripts](DevScripts)
 * [Use Docker with Clion](Use-Docker-with-CLion)
+* [Setup VSCode](Setup-VSCode-for-Running-and-Debugging-Tests-from-the-UI)
 
 ### Benchmarking
 * [Benchmark Binaries](Benchmark-Binaries)
