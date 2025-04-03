@@ -23,13 +23,7 @@ In the 'Testing' tab of the activity bar (also called 'Test Explorer'), you can 
 
 ![grafik](https://github.com/user-attachments/assets/c03a8f66-f0e4-431e-b505-ab265a020345)
 
-You may only want to use this to run single testcases and use the cli to run all tests, as the UI calls the binary once for each test. You can speed this up by running all tests in one call and in parallel by adding the following config. This however has some issues if you try to run too many tests, as the generated command exceeds the kernel size limit for commands, because it includes the names of all tests to be run.
-
-```json
-"cmake.ctest.allowParallelJobs": true
-```
-
-To run all tests from the cli use the following command in your build directory:
+You may only want to use this to run single testcases and use the cli to run all tests, as the UI calls the binary once for each test. To run all tests from the cli use the following command in your build directory:
 
 ```sh
 LSAN_OPTIONS=suppressions=resources/.lsan-ignore.txt ASAN_OPTIONS=strict_string_checks=1:detect_stack_use_after_return=1:check_initializat
