@@ -29,6 +29,12 @@ You may only want to use this to run single testcases and use the cli to run all
 "cmake.ctest.allowParallelJobs": true
 ```
 
+To run all tests from the cli use the following command in your build directory:
+
+```sh
+ctest -j$(nproc) -C Debug -T test --output-on-failure -R "hyriseTest.*"
+```
+
 
 ## Example configuration files:
 A `settings.json` using `clang` with the `clangd` extension on MacOS. The `clangd.fallbackFlags` can be used when clangd's automatic discovery fails. Adjust all of the paths accordingly: 
