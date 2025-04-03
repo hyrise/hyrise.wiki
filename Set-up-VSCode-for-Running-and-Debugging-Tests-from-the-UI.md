@@ -23,6 +23,12 @@ In the 'Testing' tab of the activity bar (also called 'Test Explorer'), you can 
 
 ![grafik](https://github.com/user-attachments/assets/c03a8f66-f0e4-431e-b505-ab265a020345)
 
+You may only want to use this to run single testcases and use the cli to run all tests, as the UI calls the binary once for each test. You can speed this up by running all tests in one call and in parallel by adding the following config. This however has some issues if you try to run too many tests, as the generated command exceeds the kernel size limit for commands, because it includes the names of all tests to be run.
+
+```json
+"cmake.ctest.allowParallelJobs": true
+```
+
 
 ## Example configuration files:
 A `settings.json` using `clang` with the `clangd` extension on MacOS. The `clangd.fallbackFlags` can be used when clangd's automatic discovery fails. Adjust all of the paths accordingly: 
