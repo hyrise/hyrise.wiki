@@ -14,6 +14,6 @@ Please have a look at the sidebar to navigate through our wiki.
 
 ## Development Mode
 
-Hyrise has been initially developed by the [research group of Prof. Plattner](https://hpi.de/plattner) at the [Hasso Plattner Institute](https://hpi.de) in Potsdam, Germany. As of 2024, the project is located at the Information Systems Group of Prof. Felix Naumann and the Data Engineering Systems Group of Prof. Tilmann Rabl. It is a joint effort by PhD students, student assistants, and graduate students who contribute as part of a seminar, a master's project, or their master's theses.
+Hyrise has been initially developed by the [research group of Prof. Plattner](https://hpi.de/plattner) at the [Hasso Plattner Institute](https://hpi.de) in Potsdam, Germany. As of 2026, the project is located at the [Database Group](https://hpi.de/en/database-group/home/). It is a joint effort by PhD students, student assistants, and graduate students who contribute as part of a seminar, a master's project, or their master's theses.
 
-While virtually all development is done at HPI, we encourage external researchers to use Hyrise and to adapt it to their needs. We will gladly help with such efforts.
+While most development is done at the HPI, we encourage external researchers to use Hyrise and to adapt it to their needs. We will gladly help with such efforts.
