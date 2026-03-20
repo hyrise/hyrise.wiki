@@ -1,5 +1,7 @@
-![HYRISE](https://hpi.de/fileadmin/user_upload/fachgebiete/plattner/projects/HYRISE/hyrise.png)
+<img width="150" height="132" alt="hyrise_logo_150px" src="https://github.com/user-attachments/assets/ee58a90d-cee9-40c7-a6ce-3ed9dd1e1bc5" />
+
 # About Hyrise
+
 
 Hyrise is an experimental in-memory storage engine designed and developed at the Enterprise Systems research group at the Hasso Plattner Institute in Potsdam, Germany. Hyrise has undergone a major redesign in 2017 and has been released [a new version](ComparisonToHyrise1) with a completely rewritten codebase. While most of the core concepts remain the same, it has now a cleaner and more stable codebase that should be easier to understand for students and researchers. One of the ideas behind Hyrise is to provide a flexible platform for research in the area of in-memory data management, allowing to conduct experiments around autonomous data management concepts.
 
@@ -7,8 +9,7 @@ Hyrise is an experimental in-memory storage engine designed and developed at the
 * In addition to [our console](Step-by-Step-Guide), which supports helpful debugging features like inline query plan visualization, we also have a [server](Networking) that implements the **PostgreSQL wire protocol**.
 * All data is stored primarily **in main memory**. Currently, only columnar storage is supported, but row-based or hybrid storage is [conceptually possible](ComparisonToHyrise1). Tables are horizontally partitioned into [**chunks**](TableAndChunkLayout).
 * We use **[MVCC](MVCC)** to guarantee atomicity and isolation. Logging and Checkpointing as means for durability are currently under development. We do not yet support any primary key or other consistency constraints that have to be enforced.
-* Data can optionally be **[indexed](IndexesAndFilters)** for easier access to point data. For non-indexed data, we make use of different types of **[filters](IndexesAndFilters)** to reduce the number of chunks that need to be accessed. Finding the sweet spot between different types of indexes and filters is part of our [research](ResearchProjects).
-
+* Data can optionally be **[indexed](IndexesAndFilters)** for easier access to point data. For non-indexed data, we make use of different types of **[filters](IndexesAndFilters)** to reduce the number of chunks that need to be accessed. 
 
 Please have a look at the sidebar to navigate through our wiki.
 
