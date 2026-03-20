@@ -1,3 +1,5 @@
+The following content is outdated. Please have a look at the project site on the [website of the database group](https://hpi.de/en/database-group/projects/hyrise/).
+
 # Footprint Reduction
 Contact: [Martin Boissier](https://hpi.de/plattner/people/phd-students/martin-boissier.html)
 
