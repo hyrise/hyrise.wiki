@@ -21,21 +21,11 @@ This effort was driven by a number of both functional and nonfunctional requirem
 ## New Features
 
 * We have built a full SQL pipeline that starts with [our own SQL Parser](https://github.com/hyrise/sql-parser), translates the SQL query into an abstract syntax tree (AST), performs a number of rule-based optimizations, and returns an executable query plan.
+* Instead of having large columns (one per attribute of a table) that are partitioned into main and delta, Hyrise2 uses a chunking concept that partitions each table horizontally into fixed-size  partitions
+* We use the Postgres client interface for networking, making it easy to connect to Hyrise
+* Hyrise has a full optimizer that transforms the initial logical query plans (LQPs) into more optimized plans; afterwards this optimized LQP is translated into a physical query plan (PQP)
+* Plans can be easily visualized (`--visualize`) to analyze the query plans that Hyrise's optimizer builds
 
-TODO:
-* chunks
-* psql networking
-* plan visualization
-
-
-<!-- ### SQL Support and Optimization
-TODO
-parser
-optimzier
-psql statt json
-
-### Just-in-Time Compilation (JIT)
-TODO -->
 
 ## Still missing
 
